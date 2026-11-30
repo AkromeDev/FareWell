@@ -47,6 +47,9 @@ const GROUP_RULES = [
   // Ohne Overlay-Fassung (vgl. OVERLAY_EXCLUDED_PATHS / NON_OVERLAY_PREFIXES).
   ['src/components/pages/tasks/', null],
   ['src/components/pages/legal/', null],
+  // Dr. Leos Preisliste steht auch in der Preisliste (/price), die es auf
+  // /uk/ und /tr/ gibt; seine Seite selbst hat keine Overlay-Fassung.
+  ['src/components/pages/aesthetische-medizin/aesthetische-medizin.prices.ts', 'price'],
   ['src/components/pages/aesthetische-medizin/', null],
   ['src/components/pages/massage-ruslana-ivanova/', null],
   ['src/components/pages/level-44/', null],
@@ -65,8 +68,6 @@ const GROUP_RULES = [
   ['src/components/pages/microneedling/', 'microneedling'],
   ['src/components/pages/narbenbehandlung/', 'narbenbehandlung'],
   ['src/components/pages/kavitation/', 'kavitation'],
-  ['src/components/pages/massage/', 'massage'],
-  ['src/components/pages/therapeutische-massage/', 'therapeutische-massage'],
   ['src/components/pages/price/', 'price'],
   ['src/components/pages/zeit/', 'zeit'],
   ['src/components/timeProjection/', 'zeit'],

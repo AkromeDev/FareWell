@@ -110,8 +110,7 @@
             Körperbehandlung mit Ultraschall Kavitation und Radiofrequenz
           </li>
           <li>
-            <a [routerLink]="p('/behandlungen/wellness-massage')">Wellness-</a> und
-            <a [routerLink]="p('/behandlungen/therapeutische-massage')">therapeutische Massagen</a>
+            <a [routerLink]="p('/price')" fragment="massage-nikolaj">Sport- und Wellnessmassagen</a>
           </li>
         </ul>
         <ul class="lang en">
@@ -136,8 +135,7 @@
             treatment with ultrasound cavitation and radio frequency
           </li>
           <li>
-            <a [routerLink]="p('/behandlungen/wellness-massage')">Wellness</a> and
-            <a [routerLink]="p('/behandlungen/therapeutische-massage')">therapeutic massages</a>
+            <a [routerLink]="p('/price')" fragment="massage-nikolaj">Sports and wellness massages</a>
           </li>
         </ul>
       </app-faq-item>
@@ -554,14 +552,14 @@
         [question]="t('Was soll ich zur Massage anziehen, und wie läuft sie ab?', 'What should I wear to a massage, and how does it work?')"
       >
         <p class="lang de">
-          Während der gesamten <a [routerLink]="p('/behandlungen/wellness-massage')">Massage</a>
+          Während der gesamten <a [routerLink]="p('/price')" fragment="massage-nikolaj">Massage</a>
           bleibt die Unterwäsche an, und Intimbereiche bleiben jederzeit bedeckt. Trag am besten
           bequeme Kleidung, trink vorher ausreichend Wasser und komm möglichst ohne Bodylotion oder
           Öl, damit die Massageöle wirken können. Am Behandlungstag solltest du möglichst auf Alkohol
           verzichten.
         </p>
         <p class="lang en">
-          Throughout the whole <a [routerLink]="p('/behandlungen/wellness-massage')">massage</a> your
+          Throughout the whole <a [routerLink]="p('/price')" fragment="massage-nikolaj">massage</a> your
           underwear stays on, and intimate areas remain covered at all times. Wear comfortable
           clothing, drink enough water beforehand and come without body lotion or oil if you can, so
           the massage oils can work. Try to avoid alcohol on the day of your appointment.
@@ -586,24 +584,6 @@
         </p>
       </app-faq-item>
 
-      <app-faq-item
-        [question]="t('Wellness- oder therapeutische Massage: Was passt zu mir?', 'Wellness or therapeutic massage: which is right for me?')"
-      >
-        <p class="lang de">
-          Die <a [routerLink]="p('/behandlungen/wellness-massage')">Wellness-Massage</a> dient
-          Entspannung, Regeneration und Wohlbefinden. Die
-          <a [routerLink]="p('/behandlungen/therapeutische-massage')">therapeutische Massage</a>
-          arbeitet gezielt an Verspannungen und Beschwerden, mit einer kurzen Anamnese zu Beginn. Im
-          Zweifel beraten wir dich vor Ort, welche Variante zu dir passt.
-        </p>
-        <p class="lang en">
-          The <a [routerLink]="p('/behandlungen/wellness-massage')">wellness massage</a> is for
-          relaxation, recovery and wellbeing. The
-          <a [routerLink]="p('/behandlungen/therapeutische-massage')">therapeutic massage</a> works
-          specifically on tension and complaints, with a short assessment at the start. If in doubt,
-          we'll advise you in person which option suits you.
-        </p>
-      </app-faq-item>
     </app-guide-section>
 
     <app-guide-section

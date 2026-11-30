@@ -23,14 +23,6 @@
     "lastmod": "2026-07-31",
     "priority": "0.7"
   },
-  "/behandlungen/wellness-massage": {
-    "lastmod": "2026-07-24",
-    "priority": "0.8"
-  },
-  "/behandlungen/therapeutische-massage": {
-    "lastmod": "2026-07-17",
-    "priority": "0.8"
-  },
   "/behandlungen/aesthetische-medizin": {
     "lastmod": "2026-11-09",
     "priority": "0.8"
@@ -40,7 +32,7 @@
     "priority": "0.7"
   },
   "/price": {
-    "lastmod": "2026-07-31",
+    "lastmod": "2026-11-30",
     "priority": "0.8"
   },
   "/zeit": {
@@ -88,7 +80,7 @@
     "priority": "0.9"
   },
   "/faq": {
-    "lastmod": "2026-08-27",
+    "lastmod": "2026-11-30",
     "priority": "0.8"
   },
   "/ratgeber": {
@@ -207,14 +199,6 @@
     "lastmod": "2026-07-24",
     "priority": "0.6"
   },
-  "/en/behandlungen/wellness-massage": {
-    "lastmod": "2026-07-24",
-    "priority": "0.7"
-  },
-  "/en/behandlungen/therapeutische-massage": {
-    "lastmod": "2026-07-17",
-    "priority": "0.7"
-  },
   "/en/behandlungen/aesthetische-medizin": {
     "lastmod": "2026-11-09",
     "priority": "0.8"
@@ -224,7 +208,7 @@
     "priority": "0.7"
   },
   "/en/price": {
-    "lastmod": "2026-07-31",
+    "lastmod": "2026-11-30",
     "priority": "0.8"
   },
   "/en/zeit": {
@@ -236,7 +220,7 @@
     "priority": "0.4"
   },
   "/en/faq": {
-    "lastmod": "2026-08-27",
+    "lastmod": "2026-11-30",
     "priority": "0.8"
   },
   "/en/ratgeber": {

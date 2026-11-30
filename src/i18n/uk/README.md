@@ -59,7 +59,7 @@ Russismen: *брати участь* (nicht приймати участь), *п�
   Stellentexten mit Klammer: *масажист(ка)*, *фізіотерапевт(ка)*,
   *косметолог(иня)*, *викладач(ка) йоги*.
 - Benannte Personen behalten das grammatische Geschlecht, das der deutsche
-  Text ihnen gibt (*Anna, unsere erste Masseurin* → *масажистка*;
+  Text ihnen gibt (*unsere erste Masseurin* → *масажистка*;
   *Dr. med. univ. Noam Degner, unser kooperierender Arzt* → *лікар*).
   Joé spricht in der Ich-Form: wo das Ukrainische ein Geschlecht verlangt
   (Vergangenheit: *я заснував*), männliche Formen, sonst neutral formulieren.
@@ -76,7 +76,7 @@ Dezimalkomma (*4,9*), Betrag vor dem Euro mit Leerzeichen (*250 €*, *від
 *хв* für Minuten, *год* für Stunden.
 
 **Unverändert lassen:** FareWell, Salonkee, Google, Instagram, WhatsApp,
-Groupon, Urban Sports Club, MojoClipboard, Personennamen (Joé, Anna,
+Groupon, Urban Sports Club, MojoClipboard, Personennamen (Joé,
 Dr. med. univ. Noam Degner), Straßennamen und Adressen (*Frauentorgraben 5*),
 Rabattcodes (*ERSTEBEHANDLUNG*), E-Mail-Adressen, Telefonnummern, URLs,
 Paragraphen (*§ 27 SGB V*), Tastenkürzel.

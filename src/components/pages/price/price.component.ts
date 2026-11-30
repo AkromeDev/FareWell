@@ -24,6 +24,7 @@ import {
   PriceRow,
   PriceTable,
 } from './price-data';
+import { PRICED_GROUPS, PricedItem } from '../aesthetische-medizin/aesthetische-medizin.prices';
 
 const PAGE_PATH = '/price';
 const ORIGIN = 'https://farewell.salon';
@@ -32,9 +33,9 @@ const PAGE_TITLE_DE =
 const PAGE_TITLE_EN =
   'Prices: Laser, Electrolysis & More | FareWell Nuremberg';
 const PAGE_DESCRIPTION_DE =
-  'Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 45 €. Beratung gratis.';
+  'Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 85 €. Beratung gratis.';
 const PAGE_DESCRIPTION_EN =
-  'Prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €45. Free advice.';
+  'Prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €85. Free advice.';
 
 const ORGANIZATION_ID = 'https://farewell.salon/#organization';
 
@@ -110,6 +111,12 @@ export class PriceComponent implements OnInit, OnDestroy {
   ];
 
   /**
+   * Preisliste von Dr. med. Andrea Leo, als Akkordeon je Bereich: dieselben
+   * Zeilen wie auf /behandlungen/aesthetische-medizin, aus derselben Datei.
+   */
+  readonly leoGroups = PRICED_GROUPS;
+
+  /**
    * „Was kostet …?"-Fragen je Kategorie: sichtbar als Akkordeon in der
    * jeweiligen Sektion und deckungsgleich im FAQPage-Schema (in der Sprache
    * der aktiven Route).
@@ -151,18 +158,6 @@ export class PriceComponent implements OnInit, OnDestroy {
       aDe: 'Body Forming mit Ultraschall Kavitation und Radiofrequenz kostet bei FareWell in Nürnberg 80 € für 30 Minuten, 140 € für 60 Minuten und 200 € für 90 Minuten. Dazu gibt es Pakete: 2 Stunden für 230 € und 5 Stunden für 550 €. Die Preise gelten für die Fettreduktion und für die Cellulite Behandlung gleichermaßen.',
       aEn: 'Body forming with ultrasound cavitation and radio frequency at FareWell in Nuremberg costs €80 for 30 minutes, €140 for 60 minutes and €200 for 90 minutes. There are also packages: 2 hours for €230 and 5 hours for €550. The same prices apply to fat reduction and to the cellulite treatment.',
     },
-    wellnessMassage: {
-      qDe: 'Was kostet eine Wellness Massage in Nürnberg?',
-      qEn: 'How much does a wellness massage cost in Nuremberg?',
-      aDe: 'Wellness Massagen kosten bei FareWell in Nürnberg ab 45 €: Teilkörpermassage 45 € (30 Min.), Rücken-Schulter-Nacken-Massage 58 € (45 Min.) oder 78 € (60 Min.), Aromaöl-Massage für Rücken, Schulter und Nacken 78 € (45 Min.) oder 90 € (60 Min.), 5er-Paket 350 €, 10er-Paket 600 € (je 60 Min., 6 Monate gültig), Ganzkörpermassage mit Aromaölen 78 € (60 Min.) oder 120 € (90 Min.).',
-      aEn: 'Wellness massages at FareWell in Nuremberg start at €45: partial-body massage €45 (30 min), back, shoulder & neck massage €58 (45 min) or €78 (60 min), aroma-oil back, shoulder & neck massage €78 (45 min) or €90 (60 min), pack of 5 €350, pack of 10 €600 (60 min each, valid for 6 months), full-body massage with aroma oils €78 (60 min) or €120 (90 min).',
-    },
-    therapeutischeMassage: {
-      qDe: 'Was kostet eine therapeutische Massage in Nürnberg?',
-      qEn: 'How much does a therapeutic massage cost in Nuremberg?',
-      aDe: 'Therapeutische Massagen kosten bei FareWell in Nürnberg ab 50 €: Sport- und Regenerationsmassage 50 € bis 120 €, medizinisch-funktionelle Massage 60 € bis 135 €, Ersttermin mit Anamnese und Befundaufnahme 99 € (90 Min.). Das Beratungsgespräch ist kostenlos.',
-      aEn: 'Therapeutic massages at FareWell in Nuremberg start at €50: sports & recovery massage €50 to €120, medical-functional massage €60 to €135, first appointment with intake & assessment €99 (90 min). The consultation is free.',
-    },
     massageNikolaj: {
       qDe: 'Was kostet eine Massage bei Nikolaj?',
       qEn: 'How much does a massage with Nikolaj cost?',
@@ -179,8 +174,6 @@ export class PriceComponent implements OnInit, OnDestroy {
     'microneedling',
     'narbenbehandlung',
     'bodyForming',
-    'wellnessMassage',
-    'therapeutischeMassage',
     'massageNikolaj',
   ];
 
@@ -231,6 +224,23 @@ export class PriceComponent implements OnInit, OnDestroy {
     return row.sessions ? `${row.sessions} × ${each}` : each;
   }
 
+  /** Name einer Zeile aus Dr. Leos Liste, mit ihrem Zusatz in Klammern („1 Zone (z. B. Stirn …)"). */
+  leoName(item: PricedItem): string {
+    const name = this.t(item.name.de, item.name.en);
+    return item.detail ? `${name} (${this.t(item.detail.de, item.detail.en)})` : name;
+  }
+
+  /**
+   * Preis einer Zeile aus Dr. Leos Liste: Festpreis („99 €") oder Startpreis
+   * („ab 89 €"), mit Einheit („pro Faden"). Ein laufendes Angebot steht hier
+   * mit seinem Preis und seinem Namen, ohne den früheren Preis daneben.
+   */
+  leoPrice(item: PricedItem): string {
+    const amount = this.lang === 'en' ? `€${item.priceFrom}` : `${item.priceFrom} €`;
+    const priced = item.fixed ? amount : this.t(`ab ${amount}`, `from ${amount}`);
+    return item.unit ? `${priced} ${this.t(item.unit.de, item.unit.en)}` : priced;
+  }
+
   /**
    * Methode hinter einer Zeile der Kassenliste („Nadelepilation", „Laser,
    * Intimbereich Penis"). Nur dort gesetzt, weil die Namen aus dem
@@ -269,8 +279,10 @@ export class PriceComponent implements OnInit, OnDestroy {
       { id: 'microneedling', label: this.t('Radiofrequenz Microneedling', 'RF microneedling') },
       { id: 'narbenbehandlung', label: this.t('Narbenbehandlung', 'Scar treatment') },
       { id: 'body-forming', label: this.t('Body Forming', 'Body forming') },
-      { id: 'wellness-massage', label: this.t('Wellness Massage', 'Wellness massage') },
-      { id: 'therapeutische-massage', label: this.t('Therapeutische Massage', 'Therapeutic massage') },
+      {
+        id: 'aesthetische-medizin',
+        label: this.t('Ästhetische Medizin: Dr. med. Andrea Leo', 'Aesthetic medicine: Dr. med. Andrea Leo'),
+      },
       { id: 'massage-nikolaj', label: this.t('Massage bei Nikolaj', 'Massage with Nikolaj') },
       { id: 'gut-zu-wissen', label: this.t('Gut zu wissen', 'Good to know') },
     ];

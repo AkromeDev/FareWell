@@ -259,43 +259,13 @@ function localizedRoutes(lang: PageLang): Routes {
             }
           )
         },
-        {
-          path: 'massage',
-          redirectTo: 'wellness-massage',
-          pathMatch: 'full'
-        },
-        {
-          path: 'wellness-massage',
-          loadComponent: () =>
-            import('../components/pages/massage/massage')
-              .then(m => m.MassageComponent),
-          data: d(
-            {
-              title: 'Wellness Massage Nürnberg | FareWell',
-              description: 'Entspannende Wellness Massagen bei FareWell in Nürnberg: Rücken-Schulter-Nacken-Massage, Ganzkörpermassage mit Aromaölen und Teilkörpermassage.'
-            },
-            {
-              title: 'Wellness Massage Nuremberg | FareWell',
-              description: 'Relaxing wellness massages at FareWell in Nuremberg: back, shoulder and neck massage, full-body massage with aroma oils, and partial-body massage. English spoken.'
-            }
-          )
-        },
-        {
-          path: 'therapeutische-massage',
-          loadComponent: () =>
-            import('../components/pages/therapeutische-massage/therapeutische-massage')
-              .then(m => m.TherapeutischeMassageComponent),
-          data: d(
-            {
-              title: 'Therapeutische Massage Nürnberg | FareWell',
-              description: 'Gezielte therapeutische Massagen in Nürnberg: Ersttermin mit Anamnese, Sport- & Regenerationsmassage sowie medizinisch-funktionelle Massage bei FareWell.'
-            },
-            {
-              title: 'Therapeutic Massage Nuremberg | FareWell',
-              description: 'Targeted therapeutic massages in Nuremberg: initial appointment with assessment, sports and recovery massage, and medical functional massage at FareWell.'
-            }
-          )
-        },
+        // Die Wellness Massage und die Therapeutische Massage gibt es seit dem
+        // 29.11.2026 nicht mehr (die beiden Masseurinnen arbeiten nicht mehr
+        // hier). Ihre Adressen führen auf die Massagen bei Nikolaj in der
+        // Preisliste, im Server schon per 301 in src/_redirects.
+        { path: 'massage', redirectTo: `${prefix}/price#massage-nikolaj`, pathMatch: 'full' },
+        { path: 'wellness-massage', redirectTo: `${prefix}/price#massage-nikolaj`, pathMatch: 'full' },
+        { path: 'therapeutische-massage', redirectTo: `${prefix}/price#massage-nikolaj`, pathMatch: 'full' },
         // Ästhetische Medizin mit Dr. med. Andrea Leo als Kooperationsarzt.
         // Freigeschaltet am 09.11.2026: indexierbar, Sitemap, Menü, llms.txt.
         {
@@ -383,11 +353,11 @@ function localizedRoutes(lang: PageLang): Routes {
       data: d(
         {
           title: 'Preise Nürnberg: Laser, Nadelepilation, Microneedling & Massage | FareWell',
-          description: 'Alle Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 45 €. Beratung kostenlos.'
+          description: 'Alle Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 85 €. Beratung kostenlos.'
         },
         {
           title: 'Prices Nuremberg: Laser, Electrolysis, Microneedling & Massage | FareWell',
-          description: 'All prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €45. Free consultation.'
+          description: 'All prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €85. Free consultation.'
         }
       )
     },

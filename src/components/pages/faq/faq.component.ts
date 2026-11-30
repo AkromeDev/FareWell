@@ -97,8 +97,8 @@ export class FaqComponent implements OnInit, OnDestroy {
           'Which treatments does FareWell offer?'
         ),
         answer: this.t(
-          'Elektrolyse (Nadelepilation) zur permanenten Haarentfernung, Diodenlaser (4 Wellen) zur dauerhaften Haarentfernung, Radiofrequenz Microneedling zur Hautverjüngung, Narbenbehandlung bei Aknenarben und Dehnungsstreifen, Body Forming als kosmetische Körperbehandlung sowie Wellness- und therapeutische Massagen.',
-          'Electrolysis (Nadelepilation), permanent hair removal. Diode laser (4 wavelengths), long-lasting hair removal. Microneedling with radio frequency, skin rejuvenation. Cavitation, body contouring. Wellness and therapeutic massages.'
+          'Elektrolyse (Nadelepilation) zur permanenten Haarentfernung, Diodenlaser (4 Wellen) zur dauerhaften Haarentfernung, Radiofrequenz Microneedling zur Hautverjüngung, Narbenbehandlung bei Aknenarben und Dehnungsstreifen, Body Forming als kosmetische Körperbehandlung sowie Sport- und Wellnessmassagen.',
+          'Electrolysis (Nadelepilation), permanent hair removal. Diode laser (4 wavelengths), long-lasting hair removal. Microneedling with radio frequency, skin rejuvenation. Cavitation, body contouring. Sports and wellness massages.'
         ),
       },
       {
@@ -504,16 +504,6 @@ export class FaqComponent implements OnInit, OnDestroy {
         answer: this.t(
           'Bei akuten Infekten, Fieber oder starker Erkältung bitte nicht. Bei schweren Herz-Kreislauf-Erkrankungen oder akuten Entzündungen nur nach ärztlicher Rücksprache. Bei frischen Verletzungen, offenen Wunden oder akuten Schmerzen im Bereich sowie nach frischen Operationen verzichten wir auf die Massage. In der Schwangerschaft passen wir die Behandlung individuell an, bitte informiere uns vorab.',
           "Please not with acute infections, fever or a heavy cold. With severe cardiovascular conditions or acute inflammation, only after consulting your doctor. With fresh injuries, open wounds or acute pain in the area, or after recent surgery, we don't massage. During pregnancy we adapt the treatment individually, so please tell us in advance."
-        ),
-      },
-      {
-        question: this.t(
-          'Wellness- oder therapeutische Massage: Was passt zu mir?',
-          'Wellness or therapeutic massage: which is right for me?'
-        ),
-        answer: this.t(
-          'Die Wellness-Massage dient Entspannung, Regeneration und Wohlbefinden. Die therapeutische Massage arbeitet gezielt an Verspannungen und Beschwerden, mit einer kurzen Anamnese zu Beginn. Im Zweifel beraten wir dich vor Ort, welche Variante zu dir passt.',
-          "The wellness massage is for relaxation, recovery and wellbeing. The therapeutic massage works specifically on tension and complaints, with a short assessment at the start. If in doubt, we'll advise you in person which option suits you."
         ),
       },
     ];
