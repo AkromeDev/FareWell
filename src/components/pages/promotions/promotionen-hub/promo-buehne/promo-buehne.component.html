@@ -107,16 +107,16 @@
         }
         @if (active().withCode) {
           <button class="code" type="button" (click)="copy()">
-            <span class="code-txt">{{ code }}</span>
+            <span class="code-txt">{{ code() }}</span>
             <span class="code-lbl">{{ copyLabel() }}</span>
           </button>
-          <p class="fine">{{ t('Gilt für Neukund:innen, Rabatte nicht kombinierbar.', 'Valid for new clients, discounts not combinable.') }}</p>
+          <p class="fine">{{ bi(codeNote()) }}</p>
         }
         <div class="actions">
-          <a class="btn-outline" [routerLink]="link(active().path)" (click)="offerClick()">{{ t('Mehr erfahren', 'Learn more') }}</a>
+          <a class="btn-outline" [routerLink]="link(active().path)" [fragment]="active().fragment" (click)="offerClick()">{{ t('Mehr erfahren', 'Learn more') }}</a>
           <a
             class="btn-gold"
-            [href]="bookingUrl"
+            [href]="bookingUrl()"
             target="_blank"
             rel="noopener noreferrer"
             [attr.aria-label]="bookAria()"

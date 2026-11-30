@@ -1,12 +1,21 @@
+import {
+  DEZEMBER_MASSAGE,
+  dezemberMassagePrice,
+  euroAmount,
+} from 'src/app/domain/massage-dezember-promo';
+import { PRICE_TABLES } from '../price/price-data';
 import { Bi } from './promotion-page.model';
 
 /**
  * Die laufenden Aktionen, wie in src/llms.txt unter „Aktionen (aktuell)".
  * Eine Quelle für die Übersicht /promotionen und beide Varianten ihres
  * A/B-Tests. Rückseiten-Sätze (fact) stammen wörtlich aus den Aktionsseiten.
+ *
+ * Eine Aktion mit Enddatum trägt `until`; die Seiten lesen die Liste über
+ * currentPromoOffers(), das abgelaufene Aktionen weglässt.
  */
 
-export type OfferId = 'botox' | 'laser' | 'ipl' | 'elektrolyse' | 'nadelepilation' | 'microneedling';
+export type OfferId = 'massage' | 'botox' | 'laser' | 'ipl' | 'elektrolyse' | 'nadelepilation' | 'microneedling';
 
 /** Ein kleiner Rechner auf der Karte: Auswahl → Ergebnis. */
 export interface ZoneCalc {
@@ -19,6 +28,8 @@ export interface ZoneCalc {
 export interface PromoOffer {
   id: OfferId;
   path: string;
+  /** Sprungziel auf der Seite von `path`, ohne „#“. */
+  fragment?: string;
   tag: Bi;
   title: Bi;
   text: Bi;
@@ -32,6 +43,14 @@ export interface PromoOffer {
   imageAlt: Bi;
   imagePos: string;
   withCode: boolean;
+  /** Der Code dieser Aktion, wenn es nicht der Neukunden-Code PROMO_CODE ist. */
+  code?: string;
+  /** Die Bedingungen unter dem Code, wenn es nicht die des Neukunden-Codes sind. */
+  codeNote?: Bi;
+  /** Eigener Buchungslink bei Salonkee; ohne Angabe BOOKING_URL. */
+  bookingUrl?: string;
+  /** Erster Augenblick, in dem die Aktion nicht mehr gezeigt wird (Millisekunden seit 1970). */
+  until?: number;
   fact: Bi;
   foot: Bi;
   zones?: ZoneCalc;
@@ -44,7 +63,65 @@ const NB = ' ';
 const FIFTY: Bi = { de: `50${NB}%`, en: '50%' };
 const CODE_FOOT: Bi = { de: `Code ${PROMO_CODE}`, en: `Code ${PROMO_CODE}` };
 
+/** Die Bedingungen des Neukunden-Codes, unter dem Code gezeigt. */
+export const NEW_CLIENT_NOTE: Bi = {
+  de: 'Gilt für Neukund:innen, Rabatte nicht kombinierbar.',
+  en: 'Valid for new clients, discounts not combinable.',
+};
+
+/** Preis einer einzelnen Massage von Nikolaj (60 Min.) aus der Preisliste. */
+function massagePrice(de: string): number {
+  const price = PRICE_TABLES.massageNikolaj.rows.find((row) => row.de === de && !row.sessions)?.price;
+  if (price == null) throw new Error(`promotion-offers: kein Preis für „${de}“ in PRICE_TABLES.massageNikolaj`);
+  return price;
+}
+
+const SPORT = massagePrice('Sportmassage (kräftig)');
+const WELLNESS = massagePrice('Wellnessmassage (sanft)');
+/** Betrag und Eurozeichen bleiben in einer Zeile. */
+const eur = (price: number, lang: 'de' | 'en') => euroAmount(price, lang).replace(' ', NB);
+const half = (price: number, lang: 'de' | 'en') => eur(dezemberMassagePrice(price), lang);
+
+/**
+ * Die Dezember-Aktion der Massagen bei Nikolaj (src/app/domain/massage-dezember-promo.ts).
+ * Sie steht vorn, solange sie läuft, und fällt nach dem 31.12.2026 von selbst weg.
+ * „Mehr erfahren“ führt zur Preisliste: die Seite /promotionen/massage-nikolaj-nuernberg
+ * ist nur das Ziel der Google-Anzeigen. Wortwahl wie dort: Massagepraktiker, kein
+ * Heilversprechen, kein Wort zu seiner Blindheit, kein Foto von ihm.
+ */
+const MASSAGE_DEZEMBER: PromoOffer = {
+  id: 'massage',
+  path: '/price',
+  fragment: 'massage-nikolaj',
+  tag: { de: 'Massage', en: 'Massage' },
+  title: { de: 'Im Dezember: 50 % auf jede Massage bei Nikolaj', en: 'In December: 50% off every massage with Nikolaj' },
+  text: {
+    de: `Mit dem Code ${DEZEMBER_MASSAGE.code} bei der Onlinebuchung: Sportmassage ${half(SPORT, 'de')} statt ${eur(SPORT, 'de')}, Wellnessmassage ${half(WELLNESS, 'de')} statt ${eur(WELLNESS, 'de')}, je 60 Minuten.`,
+    en: `With the code ${DEZEMBER_MASSAGE.code} when you book online: sports massage ${half(SPORT, 'en')} instead of ${eur(SPORT, 'en')}, wellness massage ${half(WELLNESS, 'en')} instead of ${eur(WELLNESS, 'en')}, 60 minutes each.`,
+  },
+  short: { de: 'Jede Massage bei Nikolaj, im Dezember', en: 'Every massage with Nikolaj, in December' },
+  value: FIFTY,
+  figure: FIFTY,
+  image: '/assets/images/treatment/massage-back.webp',
+  imageAlt: { de: 'Zwei Hände massieren einen Nacken', en: 'Two hands massaging a neck' },
+  imagePos: '50% 46%',
+  withCode: true,
+  code: DEZEMBER_MASSAGE.code,
+  codeNote: {
+    de: `Gilt für Termine vom ${DEZEMBER_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
+    en: `Valid for appointments from ${DEZEMBER_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
+  },
+  bookingUrl: 'https://salonkee.de/checkout/farewell?serviceID=238612',
+  until: DEZEMBER_MASSAGE.endsAt,
+  fact: {
+    de: 'Nikolaj ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren.',
+    en: 'Nikolaj is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years.',
+  },
+  foot: { de: `Code ${DEZEMBER_MASSAGE.code}`, en: `Code ${DEZEMBER_MASSAGE.code}` },
+};
+
 export const PROMO_OFFERS: readonly PromoOffer[] = [
+  MASSAGE_DEZEMBER,
   {
     id: 'botox',
     path: '/behandlungen/botox-nuernberg',
@@ -225,3 +302,8 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
     foot: CODE_FOOT,
   },
 ];
+
+/** Die Aktionen, die jetzt laufen: PROMO_OFFERS ohne die abgelaufenen. */
+export function currentPromoOffers(now: number = Date.now()): readonly PromoOffer[] {
+  return PROMO_OFFERS.filter((offer) => offer.until === undefined || now < offer.until);
+}

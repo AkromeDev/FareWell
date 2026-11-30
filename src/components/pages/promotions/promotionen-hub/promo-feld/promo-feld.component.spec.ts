@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { PROMO_OFFERS } from '../../promotion-offers';
+import { currentPromoOffers } from '../../promotion-offers';
 import { PromoFeldComponent } from './promo-feld.component';
 
 describe('PromoFeldComponent', () => {
@@ -17,7 +17,7 @@ describe('PromoFeldComponent', () => {
 
   it('lists every offer as a row', () => {
     const rows = fixture.nativeElement.querySelectorAll('.row');
-    expect(rows.length).toBe(PROMO_OFFERS.length);
+    expect(rows.length).toBe(currentPromoOffers().length);
   });
 
   it('opens one row at a time', () => {

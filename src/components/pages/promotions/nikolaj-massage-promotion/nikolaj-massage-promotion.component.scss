@@ -29,6 +29,100 @@
   }
 }
 
+// Die Dezember-Aktion (DEZEMBER50): steht anstelle der Preiszeile, solange sie läuft.
+.december {
+  max-width: 620px;
+  margin: 0;
+  padding: 18px 20px;
+  background: rgba($gold, 0.1);
+  border: 1px solid rgba($gold, 0.55);
+  border-radius: 16px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.december-title {
+  font-family: $font-fraunces;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.15;
+  color: $gold;
+  text-wrap: balance;
+}
+
+.december .december-code {
+  margin-top: 8px;
+  font-size: 17px;
+  color: $cream;
+
+  strong {
+    padding: 2px 8px;
+    border: 1px dashed rgba($gold, 0.8);
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: $gold;
+    white-space: nowrap;
+  }
+}
+
+.december-prices {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 18px;
+    padding: 8px 0;
+    border-top: 1px solid rgba($cream, 0.14);
+    color: $cream;
+  }
+
+  strong {
+    font-size: 19px;
+    color: $gold;
+  }
+}
+
+.december-price {
+  white-space: nowrap;
+  color: rgba($cream, 0.75);
+}
+
+.december .december-fine {
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba($cream, 0.65);
+}
+
+// Mit der Aktion: „Buchen“ direkt unter dem Kasten, der Satz zu Nikolaj danach.
+.ctas-first {
+  margin-top: 22px;
+}
+
+.lead-after {
+  margin-top: 28px;
+}
+
+.december-hint {
+  margin: -8px 0 18px;
+  font-size: 13px;
+  color: rgba($cream, 0.7);
+}
+
+.december-note {
+  color: rgba($cream, 0.82);
+
+  strong {
+    color: $gold;
+    white-space: nowrap;
+  }
+}
+
 .disclaimer {
   margin-top: 24px;
   font-size: 13px;

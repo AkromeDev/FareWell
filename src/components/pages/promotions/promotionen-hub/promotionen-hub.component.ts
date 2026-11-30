@@ -4,7 +4,7 @@ import { AnalyticsService } from 'src/services/analytics.service';
 import { LanguageService } from 'src/services/language.service';
 import { SeoService } from 'src/services/seo.service';
 import { PROMO_VARIANT_PATHS, PromoExperimentService, PromoVariant } from '../promo-experiment.service';
-import { PROMO_OFFERS } from '../promotion-offers';
+import { currentPromoOffers } from '../promotion-offers';
 import { Bi, ORIGIN } from '../promotion-page.model';
 import { PromoBuehneComponent } from './promo-buehne/promo-buehne.component';
 import { PromoFeldComponent } from './promo-feld/promo-feld.component';
@@ -21,9 +21,11 @@ const PAGE_PATH = '/promotionen';
  * Kartenübersicht, so lesen Suchmaschinen und KI-Dienste ohne JavaScript
  * alle Aktionen.
  *
- * Die Anzeigenseiten /promotionen/aesthetische-medizin-nuernberg und
- * /promotionen/lippen-nuernberg stehen bewusst nicht hier: sie sind nur das
- * Ziel der Google- bzw. Instagram-Anzeigen.
+ * Die Anzeigenseiten /promotionen/aesthetische-medizin-nuernberg,
+ * /promotionen/lippen-nuernberg und /promotionen/massage-nikolaj-nuernberg
+ * stehen bewusst nicht hier: sie sind nur das Ziel der Google- bzw.
+ * Instagram-Anzeigen. Die Dezember-Aktion der Massagen (DEZEMBER50) steht
+ * deshalb mit dem Link zur Preisliste hier, bis 31.12.2026.
  */
 @Component({
   selector: 'app-promotionen-hub',
@@ -39,7 +41,8 @@ export class PromotionenHubComponent implements OnInit, OnDestroy {
   private readonly analytics = inject(AnalyticsService);
   private readonly jsonLdId = 'promotionen-schema';
 
-  readonly cards = PROMO_OFFERS;
+  /** Die laufenden Aktionen; die Dezember-Aktion der Massagen fällt nach dem 31.12.2026 weg. */
+  readonly cards = currentPromoOffers();
   /** Im Browser abwechselnd 'a' oder 'b', im Prerender null (Übersicht). */
   readonly variant: PromoVariant | null = this.experiment.next();
 
@@ -84,13 +87,13 @@ export class PromotionenHubComponent implements OnInit, OnDestroy {
       inLanguage: this.language.lang(),
       mainEntity: {
         '@type': 'ItemList',
-        numberOfItems: PROMO_OFFERS.length,
-        itemListElement: PROMO_OFFERS.map((card, index) => ({
+        numberOfItems: this.cards.length,
+        itemListElement: this.cards.map((card, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           name: this.bi(card.title),
           description: `${this.bi(card.tag)}: ${this.bi(card.text)}`,
-          url: `${ORIGIN}${this.link(card.path)}`,
+          url: `${ORIGIN}${this.link(card.path)}${card.fragment ? `#${card.fragment}` : ''}`,
         })),
       },
     });

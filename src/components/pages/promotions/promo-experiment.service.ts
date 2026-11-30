@@ -81,16 +81,17 @@ export class PromoExperimentService {
   /**
    * Buchungsklick: dasselbe generate_lead wie booking-cta, dazu die Variante.
    * Öffnet Salonkee in einem neuen Tab, sobald gtag das Ereignis abgeschickt
-   * hat, spätestens nach 800 ms.
+   * hat, spätestens nach 800 ms. `url` ist der Buchungslink der Aktion, wenn
+   * sie einen eigenen hat.
    */
-  book(event: MouseEvent, where: string, label: string): void {
+  book(event: MouseEvent, where: string, label: string, url: string = BOOKING_URL): void {
     if (!this.isBrowser) return;
     event.preventDefault();
     let opened = false;
     const open = () => {
       if (opened) return;
       opened = true;
-      window.open(BOOKING_URL, '_blank', 'noopener,noreferrer');
+      window.open(url, '_blank', 'noopener,noreferrer');
     };
     if (!window.gtag) {
       open();
@@ -108,12 +109,15 @@ export class PromoExperimentService {
     setTimeout(open, 800);
   }
 
-  /** Kopiert den Neukunden-Code; 'fail', wenn der Browser es nicht erlaubt. */
-  async copyCode(where: string): Promise<'ok' | 'fail'> {
+  /**
+   * Kopiert den Code einer Aktion, ohne Angabe den Neukunden-Code; 'fail', wenn
+   * der Browser es nicht erlaubt.
+   */
+  async copyCode(where: string, code: string = PROMO_CODE): Promise<'ok' | 'fail'> {
     this.track('promo_code_copy', { where });
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(PROMO_CODE);
+        await navigator.clipboard.writeText(code);
         return 'ok';
       }
     } catch {
@@ -121,7 +125,7 @@ export class PromoExperimentService {
     }
     try {
       const ta = document.createElement('textarea');
-      ta.value = PROMO_CODE;
+      ta.value = code;
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';

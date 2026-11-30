@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { PROMO_OFFERS } from '../../promotion-offers';
+import { currentPromoOffers } from '../../promotion-offers';
 import { PromoBuehneComponent } from './promo-buehne.component';
 
 describe('PromoBuehneComponent', () => {
@@ -16,8 +16,8 @@ describe('PromoBuehneComponent', () => {
   });
 
   it('puts every offer on the ring, each with a back side', () => {
-    expect(fixture.nativeElement.querySelectorAll('.slot').length).toBe(PROMO_OFFERS.length);
-    expect(fixture.nativeElement.querySelectorAll('.back').length).toBe(PROMO_OFFERS.length);
+    expect(fixture.nativeElement.querySelectorAll('.slot').length).toBe(currentPromoOffers().length);
+    expect(fixture.nativeElement.querySelectorAll('.back').length).toBe(currentPromoOffers().length);
   });
 
   it('turns the front card over and back', () => {

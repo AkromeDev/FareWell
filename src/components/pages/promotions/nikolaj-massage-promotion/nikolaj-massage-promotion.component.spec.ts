@@ -64,6 +64,38 @@ describe('NikolajMassagePromotionComponent', () => {
     expect(text()).not.toMatch(/PLATZHALTER|PLACEHOLDER/);
   });
 
+  describe('Dezember-Aktion DEZEMBER50', () => {
+    const at = (date: Date): string => {
+      jasmine.clock().install();
+      jasmine.clock().mockDate(date);
+      try {
+        const dated = TestBed.createComponent(NikolajMassagePromotionComponent);
+        dated.detectChanges();
+        return dated.nativeElement.textContent.replace(/\s+/g, ' ');
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    };
+
+    it('zeigt im Dezember den Code, beide Preise und die Ausnahme der Karten', () => {
+      const dezember = at(new Date('2026-12-10T12:00:00+01:00'));
+      expect(dezember).toContain('Im Dezember: 50 % auf jede Massage bei Nikolaj');
+      expect(dezember).toContain('DEZEMBER50');
+      expect(dezember).toContain('47,50 € statt 95 €');
+      expect(dezember).toContain('42,50 € statt 85 €');
+      expect(dezember).toContain('Gilt für Termine vom 01.12. bis 31.12.2026. Die 5er- und 10er-Karte sind ausgenommen.');
+      expect(dezember).toContain('Keine Heilbehandlung');
+      expect(dezember).not.toContain('ERSTEBEHANDLUNG');
+    });
+
+    it('zeigt ab dem 01.01.2027 nichts mehr davon, nur die regulären Preise', () => {
+      const januar = at(new Date('2027-01-01T00:00:00+01:00'));
+      expect(januar).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);
+      expect(januar).toContain('95 €');
+      expect(januar).toContain('85 €');
+    });
+  });
+
   it('meldet Buchen, Telefon und WhatsApp an Analytics', () => {
     const calls: unknown[][] = [];
     const before = window.gtag;

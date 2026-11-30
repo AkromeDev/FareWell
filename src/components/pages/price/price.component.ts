@@ -5,6 +5,12 @@ import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { SeoService } from 'src/services/seo.service';
 import { LanguageService } from 'src/services/language.service';
 import {
+  DEZEMBER_MASSAGE,
+  dezemberMassageActive,
+  dezemberMassagePrice,
+  euroAmount,
+} from 'src/app/domain/massage-dezember-promo';
+import {
   GUIDE_COMPONENTS,
   GuideLang,
   GuideStat,
@@ -39,6 +45,24 @@ interface PriceFaqEntry {
   aEn: string;
 }
 
+interface PromoPrice {
+  /** Mit dem Code. */
+  price: number;
+  /** Regulär, wie in der Tabelle. */
+  was: number;
+}
+
+/** Die zwei Massagen der Dezember-Aktion; null, wenn eine der Zeilen keinen Preis hat. */
+function dezemberPromoOf(rows: PriceRow[]): { code: string; sport: PromoPrice; wellness: PromoPrice } | null {
+  const single = (de: string): PromoPrice | null => {
+    const was = rows.find((row) => row.de === de && !row.sessions)?.price;
+    return was == null ? null : { was, price: dezemberMassagePrice(was) };
+  };
+  const sport = single('Sportmassage (kräftig)');
+  const wellness = single('Wellnessmassage (sanft)');
+  return sport && wellness ? { code: DEZEMBER_MASSAGE.code, sport, wellness } : null;
+}
+
 /**
  * Zweisprachige Preisseite im Guide-Look (siehe FAQ/Onboarding): Preise kommen
  * ausschließlich aus price-data.ts und speisen Tabellen und JSON-LD
@@ -64,6 +88,12 @@ export class PriceComponent implements OnInit, OnDestroy {
   }
 
   readonly tables = PRICE_TABLES;
+
+  /**
+   * Die Dezember-Aktion der Massagen bei Nikolaj (Code DEZEMBER50), oder null nach
+   * dem 31.12.2026. Die Preise mit dem Code kommen aus denselben Zeilen wie die Tabelle.
+   */
+  readonly dezemberPromo = dezemberMassageActive() ? dezemberPromoOf(PRICE_TABLES.massageNikolaj.rows) : null;
 
   /** Laser-Zonen als Akkordeon: Gesicht, Körper, Intim nach Anatomie (Vulva/Penis). */
   readonly laserTables: PriceTable[] = [
@@ -189,6 +219,11 @@ export class PriceComponent implements OnInit, OnDestroy {
       return this.t('Kostenlos', 'Free');
     }
     return this.lang === 'en' ? `€${row.price}` : `${row.price} €`;
+  }
+
+  /** Ein Betrag mit Cent, wo er welche hat: „47,50 €“, auf Englisch „€47.50“. */
+  amount(value: number): string {
+    return euroAmount(value, this.lang === 'en' ? 'en' : 'de');
   }
 
   duration(row: PriceRow): string {

@@ -14,7 +14,7 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from 'src/services/language.service';
 import { PromoExperimentService } from '../../promo-experiment.service';
 import { Bi } from '../../promotion-page.model';
-import { BOOKING_URL, OfferId, PROMO_CODE, PROMO_OFFERS } from '../../promotion-offers';
+import { BOOKING_URL, NEW_CLIENT_NOTE, OfferId, PROMO_CODE, currentPromoOffers } from '../../promotion-offers';
 import { sizeOf, srcsetOf } from 'src/services/responsive-images';
 
 /** Anteil gemähter Haare, ab dem der Code erscheint, und ab dem der Rest von selbst geht. */
@@ -52,10 +52,13 @@ export class PromoFeldComponent {
   private readonly experiment = inject(PromoExperimentService);
   private readonly zone = inject(NgZone);
 
-  readonly offers = PROMO_OFFERS;
+  /** Die laufenden Aktionen; eine abgelaufene (Dezember-Aktion der Massagen) steht nicht mehr in der Liste. */
+  readonly offers = currentPromoOffers();
   readonly srcsetOf = srcsetOf;
   readonly sizeOf = sizeOf;
+  /** Der Neukunden-Code des Feldes; eine Aktion mit eigenem Code zeigt ihren in ihrer Zeile. */
   readonly code = PROMO_CODE;
+  readonly newClientNote = NEW_CLIENT_NOTE;
   readonly bookingUrl = BOOKING_URL;
 
   readonly revealed = signal(false);
@@ -195,12 +198,12 @@ export class PromoFeldComponent {
     this.experiment.track('promo_offer_click', { offer: id });
   }
 
-  book(event: MouseEvent, where: string): void {
-    this.experiment.book(event, where, this.bookLabel());
+  book(event: MouseEvent, where: string, url: string = BOOKING_URL): void {
+    this.experiment.book(event, where, this.bookLabel(), url);
   }
 
-  copy(where: string): void {
-    this.experiment.copyCode(where).then((r) => {
+  copy(where: string, code: string = PROMO_CODE): void {
+    this.experiment.copyCode(where, code).then((r) => {
       this.copied.set(r);
       clearTimeout(this.copyTimer);
       this.copyTimer = window.setTimeout(() => this.copied.set(null), 2200);

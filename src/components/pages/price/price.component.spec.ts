@@ -22,4 +22,39 @@ describe('PriceComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  describe('Dezember-Aktion der Massagen bei Nikolaj', () => {
+    const massageAt = (date: Date): string => {
+      jasmine.clock().install();
+      jasmine.clock().mockDate(date);
+      try {
+        const dated = TestBed.createComponent(PriceComponent);
+        dated.detectChanges();
+        const section: HTMLElement = dated.nativeElement.querySelector('#massage-nikolaj');
+        const german = section.cloneNode(true) as HTMLElement;
+        german.querySelectorAll('.lang.en').forEach((el) => el.remove());
+        return (german.textContent ?? '').replace(/\s+/g, ' ');
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    };
+
+    it('nennt im Dezember den Code und die Preise mit Code, und lässt die Tabelle regulär', () => {
+      const dezember = massageAt(new Date('2026-12-10T12:00:00+01:00'));
+      expect(dezember).toContain('den Code DEZEMBER50 ein');
+      expect(dezember).toContain('vom 01.12. bis 31.12.2026');
+      expect(dezember).toContain('47,50 € statt 95 €');
+      expect(dezember).toContain('42,50 € statt 85 €');
+      expect(dezember).toContain('Die 5er- und 10er-Karte sind ausgenommen.');
+      expect(dezember).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
+      expect(dezember).toContain('Keine Heilbehandlung');
+      expect(dezember).not.toContain('ERSTEBEHANDLUNG');
+    });
+
+    it('zeigt ab dem 01.01.2027 nur noch die regulären Preise', () => {
+      const januar = massageAt(new Date('2027-01-01T00:00:00+01:00'));
+      expect(januar).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);
+      expect(januar).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
+    });
+  });
 });
