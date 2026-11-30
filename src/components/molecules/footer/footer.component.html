@@ -117,12 +117,15 @@
           ><span class="lang de">Physiotherapeut:in</span
           ><span class="lang en">Physiotherapist</span></a
         >
+        <!-- Nicht auf der Anzeigenseite der Massagen bei Nikolaj: dort steht kein Wort, das ihn mit Blindheit verbindet. -->
+        @if (!hidesBlindJobLink) {
         <a
           [routerLink]="p('/karriere/masseur-bademeister-blind-nuernberg')"
           class="no-underline career-wrap"
           ><span class="lang de">Blinde:r Masseur:in</span
           ><span class="lang en">Blind massage therapist</span></a
         >
+        }
         <a [routerLink]="p('/karriere/yoga-nuernberg')" class="no-underline"
           ><span class="lang de">Yoga-Lehrer:in</span
           ><span class="lang en">Yoga teacher</span></a

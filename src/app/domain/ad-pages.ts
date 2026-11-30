@@ -18,6 +18,12 @@ import adPages from './ad-pages.json';
  * - linkedFromStandalone: die Seiten, auf die eine eigenständige Seite
  *   verlinken darf. Auch ihr Footer zeigt diesen Link nicht, damit ihr HTML
  *   keinen Wirkstoffnamen trägt.
+ * - noBlindJobLink: Seiten, deren Footer den Link zur Stellenanzeige
+ *   „Blinde:r Masseur:in“ nicht zeigt. Das ist die Anzeigenseite der Massagen
+ *   bei Nikolaj (JC, 30.11.2026): sie handelt von ihm, und ohne seine
+ *   schriftliche Einwilligung (Art. 9 DSGVO) steht dort kein Wort, das ihn mit
+ *   Blindheit verbindet, auch nicht im Fuß der Seite. Auf allen anderen Seiten
+ *   bleibt der Link.
  */
 const LANG_PREFIX = /^\/(en|uk|tr)(?=\/|$)/;
 
@@ -36,4 +42,9 @@ export function isStandaloneAdPage(url: string): boolean {
 export function hidesDrugTermLinks(url: string): boolean {
   const path = pagePath(url);
   return adPages.adPages.includes(path) || adPages.linkedFromStandalone.includes(path);
+}
+
+/** Fehlt im Footer dieser Seite der Link zur Stellenanzeige „Blinde:r Masseur:in“? */
+export function hidesBlindJobLink(url: string): boolean {
+  return adPages.noBlindJobLink.includes(pagePath(url));
 }

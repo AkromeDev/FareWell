@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 
 import { FooterComponent } from './footer.component';
 
@@ -21,6 +21,33 @@ describe('FooterComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  describe('Stellenlink „Blinde:r Masseur:in“', () => {
+    const jobLink = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('a[href$="/karriere/masseur-bademeister-blind-nuernberg"]');
+    let url: jasmine.Spy<() => string>;
+    beforeEach(() => {
+      url = spyOnProperty(TestBed.inject(Router), 'url', 'get');
+    });
+    const at = (address: string) => {
+      url.and.returnValue(address);
+      fixture.detectChanges();
+    };
+
+    it('steht im Footer jeder anderen Seite', () => {
+      at('/price');
+      expect(jobLink()?.textContent).toContain('Blinde:r Masseur:in');
+    });
+
+    it('fehlt auf der Anzeigenseite der Massagen bei Nikolaj, deutsch und englisch, und mit ihm jedes Wort zur Blindheit', () => {
+      for (const address of ['/promotionen/massage-nikolaj-nuernberg?gclid=abc', '/en/promotionen/massage-nikolaj-nuernberg']) {
+        at(address);
+        expect(jobLink()).withContext(address).toBeNull();
+        const el = fixture.nativeElement as HTMLElement;
+        expect(el.textContent + ' ' + el.innerHTML).withContext(address).not.toMatch(/blind|sehbehindert/i);
+      }
+    });
   });
 
   describe('Unter einem Dach', () => {
