@@ -167,8 +167,8 @@ export class KarriereHubComponent implements OnInit, OnDestroy {
       {
         icon: '👐',
         title: t(
-          'Masseur:in oder Physio, blind oder sehbehindert',
-          'Massage therapist or physio, blind or visually impaired',
+          'Blinde:r Masseur:in',
+          'Blind massage therapist',
         ),
         text: t(
           'Für Masseur:innen, medizinische Bademeister:innen und Physiotherapeut:innen, die blind oder sehbehindert sind: eine eigene Seite, die die praktischen Fragen direkt beantwortet. Festanstellung oder selbständig, beides ist offen.',
