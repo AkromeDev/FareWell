@@ -21,3 +21,19 @@
 # treatment is not a promotion.
 /promotionen/botox-nuernberg        /behandlungen/botox-nuernberg        301
 /en/promotionen/botox-nuernberg     /en/behandlungen/botox-nuernberg     301
+
+# Retired pages (301). The Wellness Massage and the Therapeutische Massage left
+# the offer on 29.11.2026; their addresses lead to the massages with Nikolaj in
+# the price list, in every language.
+/behandlungen/massage                       /price#massage-nikolaj       301
+/behandlungen/wellness-massage              /price#massage-nikolaj       301
+/behandlungen/therapeutische-massage        /price#massage-nikolaj       301
+/en/behandlungen/massage                    /en/price#massage-nikolaj    301
+/en/behandlungen/wellness-massage           /en/price#massage-nikolaj    301
+/en/behandlungen/therapeutische-massage     /en/price#massage-nikolaj    301
+/uk/behandlungen/massage                    /uk/price#massage-nikolaj    301
+/uk/behandlungen/wellness-massage           /uk/price#massage-nikolaj    301
+/uk/behandlungen/therapeutische-massage     /uk/price#massage-nikolaj    301
+/tr/behandlungen/massage                    /tr/price#massage-nikolaj    301
+/tr/behandlungen/wellness-massage           /tr/price#massage-nikolaj    301
+/tr/behandlungen/therapeutische-massage     /tr/price#massage-nikolaj    301

@@ -582,121 +582,90 @@
       </div>
     </app-guide-section>
 
-    <!-- 08 · Wellness Massage -->
+    <!-- 08 · Ästhetische Medizin mit Dr. med. Andrea Leo. Die Preise kommen allein
+         aus aesthetische-medizin.prices.ts, derselben Liste wie auf seiner Seite;
+         hier wird kein Preis ein zweites Mal geschrieben. -->
     <app-guide-section
       index="08"
-      [heading]="t('Wellness Massage: Preise', 'Wellness massage prices')"
-      sectionId="wellness-massage"
+      [heading]="
+        t(
+          'Ästhetische Medizin mit Dr. med. Andrea Leo: Preise',
+          'Aesthetic medicine with Dr. med. Andrea Leo: prices'
+        )
+      "
+      sectionId="aesthetische-medizin"
     >
       <p class="gd-lead-p gd-read" appReveal>
         <span class="lang de">
-          Zeit zum Durchatmen: klassische Rücken-Schulter-Nacken-Arbeit, tiefenentspannende
-          Ganzkörpermassage mit warmen Aromaölen auf naturreiner Mandelöl-Basis oder eine
-          kompakte Teilkörpermassage für den Bereich, der gerade am meisten Aufmerksamkeit
-          braucht.
+          Dr. med. Andrea Leo behandelt in eigener ärztlicher Verantwortung in den Räumen von
+          FareWell. Hier steht seine Preisliste, dieselbe wie auf seiner Seite
+          <a [routerLink]="p('/behandlungen/aesthetische-medizin')">Ästhetische Medizin</a>. Tippe
+          auf einen Bereich, um die Preise zu öffnen.
         </span>
         <span class="lang en">
-          Time to breathe: classic back, shoulder and neck work, a deeply relaxing full-body
-          massage with warm aroma oils on a pure almond-oil base, or a compact partial-body
-          massage for the area that needs the most attention right now.
+          Dr. med. Andrea Leo treats under his own medical responsibility on FareWell's premises.
+          This is his price list, the same as on his page
+          <a [routerLink]="p('/behandlungen/aesthetische-medizin')">Aesthetic medicine</a>. Tap an
+          area to open its prices.
         </span>
       </p>
-      <div
-        class="gd-table-wrap gd-table-wrap--price"
-        appReveal
-        tabindex="0"
-        role="region"
-        [attr.aria-label]="t('Preise Wellness Massage', 'Wellness massage prices')"
-      >
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{{ t('Massage', 'Massage') }}</th>
-              <th scope="col" class="num">{{ t('Preis', 'Price') }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of tables.wellnessMassage.rows; track $index) {
-              <tr>
-                <td>{{ t(row.de, row.en) }} ({{ duration(row) }})</td>
-                <td class="num">{{ price(row) }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-      <div class="gd-read">
-        <app-faq-item [question]="t(faqs['wellnessMassage'].qDe, faqs['wellnessMassage'].qEn)">
-          <p>{{ t(faqs['wellnessMassage'].aDe, faqs['wellnessMassage'].aEn) }}</p>
+      @for (group of leoGroups; track group.id) {
+        <app-faq-item [question]="t(group.title.de, group.title.en)" [open]="$first">
+          <div
+            class="gd-table-wrap gd-table-wrap--price"
+            tabindex="0"
+            role="region"
+            [attr.aria-label]="t('Preise ' + group.title.de, 'Prices ' + group.title.en)"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">{{ t('Behandlung', 'Treatment') }}</th>
+                  <th scope="col" class="num">{{ t('Preis', 'Price') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of group.items; track $index) {
+                  <tr>
+                    <td>{{ leoName(item) }}</td>
+                    <td class="num">{{ leoPrice(item) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
         </app-faq-item>
-      </div>
-    </app-guide-section>
-
-    <!-- 09 · Therapeutische Massage -->
-    <app-guide-section
-      index="09"
-      [heading]="t('Therapeutische Massage: Preise', 'Therapeutic massage prices')"
-      sectionId="therapeutische-massage"
-    >
-      <p class="gd-lead-p gd-read" appReveal>
-        <span class="lang de">
-          Für muskuläre Verspannungen, sportliche Belastung und Bewegungseinschränkungen: Im
-          Ersttermin nehmen wir uns Zeit für Anamnese und Befundaufnahme, damit jede Massage
-          gezielt auf dich abgestimmt ist. Das
-          <a [routerLink]="p('/price')" fragment="beratung">Beratungsgespräch</a> ist kostenlos.
-        </span>
-        <span class="lang en">
-          For muscular tension, athletic strain and restricted mobility: in the first
-          appointment we take time for an intake and assessment so every massage is tailored to
-          you. The <a [routerLink]="p('/price')" fragment="beratung">consultation</a> is free.
-        </span>
-      </p>
-      <div
-        class="gd-table-wrap gd-table-wrap--price"
-        appReveal
-        tabindex="0"
-        role="region"
-        [attr.aria-label]="t('Preise Therapeutische Massage', 'Therapeutic massage prices')"
-      >
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{{ t('Behandlung', 'Treatment') }}</th>
-              <th scope="col" class="num">{{ t('Preis', 'Price') }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of tables.therapeutischeMassage.rows; track $index) {
-              <tr>
-                <td>{{ t(row.de, row.en) }} ({{ duration(row) }})</td>
-                <td class="num">{{ price(row) }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
+      }
       <div class="gd-read">
-        <app-guide-note variant="warn" [label]="t('Wichtig', 'Please note')">
+        <app-guide-note variant="tip" [label]="t('Zu den Preisen', 'About the prices')">
           <span class="lang de">
-            Es erfolgt keine medizinische Diagnose und keine Heilbehandlung. Diagnosen stellen
-            ausschließlich befugte medizinische Fachkräfte.
+            Preise mit „ab“ sind Startpreise zur Orientierung, die übrigen sind Festpreise. Bei
+            einem Startpreis richtet sich der endgültige Preis nach Befund, Behandlungsumfang,
+            Produktmenge und dem ärztlich festgelegten Behandlungskonzept und wird dir vor der
+            Behandlung genannt. Beratung und Aufklärung gehen jeder Behandlung voraus.
+            Ästhetische Behandlungen sind in der Regel Privatleistungen.
           </span>
           <span class="lang en">
-            No medical diagnosis and no curative treatment is provided. Diagnoses may only be
-            made by authorised medical professionals.
+            Prices marked "from" are starting prices for orientation, the others are fixed prices.
+            For a starting price, the final price depends on the findings, the extent of treatment,
+            the amount of product and the treatment plan set by the doctor, and is given to you
+            before treatment. Consultation and informed consent precede every treatment. Aesthetic
+            treatments are as a rule private services.
           </span>
         </app-guide-note>
-        <app-faq-item
-          [question]="t(faqs['therapeutischeMassage'].qDe, faqs['therapeutischeMassage'].qEn)"
-        >
-          <p>{{ t(faqs['therapeutischeMassage'].aDe, faqs['therapeutischeMassage'].aEn) }}</p>
-        </app-faq-item>
       </div>
     </app-guide-section>
 
-    <!-- 10 · Massage bei Nikolaj -->
+    <!-- Alte Anker der Wellness Massage und der Therapeutischen Massage (beide
+         bis 29.11.2026 eigene Abschnitte): Links aus Suchergebnissen landen bei
+         den Massagen, die es gibt. Leer, also unsichtbar für Screenreader und
+         Layout. -->
+    <span id="wellness-massage"></span>
+    <span id="therapeutische-massage"></span>
+
+    <!-- 09 · Massage bei Nikolaj -->
     <app-guide-section
-      index="10"
+      index="09"
       [heading]="t('Massage bei Nikolaj: Preise', 'Massage with Nikolaj: prices')"
       sectionId="massage-nikolaj"
     >
@@ -715,6 +684,27 @@
             both 60 minutes: firm or gentle.
           </span>
         </p>
+        @if (dezemberPromo; as promo) {
+          <!-- Dezember-Aktion DEZEMBER50: verschwindet nach dem 31.12.2026 von selbst
+               (src/app/domain/massage-dezember-promo.ts). Die Tabelle zeigt die regulären Preise. -->
+          <app-guide-note variant="win" [label]="t('Im Dezember: 50 % mit Code', 'In December: 50% off with a code')">
+            <span class="lang de">
+              Im Dezember bekommst du 50 % auf jede Massage bei Nikolaj: Gib bei der Onlinebuchung
+              den Code <strong>DEZEMBER50</strong> ein. Er gilt für Termine vom 01.12. bis
+              31.12.2026. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
+              {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }}
+              statt {{ amount(promo.wellness.was) }}. Die 5er- und 10er-Karte sind ausgenommen.
+            </span>
+            <span class="lang en">
+              In December you get 50% off every massage with Nikolaj: enter the code
+              <strong>DEZEMBER50</strong> when you book online. It is valid for appointments from
+              1 to 31 December 2026. With it the sports massage costs
+              {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness
+              massage {{ amount(promo.wellness.price) }} instead of
+              {{ amount(promo.wellness.was) }}. The packs of 5 and 10 are excluded.
+            </span>
+          </app-guide-note>
+        }
         <h3>{{ t('Sportmassage, 60 Minuten: Nikolajs Empfehlung', 'Sports massage, 60 minutes: Nikolaj’s recommendation') }}</h3>
         <p>
           <span class="lang de">
@@ -791,9 +781,9 @@
       </div>
     </app-guide-section>
 
-    <!-- 11 · Gut zu wissen -->
+    <!-- 10 · Gut zu wissen -->
     <app-guide-section
-      index="11"
+      index="10"
       [heading]="t('Gut zu wissen', 'Good to know')"
       sectionId="gut-zu-wissen"
     >

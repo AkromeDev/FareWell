@@ -126,23 +126,23 @@
                       }
                       <div class="actions">
                         @if (o.withCode) {
-                          <button class="code" type="button" (click)="copy(o.id)">
-                            <span class="code-txt">{{ code }}</span>
+                          <button class="code" type="button" (click)="copy(o.id, o.code)">
+                            <span class="code-txt">{{ o.code ?? code }}</span>
                             <span class="code-lbl">{{ copyLabel() }}</span>
                           </button>
                         }
-                        <a class="btn-outline" [routerLink]="link(o.path)" (click)="offerClick(o.id)">{{ t('Mehr erfahren', 'Learn more') }}</a>
+                        <a class="btn-outline" [routerLink]="link(o.path)" [fragment]="o.fragment" (click)="offerClick(o.id)">{{ t('Mehr erfahren', 'Learn more') }}</a>
                         <a
                           class="btn-gold"
-                          [href]="bookingUrl"
+                          [href]="o.bookingUrl ?? bookingUrl"
                           target="_blank"
                           rel="noopener noreferrer"
                           [attr.aria-label]="bookAria()"
-                          (click)="book($event, 'feld-' + o.id)"
+                          (click)="book($event, 'feld-' + o.id, o.bookingUrl)"
                         >{{ bookLabel() }}</a>
                       </div>
                       @if (o.withCode) {
-                        <p class="fine">{{ t('Gilt für Neukund:innen, Rabatte nicht kombinierbar.', 'Valid for new clients, discounts not combinable.') }}</p>
+                        <p class="fine">{{ bi(o.codeNote ?? newClientNote) }}</p>
                       }
                     </div>
                     <img class="panel-img" [src]="o.image" [attr.srcset]="srcsetOf(o.image)" sizes="(max-width: 700px) 90vw, 480px" [attr.width]="sizeOf(o.image).width" [attr.height]="sizeOf(o.image).height" [alt]="bi(o.imageAlt)" loading="lazy" decoding="async" [style.object-position]="o.imagePos" />

@@ -1,4 +1,6 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
+import { DEZEMBER_MASSAGE, dezemberMassageActive, dezemberMassagePrice } from 'src/app/domain/massage-dezember-promo';
 import { LanguageService } from 'src/services/language.service';
 import { SeoService } from 'src/services/seo.service';
 import { PRICE_TABLES, PriceRow } from '../../price/price-data';
@@ -42,6 +44,14 @@ interface Highlight {
 const ROWS: PriceRow[] = PRICE_TABLES.massageNikolaj.rows;
 const rowsNamed = (de: string) => ROWS.filter((r) => r.de === de && !r.sessions);
 
+/** Eine Zeile des Dezember-Hinweises: der Preis mit dem Code neben dem regulären. */
+interface PromoLine {
+  id: string;
+  name: Bi;
+  price: number;
+  was: number;
+}
+
 const HIGHLIGHTS: Highlight[] = [
   {
     id: 'sport',
@@ -78,10 +88,14 @@ const HIGHLIGHTS: Highlight[] = [
  * Heilversprechen, mit dem Hinweis „keine Heilbehandlung“. Kein Wort zu seiner
  * Blindheit und kein Foto von ihm, solange seine schriftliche Einwilligung fehlt
  * (Art. 9 DSGVO); die spec.ts prüft das.
+ *
+ * Im Dezember 2026 steht oben die Aktion DEZEMBER50 (50 % auf jede Massage, wie in
+ * den Anzeigen und in Salonkee). Sie verschwindet nach dem 31.12.2026 von selbst.
  */
 @Component({
   selector: 'app-nikolaj-massage-promotion',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './nikolaj-massage-promotion.component.html',
   styleUrls: ['../promotion-page.scss', './nikolaj-massage-promotion.component.scss'],
 })
@@ -101,6 +115,27 @@ export class NikolajMassagePromotionComponent implements OnInit {
   /** Preis der Sportmassage (60 Min.), für die erste Zeile der Seite. */
   readonly mainPrice = rowsNamed('Sportmassage (kräftig)').find((r) => r.minutes === 60)?.price;
 
+  /**
+   * Die Dezember-Aktion (Code DEZEMBER50, src/app/domain/massage-dezember-promo.ts),
+   * oder null nach dem 31.12.2026: dann zeigt die Seite wieder nur die regulären Preise.
+   */
+  readonly promo: { code: string; lines: PromoLine[] } | null = dezemberMassageActive()
+    ? {
+        code: DEZEMBER_MASSAGE.code,
+        lines: [
+          { id: 'sport', name: { de: 'Sportmassage', en: 'Sports massage' }, row: rowsNamed('Sportmassage (kräftig)')[0] },
+          { id: 'wellness', name: { de: 'Wellnessmassage', en: 'Wellness massage' }, row: rowsNamed('Wellnessmassage (sanft)')[0] },
+        ].flatMap(({ id, name, row }) =>
+          row?.price != null ? [{ id, name, was: row.price, price: dezemberMassagePrice(row.price) }] : [],
+        ),
+      }
+    : null;
+
+  /** Der Preis einer Massage mit dem Code der Dezember-Aktion. */
+  reduced(price: number): number {
+    return dezemberMassagePrice(price);
+  }
+
   bookingFor(id: number): string {
     return SALONKEE + id;
   }
@@ -116,8 +151,11 @@ export class NikolajMassagePromotionComponent implements OnInit {
     return `${this.t(row.de, row.en)} (${this.t(minutes, minutes.replace('Min.', 'min'))})`;
   }
 
+  /** „95 €“; mit Cent „47,50 €“, auf Englisch „47.50 €“. */
   euro(price: number | null): string {
-    return price === null ? '' : `${price} €`;
+    if (price === null) return '';
+    if (Number.isInteger(price)) return `${price} €`;
+    return `${this.t(price.toFixed(2).replace('.', ','), price.toFixed(2))} €`;
   }
 
   track(kind: AdClick, location: string): void {

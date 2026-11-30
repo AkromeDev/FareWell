@@ -2,20 +2,56 @@
   <div class="wrap">
     <p class="eyebrow">{{ t('Massage · Nürnberg', 'Massage · Nuremberg') }}</p>
     <h1>{{ t('Sportmassage bei', 'Sports massage with') }} <em>Nikolaj</em></h1>
-    <p class="offer">
-      <strong>{{ euro(mainPrice ?? null) }}</strong>&ngsp;<span>{{ t('60 Minuten, kräftig und tief', '60 minutes, firm and deep') }}</span>
-    </p>
-    <p class="lead">
-      {{ t(
-        'Nikolaj ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren. Bei FareWell, Frauentorgraben 5, Nürnberg, 2 Minuten vom Hauptbahnhof.',
-        'Nikolaj is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years. At FareWell, Frauentorgraben 5, Nuremberg, 2 minutes from the main station.'
-      ) }}
-    </p>
-    <div class="ctas">
+    @if (promo; as promo) {
+      <div class="december" id="dezember">
+        <p class="december-title">
+          {{ t('Im Dezember: 50 % auf jede Massage bei Nikolaj', 'In December: 50% off every massage with Nikolaj') }}
+        </p>
+        <p class="december-code">
+          {{ t('Code', 'Enter the code') }} <strong>{{ promo.code }}</strong>
+          {{ t('bei der Onlinebuchung eingeben.', 'when you book online.') }}
+        </p>
+        <ul class="december-prices">
+          @for (line of promo.lines; track line.id) {
+            <li>
+              <span>{{ bi(line.name) }}</span>
+              <span class="december-price"><strong>{{ euro(line.price) }}</strong> {{ t('statt', 'instead of') }} {{ euro(line.was) }}</span>
+            </li>
+          }
+        </ul>
+        <p class="december-fine">
+          {{ t(
+            'Gilt für Termine vom 01.12. bis 31.12.2026. Die 5er- und 10er-Karte sind ausgenommen.',
+            'Valid for appointments from 1 to 31 December 2026. The packs of 5 and 10 are excluded.'
+          ) }}
+        </p>
+      </div>
+    } @else {
+      <p class="offer">
+        <strong>{{ euro(mainPrice ?? null) }}</strong>&ngsp;<span>{{ t('60 Minuten, kräftig und tief', '60 minutes, firm and deep') }}</span>
+      </p>
+    }
+    <ng-template #lead>
+      <p class="lead" [class.lead-after]="promo">
+        {{ t(
+          'Nikolaj ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren. Bei FareWell, Frauentorgraben 5, Nürnberg, 2 Minuten vom Hauptbahnhof.',
+          'Nikolaj is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years. At FareWell, Frauentorgraben 5, Nuremberg, 2 minutes from the main station.'
+        ) }}
+      </p>
+    </ng-template>
+    <!-- Mit der Dezember-Aktion steht „Buchen“ direkt unter dem Code, der Satz zu Nikolaj danach:
+         auf dem Handy bleibt der Knopf so ohne Scrollen sichtbar. -->
+    @if (!promo) {
+      <ng-container [ngTemplateOutlet]="lead" />
+    }
+    <div class="ctas" [class.ctas-first]="promo">
       <a class="btn-gold" [href]="bookingUrl" (click)="track('booking', 'hero')" target="_blank" rel="noopener noreferrer">{{ t('Direkt online buchen', 'Book online now') }}</a>
       <a class="btn-outline" [href]="phoneHref" (click)="track('phone', 'hero')">{{ phoneLabel }}</a>
       <a class="btn-outline" [href]="whatsappHref" (click)="track('whatsapp', 'hero')" target="_blank" rel="noopener noreferrer">WhatsApp</a>
     </div>
+    @if (promo) {
+      <ng-container [ngTemplateOutlet]="lead" />
+    }
     <p class="disclaimer">
       {{ t(
         'Wellness- und Sportmassage zur Entspannung und Regeneration. Keine Heilbehandlung, ersetzt keine ärztliche oder physiotherapeutische Behandlung.',
@@ -36,9 +72,19 @@
           <p>{{ bi(item.text) }}</p>
           <ul class="prices">
             @for (row of item.rows; track $index) {
-              <li><span>{{ row.minutes }} {{ t('Min.', 'min') }}</span><span class="price">{{ euro(row.price) }}</span></li>
+              <li>
+                <span>{{ row.minutes }} {{ t('Min.', 'min') }}</span>
+                @if (promo && row.price !== null) {
+                  <span class="price">{{ euro(reduced(row.price)) }}<s class="was">{{ euro(row.price) }}</s></span>
+                } @else {
+                  <span class="price">{{ euro(row.price) }}</span>
+                }
+              </li>
             }
           </ul>
+          @if (promo; as promo) {
+            <p class="december-hint">{{ t('Im Dezember mit dem Code', 'In December with the code') }} {{ promo.code }}</p>
+          }
           <a class="btn-gold book" [href]="bookingFor(item.serviceId)" (click)="track('booking', item.id)" target="_blank" rel="noopener noreferrer">{{ t('Buchen', 'Book') }}</a>
         </div>
       }
@@ -75,6 +121,19 @@
         </li>
       }
     </ul>
+    @if (promo; as promo) {
+      <p class="note december-note">
+        {{ t(
+          'Im Dezember 50 % auf jede Massage bei Nikolaj: Code',
+          'In December 50% off every massage with Nikolaj: enter the code'
+        ) }}
+        <strong>{{ promo.code }}</strong>
+        {{ t(
+          'bei der Onlinebuchung eingeben, für Termine vom 01.12. bis 31.12.2026. Die 5er- und 10er-Karte sind ausgenommen.',
+          'when you book online, for appointments from 1 to 31 December 2026. The packs of 5 and 10 are excluded.'
+        ) }}
+      </p>
+    }
     <p class="note">
       {{ t(
         'Preise inklusive MwSt. Die 5er- und 10er-Karte bekommst du telefonisch oder per WhatsApp.',

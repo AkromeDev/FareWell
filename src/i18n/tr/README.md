@@ -71,8 +71,8 @@ eingedeutschten Mischformen.
   *masaj terapisti* (nicht masör/masöz), *kozmetisyen*, *fizyoterapist*,
   *yoga eğitmeni*, *dans eğitmeni*, *hekim*. *Kunden* → *müşteriler*,
   *danışanlar*.
-- Benannte Personen wie im Original (*Anna, ilk masaj terapistimiz*;
-  *Dr. med. univ. Noam Degner, FareWell ile iş birliği yapan hekim*).
+- Benannte Personen wie im Original (*Dr. med. univ. Noam Degner, FareWell
+  ile iş birliği yapan hekim*).
 
 **Deutsche Behörden und Begriffe.** Die Leser:innen leben in Deutschland und
 begegnen den deutschen Wörtern auf Briefen und Formularen. Daher beim ersten
@@ -91,7 +91,7 @@ Satzanfang, Eigennamen und Titel groß.
 
 **Unverändert lassen:** FareWell, Salonkee, Google, Instagram, WhatsApp,
 Groupon, Urban Sports Club, MojoClipboard, Body Forming, Personennamen (Joé,
-Anna, Dr. med. univ. Noam Degner), Straßennamen und Adressen
+Dr. med. univ. Noam Degner), Straßennamen und Adressen
 (*Frauentorgraben 5*), Rabattcodes (*ERSTEBEHANDLUNG*), E-Mail-Adressen,
 Telefonnummern, URLs, Paragraphen (*§ 27 SGB V*), Tastenkürzel.
 

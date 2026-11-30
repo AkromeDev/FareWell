@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { hidesDrugTermLinks } from 'src/app/domain/ad-pages';
+import { hidesBlindJobLink, hidesDrugTermLinks } from 'src/app/domain/ad-pages';
 import { DR_LEO_SITE, LEVEL44_SITE } from 'src/app/domain/partner-sites';
 import { ScrollToDirective } from 'src/directives/scroll-to.directive';
 import { ConsentService } from 'src/services/consent.service';
@@ -34,6 +34,14 @@ export class FooterComponent {
    */
   get isAdLandingPage(): boolean {
     return hidesDrugTermLinks(this.router.url);
+  }
+
+  /**
+   * Die Anzeigenseite der Massagen bei Nikolaj: dort fehlt der Link zur
+   * Stellenanzeige „Blinde:r Masseur:in“ (src/app/domain/ad-pages.ts).
+   */
+  get hidesBlindJobLink(): boolean {
+    return hidesBlindJobLink(this.router.url);
   }
 
   private readonly bookingUrl = 'https://salonkee.de/salon/farewell?lang=de';

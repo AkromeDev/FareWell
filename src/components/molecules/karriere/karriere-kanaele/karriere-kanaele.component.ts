@@ -249,10 +249,10 @@ export class KarriereKanaeleComponent {
     const wenKurs = this.t('neue Teilnehmende', 'new participants');
 
     return this.t(
-      `Geh nicht über 30% Rabatt. Bei 39% bekam Anna, unsere erste Masseurin, 100 Groupon-Tickets in weniger als einem Monat, weit mehr als sie bedienen konnte. Mit 30% oder weniger kommen immer noch genug, zu einem deutlich besseren Preis. Die Zahl der verkauften Tickets lässt sich außerdem deckeln: Sag uns einfach, wie viele ${
+      `Geh nicht über 30% Rabatt. Bei 39% bekam unsere erste Masseurin 100 Groupon-Tickets in weniger als einem Monat, weit mehr als sie bedienen konnte. Mit 30% oder weniger kommen immer noch genug, zu einem deutlich besseren Preis. Die Zahl der verkauften Tickets lässt sich außerdem deckeln: Sag uns einfach, wie viele ${
         this.role === 'kurs' ? wenKurs : wen
       } du im Monat bequem schaffst.`,
-      `Do not go above 30% off. At 39%, Anna, our first massage therapist, received 100 Groupon tickets in under a month, far more than she could serve. At 30% or below you still attract plenty, at a much better rate. The number of tickets sold can also be capped: just tell us how many ${
+      `Do not go above 30% off. At 39%, our first massage therapist received 100 Groupon tickets in under a month, far more than she could serve. At 30% or below you still attract plenty, at a much better rate. The number of tickets sold can also be capped: just tell us how many ${
         this.role === 'kurs' ? wenKurs : wen
       } you can comfortably take on per month.`
     );

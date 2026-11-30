@@ -1,4 +1,4 @@
-import { hidesDrugTermLinks, isStandaloneAdPage, pagePath } from './ad-pages';
+import { hidesBlindJobLink, hidesDrugTermLinks, isStandaloneAdPage, pagePath } from './ad-pages';
 
 describe('ad-pages', () => {
   it('liest den Pfad ohne Sprachpräfix, Query und Fragment', () => {
@@ -23,5 +23,15 @@ describe('ad-pages', () => {
     expect(hidesDrugTermLinks('/datenschutz')).toBeTrue();
     expect(hidesDrugTermLinks('/faq')).toBeFalse();
     expect(hidesDrugTermLinks('/')).toBeFalse();
+  });
+
+  it('nimmt den Stellenlink „Blinde:r Masseur:in“ nur von der Anzeigenseite der Massagen bei Nikolaj', () => {
+    expect(hidesBlindJobLink('/promotionen/massage-nikolaj-nuernberg')).toBeTrue();
+    expect(hidesBlindJobLink('/en/promotionen/massage-nikolaj-nuernberg?gclid=abc#preise')).toBeTrue();
+    expect(hidesBlindJobLink('/price')).toBeFalse();
+    expect(hidesBlindJobLink('/promotionen')).toBeFalse();
+    expect(hidesBlindJobLink('/promotionen/lippen-nuernberg')).toBeFalse();
+    expect(hidesBlindJobLink('/karriere')).toBeFalse();
+    expect(hidesBlindJobLink('/')).toBeFalse();
   });
 });

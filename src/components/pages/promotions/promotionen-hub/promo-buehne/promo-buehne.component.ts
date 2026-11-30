@@ -14,10 +14,8 @@ import { RouterLink } from '@angular/router';
 import { LanguageService } from 'src/services/language.service';
 import { PromoExperimentService } from '../../promo-experiment.service';
 import { Bi } from '../../promotion-page.model';
-import { BOOKING_URL, PROMO_CODE, PROMO_OFFERS } from '../../promotion-offers';
+import { BOOKING_URL, NEW_CLIENT_NOTE, PROMO_CODE, currentPromoOffers } from '../../promotion-offers';
 import { sizeOf, srcsetOf } from 'src/services/responsive-images';
-
-const STEP = 360 / PROMO_OFFERS.length;
 
 /**
  * Variante B des A/B-Tests: „Die Drehbühne". Die Aktionen stehen als Karten
@@ -41,18 +39,22 @@ export class PromoBuehneComponent {
   private readonly experiment = inject(PromoExperimentService);
   private readonly zone = inject(NgZone);
 
-  readonly offers = PROMO_OFFERS;
+  /** Die laufenden Aktionen; eine abgelaufene (Dezember-Aktion der Massagen) steht nicht mehr auf dem Ring. */
+  readonly offers = currentPromoOffers();
   readonly srcsetOf = srcsetOf;
   readonly sizeOf = sizeOf;
-  readonly code = PROMO_CODE;
-  readonly bookingUrl = BOOKING_URL;
-  readonly step = STEP;
+  /** Winkel zwischen zwei Karten auf dem Ring. */
+  readonly step = 360 / this.offers.length;
 
   readonly activeIndex = signal(0);
   readonly flipped = signal(-1);
   readonly dragging = signal(false);
   readonly copied = signal<'ok' | 'fail' | null>(null);
   readonly active = computed(() => this.offers[this.activeIndex()]);
+  /** Code, Bedingungen und Buchungslink der vorderen Aktion. */
+  readonly code = computed(() => this.active().code ?? PROMO_CODE);
+  readonly codeNote = computed(() => this.active().codeNote ?? NEW_CLIENT_NOTE);
+  readonly bookingUrl = computed(() => this.active().bookingUrl ?? BOOKING_URL);
 
   private readonly stageRef = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly ringRef = viewChild.required<ElementRef<HTMLElement>>('ring');
@@ -183,11 +185,11 @@ export class PromoBuehneComponent {
   }
 
   book(event: MouseEvent, where: string): void {
-    this.experiment.book(event, where, this.bookLabel());
+    this.experiment.book(event, where, this.bookLabel(), this.bookingUrl());
   }
 
   copy(): void {
-    this.experiment.copyCode('buehne').then((r) => {
+    this.experiment.copyCode('buehne', this.code()).then((r) => {
       this.copied.set(r);
       clearTimeout(this.copyTimer);
       this.copyTimer = window.setTimeout(() => this.copied.set(null), 2200);
@@ -245,7 +247,7 @@ export class PromoBuehneComponent {
         this.loop();
       }
       if (this.moved) {
-        const k = STEP / (this.cw * 1.15);
+        const k = this.step / (this.cw * 1.15);
         const now = performance.now();
         const dt = Math.max(1, now - this.lastT);
         this.vel = Math.max(-9, Math.min(9, ((this.lastX - e.clientX) * k * 16) / dt));
@@ -262,7 +264,7 @@ export class PromoBuehneComponent {
       this.justDragged = true;
       setTimeout(() => (this.justDragged = false), 0);
       if (this.reduced) {
-        this.goal = Math.round(this.A / STEP) * STEP;
+        this.goal = Math.round(this.A / this.step) * this.step;
         this.mode = 'goal';
       } else {
         this.mode = 'coast';
@@ -300,7 +302,7 @@ export class PromoBuehneComponent {
   }
 
   private goTo(i: number): void {
-    const target = i * STEP;
+    const target = i * this.step;
     this.goal = target + 360 * Math.round((this.A - target) / 360);
     this.mode = 'goal';
     if (this.reduced) {
@@ -321,7 +323,7 @@ export class PromoBuehneComponent {
         this.A += this.vel;
         this.vel *= 0.9;
         if (Math.abs(this.vel) < 0.35) {
-          this.goal = Math.round(this.A / STEP) * STEP;
+          this.goal = Math.round(this.A / this.step) * this.step;
           this.mode = 'goal';
         }
       } else if (this.mode === 'goal') {
@@ -350,7 +352,7 @@ export class PromoBuehneComponent {
     this.ring.style.transform = `translateZ(${(-this.R).toFixed(1)}px) rotateX(-6deg) rotateY(${(-this.A).toFixed(2)}deg)`;
     const n = this.offers.length;
     for (let i = 0; i < this.slots.length; i++) {
-      let rel = (i * STEP - this.A) % 360;
+      let rel = (i * this.step - this.A) % 360;
       if (rel > 180) rel -= 360;
       if (rel < -180) rel += 360;
       const c = Math.cos((rel * Math.PI) / 180);
@@ -358,7 +360,7 @@ export class PromoBuehneComponent {
       this.slots[i].style.setProperty('--dimf', (0.68 * (1 - cf * cf)).toFixed(3));
       this.slots[i].style.setProperty('--dimb', (0.5 * (1 - c * c)).toFixed(3));
     }
-    const idx = (((Math.round(this.A / STEP)) % n) + n) % n;
+    const idx = (((Math.round(this.A / this.step)) % n) + n) % n;
     if (idx !== this.activeIndex()) {
       this.zone.run(() => {
         this.activeIndex.set(idx);

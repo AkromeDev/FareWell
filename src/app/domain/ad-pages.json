@@ -1,5 +1,6 @@
 {
   "standalone": ["/promotionen/aesthetische-medizin-nuernberg"],
   "adPages": ["/promotionen/aesthetische-medizin-nuernberg", "/promotionen/lippen-nuernberg", "/promotionen/massage-nikolaj-nuernberg"],
-  "linkedFromStandalone": ["/impressum", "/datenschutz"]
+  "linkedFromStandalone": ["/impressum", "/datenschutz"],
+  "noBlindJobLink": ["/promotionen/massage-nikolaj-nuernberg"]
 }

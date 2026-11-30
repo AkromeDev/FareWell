@@ -21,8 +21,8 @@
 
     <section>
       <div class="wrap grid">
-        @for (card of cards; track card.path) {
-          <a class="card" [routerLink]="link(card.path)">
+        @for (card of cards; track card.id) {
+          <a class="card" [routerLink]="link(card.path)" [fragment]="card.fragment">
             <p class="tag">{{ bi(card.tag) }}</p>
             <h2 class="card-title">{{ bi(card.title) }}</h2>
             <p>{{ bi(card.text) }}</p>

@@ -85,7 +85,6 @@ export const PRICE_TABLES = {
     en: '',
     rows: [
       { de: 'Beratungstermin für Neukund:innen', en: 'Consultation for new clients', minutes: 30, price: null },
-      { de: 'Massage Beratungsgespräch', en: 'Massage consultation', minutes: 30, price: null },
     ],
   },
 
@@ -286,36 +285,6 @@ export const PRICE_TABLES = {
     ],
   },
 
-  wellnessMassage: {
-    de: '',
-    en: '',
-    rows: [
-      { de: 'Rücken-Schulter-Nacken-Massage', en: 'Back, shoulder & neck massage', minutes: 45, price: 58 },
-      { de: 'Rücken-Schulter-Nacken-Massage', en: 'Back, shoulder & neck massage', minutes: 60, price: 78 },
-      { de: 'Aromaöl-Massage für Rücken, Schulter & Nacken', en: 'Aroma-oil massage for back, shoulder & neck', minutes: 45, price: 78 },
-      { de: 'Aromaöl-Massage für Rücken, Schulter & Nacken', en: 'Aroma-oil massage for back, shoulder & neck', minutes: 60, price: 90 },
-      { de: 'Aromaöl-Massage für Rücken, Schulter & Nacken, 5er-Paket', en: 'Aroma-oil massage for back, shoulder & neck, pack of 5', minutes: 60, sessions: 5, price: 350 },
-      { de: 'Aromaöl-Massage für Rücken, Schulter & Nacken, 10er-Paket', en: 'Aroma-oil massage for back, shoulder & neck, pack of 10', minutes: 60, sessions: 10, price: 600 },
-      { de: 'Ganzkörpermassage mit Aromaölen', en: 'Full-body massage with aroma oils', minutes: 60, price: 78 },
-      { de: 'Ganzkörpermassage mit Aromaölen', en: 'Full-body massage with aroma oils', minutes: 90, price: 120 },
-      { de: 'Teilkörpermassage', en: 'Partial-body massage', minutes: 30, price: 45 },
-    ],
-  },
-
-  therapeutischeMassage: {
-    de: '',
-    en: '',
-    rows: [
-      { de: 'Ersttermin mit Anamnese & Befundaufnahme', en: 'First appointment with intake & assessment', minutes: 90, price: 99 },
-      { de: 'Sport- & Regenerationsmassage', en: 'Sports & recovery massage', minutes: 30, price: 50 },
-      { de: 'Sport- & Regenerationsmassage', en: 'Sports & recovery massage', minutes: 60, price: 90 },
-      { de: 'Sport- & Regenerationsmassage', en: 'Sports & recovery massage', minutes: 90, price: 120 },
-      { de: 'Medizinisch-funktionelle Massage', en: 'Medical-functional massage', minutes: 30, price: 60 },
-      { de: 'Medizinisch-funktionelle Massage', en: 'Medical-functional massage', minutes: 60, price: 100 },
-      { de: 'Medizinisch-funktionelle Massage', en: 'Medical-functional massage', minutes: 90, price: 135 },
-    ],
-  },
-
   /**
    * Massagen bei Nikolaj (Massagepraktiker, PRIMA Akademie Nürnberg). Preise von
    * JC am 23.11.2026 festgelegt, Begründung und Wettbewerb in
@@ -457,30 +426,6 @@ export const PRICE_SERVICES: PriceService[] = [
     descriptionEn:
       'Cosmetic cellulite treatment with ultrasound and vacuum technology. It activates the tissue, supports circulation and improves the appearance of the skin.',
     tables: ['cellulite'],
-  },
-  {
-    anchor: 'wellness-massage',
-    nameDe: 'Wellness Massage',
-    nameEn: 'Wellness massage',
-    serviceTypeDe: 'Massage',
-    serviceTypeEn: 'Massage',
-    descriptionDe:
-      'Wellness Massagen bei FareWell Nürnberg: Rücken-Schulter-Nacken-Massage, Ganzkörpermassage mit Aromaölen und Teilkörpermassage.',
-    descriptionEn:
-      'Wellness massages at FareWell Nuremberg: back, shoulder & neck massage, full-body massage with aroma oils and partial-body massage.',
-    tables: ['wellnessMassage'],
-  },
-  {
-    anchor: 'therapeutische-massage',
-    nameDe: 'Therapeutische Massage',
-    nameEn: 'Therapeutic massage',
-    serviceTypeDe: 'Massage',
-    serviceTypeEn: 'Massage',
-    descriptionDe:
-      'Therapeutische Massagen: Sport- und Regenerationsmassage, medizinisch-funktionelle Massage sowie Ersttermin mit Anamnese und Befundaufnahme.',
-    descriptionEn:
-      'Therapeutic massages: sports & recovery massage, medical-functional massage, plus a first appointment with intake & assessment.',
-    tables: ['therapeutischeMassage'],
   },
   {
     anchor: 'massage-nikolaj',
