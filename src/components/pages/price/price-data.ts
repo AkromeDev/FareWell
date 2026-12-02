@@ -300,9 +300,10 @@ export const PRICE_TABLES = {
       // Empfehlung) und Wellnessmassage (sanft). Preise der bisherigen 60-Minuten-Massagen
       // übernommen (kräftige Ganzkörpermassage 95 €, Schwedische Massage 85 €), von JC zu
       // bestätigen. Gestrichen: 90 Min., Sportmassage 45 Min., Schröpfmassage, Fußmassage-Zusatz.
+      // Karten seit 02.12.2026 (JC): 5er-Karte 400 € (vorher 450 €), 10er-Karte 710 € (vorher 850 €).
       { de: 'Sportmassage (kräftig)', en: 'Sports massage (firm)', minutes: 60, price: 95 },
-      { de: 'Sportmassage, 5er-Karte', en: 'Sports massage, pack of 5', minutes: 60, sessions: 5, price: 450 },
-      { de: 'Sportmassage, 10er-Karte', en: 'Sports massage, pack of 10', minutes: 60, sessions: 10, price: 850 },
+      { de: 'Sportmassage, 5er-Karte', en: 'Sports massage, pack of 5', minutes: 60, sessions: 5, price: 400 },
+      { de: 'Sportmassage, 10er-Karte', en: 'Sports massage, pack of 10', minutes: 60, sessions: 10, price: 710 },
       { de: 'Wellnessmassage (sanft)', en: 'Wellness massage (gentle)', minutes: 60, price: 85 },
     ],
   },

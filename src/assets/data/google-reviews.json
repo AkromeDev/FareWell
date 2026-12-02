@@ -3,15 +3,36 @@
   "data": {
     "id": "ChIJZRtxOqdXn0cR5C9Q7j0xvPw",
     "rating": 5,
-    "userRatingCount": 94,
+    "userRatingCount": 100,
     "displayName": {
       "text": "FareWell – Kosmetikstudio & dauerhafte Haarentfernung",
       "languageCode": "en"
     },
     "reviews": [
       {
-        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT2s5Zk4zTnFiVE5pVG5JMFFVRXRRMGc1UmpScU1IYxAB",
+        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT21vMmF6SjFZbXRmUlUxUFpFVnFVeTF5WkhabldYYxAB",
         "relativePublishTimeDescription": "vor 2 Monaten",
+        "rating": 5,
+        "text": {
+          "text": "Aufgepasst: absolute Empfehlung!! 🤩\nIch habe bereits Erfahrung mit Nadelepilation, aber die Behandlung bei FareWell ist wirklich TOP! Sehr fundiertes Fachwissen, unglaublich sorgfältige Arbeit und dabei kaum etwas zu spüren. Besonders beeindruckt hat mich, dass an meiner Haut schon eine Stunde später fast nichts mehr von der Behandlung zu sehen war.\nDazu noch super sympathischer, unterhaltsamer Smalltalk, sodass die Zeit wie im Flug vergeht.\nDie Folgetermine sind schon gebucht! 😊",
+          "languageCode": "de"
+        },
+        "originalText": {
+          "text": "Aufgepasst: absolute Empfehlung!! 🤩\nIch habe bereits Erfahrung mit Nadelepilation, aber die Behandlung bei FareWell ist wirklich TOP! Sehr fundiertes Fachwissen, unglaublich sorgfältige Arbeit und dabei kaum etwas zu spüren. Besonders beeindruckt hat mich, dass an meiner Haut schon eine Stunde später fast nichts mehr von der Behandlung zu sehen war.\nDazu noch super sympathischer, unterhaltsamer Smalltalk, sodass die Zeit wie im Flug vergeht.\nDie Folgetermine sind schon gebucht! 😊",
+          "languageCode": "de"
+        },
+        "authorAttribution": {
+          "displayName": "Eva P.",
+          "uri": "https://www.google.com/maps/contrib/115680151844278884003/reviews",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjXR61xiaNUVnj-buM-eIVwqBdHzLHKS1MJat81KW4rLGG6nlce6=s128-c0x00000000-cc-rp-mo-ba4"
+        },
+        "publishTime": "2026-09-30T22:30:08.228054328Z",
+        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT21vMmF6SjFZbXRmUlUxUFpFVnFVeTF5WkhabldYYxAB&d=17924085&t=1&wv=1",
+        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21vMmF6SjFZbXRmUlUxUFpFVnFVeTF5WkhabldYYxAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
+      },
+      {
+        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT2s5Zk4zTnFiVE5pVG5JMFFVRXRRMGc1UmpScU1IYxAB",
+        "relativePublishTimeDescription": "vor 4 Monaten",
         "rating": 5,
         "text": {
           "text": "Gerne! Hier ist eine authentische und begeisterte Rezension:\n\n⭐⭐⭐⭐⭐\n\nIch kann das Studio Farewell in Nürnberg von Herzen weiterempfehlen! Schon beim Betreten fühlt man sich sofort wohl – das Ambiente ist einfach wunderschön, modern und unglaublich ästhetisch. Man merkt, wie viel Liebe zum Detail in diesem Studio steckt.\n\nDas gesamte Team ist super freundlich, herzlich und sympathisch. Man wird immer mit einem Lächeln empfangen, professionell beraten und fühlt sich während der gesamten Behandlung bestens aufgehoben.\n\nBesonders begeistert bin ich auch vom Preis-Leistungs-Verhältnis – die Preise sind mehr als fair und meiner Meinung nach kaum zu toppen. Hier bekommt man erstklassige Qualität, exzellenten Service und eine entspannte Wohlfühlatmosphäre zu einem wirklich angemessenen Preis.\n\nFür mich definitiv eines der besten Studios in Nürnberg. Ich freue mich jedes Mal auf meinen Termin und komme immer wieder gerne. Absolute Empfehlung! 💕",
@@ -31,90 +52,69 @@
         "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s5Zk4zTnFiVE5pVG5JMFFVRXRRMGc1UmpScU1IYxAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
       },
       {
-        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT25ORk9FRmFUWFkyVEVodU0yTXdXR3MzWkVKcVJIYxAB",
-        "relativePublishTimeDescription": "vor 4 Monaten",
-        "rating": 5,
-        "text": {
-          "text": "Ich hatte eine Wellness Massage für den Nacken, Rücken und Schultern gebucht und bin mehr als zufrieden. Leider habe ich den Namen der Masseurin nicht mehr im Kopf aber vielen Dank für die tolle Massage. Ich hatte leider etwas Schulter Probleme und es wurde sehr gut darauf eingegangen und entsprechend sanfter an der Stelle massiert. Ansonsten war die Massage wirklich sehr entspannend. Auch die Räumlichkeiten sind schön und laden zum entspannen ein.",
-          "languageCode": "de"
-        },
-        "originalText": {
-          "text": "Ich hatte eine Wellness Massage für den Nacken, Rücken und Schultern gebucht und bin mehr als zufrieden. Leider habe ich den Namen der Masseurin nicht mehr im Kopf aber vielen Dank für die tolle Massage. Ich hatte leider etwas Schulter Probleme und es wurde sehr gut darauf eingegangen und entsprechend sanfter an der Stelle massiert. Ansonsten war die Massage wirklich sehr entspannend. Auch die Räumlichkeiten sind schön und laden zum entspannen ein.",
-          "languageCode": "de"
-        },
-        "authorAttribution": {
-          "displayName": "Carina A.",
-          "uri": "https://www.google.com/maps/contrib/104392654128998633684/reviews",
-          "photoUri": "https://lh3.googleusercontent.com/a/ACg8ocI744lXB8Bb7eoyhWnyA0Xfj_BHTkF_4h2-3Kc1ErDHQwQcLpo=s128-c0x00000000-cc-rp-mo-ba3"
-        },
-        "publishTime": "2026-06-12T06:35:09.722644401Z",
-        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT25ORk9FRmFUWFkyVEVodU0yTXdXR3MzWkVKcVJIYxAB&d=17924085&t=1&wv=1",
-        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25ORk9FRmFUWFkyVEVodU0yTXdXR3MzWkVKcVJIYxAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
-      },
-      {
-        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT20xTVlVdHJlbk5vTUc1SGVHRlhjRjloY3kxWWRIYxAB",
-        "relativePublishTimeDescription": "vor 2 Monaten",
-        "rating": 5,
-        "text": {
-          "text": "Ich war jetzt schon 6 Mal da, es ist eine tolle ruhige Atmosphäre. Meine \"Laserlady\" und der Chef sind beide superlieb und zuvorkommend. Ich habe tolle Ergebnisse bisher und kann es nur weiterempfehlen. Eine Freundin ist auch hingewechselt, weil die Preise echt super sind und wir gehen immer zufrieden nach Hause. ✨🦢🌿\n\nDafür wie unkompliziert es ist hätte ich es schon früher machen sollen, meine babysmooth Achseln bedanken sich 😂.",
-          "languageCode": "de"
-        },
-        "originalText": {
-          "text": "Ich war jetzt schon 6 Mal da, es ist eine tolle ruhige Atmosphäre. Meine \"Laserlady\" und der Chef sind beide superlieb und zuvorkommend. Ich habe tolle Ergebnisse bisher und kann es nur weiterempfehlen. Eine Freundin ist auch hingewechselt, weil die Preise echt super sind und wir gehen immer zufrieden nach Hause. ✨🦢🌿\n\nDafür wie unkompliziert es ist hätte ich es schon früher machen sollen, meine babysmooth Achseln bedanken sich 😂.",
-          "languageCode": "de"
-        },
-        "authorAttribution": {
-          "displayName": "Hannah Schmidt",
-          "uri": "https://www.google.com/maps/contrib/117820830367953831082/reviews",
-          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjW7EmAIX6695Fr1LpWazj2R8GsEPTsZEPdcLyvsGPy9fWuQfIVb=s128-c0x00000000-cc-rp-mo"
-        },
-        "publishTime": "2026-07-29T08:11:19.685851218Z",
-        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT20xTVlVdHJlbk5vTUc1SGVHRlhjRjloY3kxWWRIYxAB&d=17924085&t=1&wv=1",
-        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT20xTVlVdHJlbk5vTUc1SGVHRlhjRjloY3kxWWRIYxAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
-      },
-      {
-        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT2pGeFZrTlJOMlkxVGpsU2VUQm5TVXREYW1GSFFVRRAB",
-        "relativePublishTimeDescription": "vor 9 Monaten",
-        "rating": 5,
-        "text": {
-          "text": "Ich bin absolut begeistert von Farewell !\nDie Elektrolyse-Behandlung ist extrem effektiv ich habe schon nach kurzer Zeit großartige Ergebnisse gesehen. Endlich eine Methode, die wirklich dauerhaft wirkt.\n\nDie Klinik ist modern, sauber und sehr professionell, man fühlt sich sofort wohl. Das Team ist unglaublich freundlich, kompetent und nimmt sich viel Zeit, alles genau zu erklären. Jede Behandlung wird mit größter Sorgfalt durchgeführt.\n\nBesonders hervorheben möchte ich die hohe Fachkompetenz und die angenehme Atmosphäre hier merkt man sofort, dass Qualität und Kundenzufriedenheit an erster Stelle stehen. Auch die Hygiene und die verwendeten Geräte sind auf höchstem Niveau.\n\nIch kann Farewell uneingeschränkt weiterempfehlen und würde jederzeit wiederkommen. Vielen Dank für die tolle Erfahrung! 🙌✨",
-          "languageCode": "de"
-        },
-        "originalText": {
-          "text": "Ich bin absolut begeistert von Farewell !\nDie Elektrolyse-Behandlung ist extrem effektiv ich habe schon nach kurzer Zeit großartige Ergebnisse gesehen. Endlich eine Methode, die wirklich dauerhaft wirkt.\n\nDie Klinik ist modern, sauber und sehr professionell, man fühlt sich sofort wohl. Das Team ist unglaublich freundlich, kompetent und nimmt sich viel Zeit, alles genau zu erklären. Jede Behandlung wird mit größter Sorgfalt durchgeführt.\n\nBesonders hervorheben möchte ich die hohe Fachkompetenz und die angenehme Atmosphäre hier merkt man sofort, dass Qualität und Kundenzufriedenheit an erster Stelle stehen. Auch die Hygiene und die verwendeten Geräte sind auf höchstem Niveau.\n\nIch kann Farewell uneingeschränkt weiterempfehlen und würde jederzeit wiederkommen. Vielen Dank für die tolle Erfahrung! 🙌✨",
-          "languageCode": "de"
-        },
-        "authorAttribution": {
-          "displayName": "Alexandre Quiblier",
-          "uri": "https://www.google.com/maps/contrib/101772571470257051490/reviews",
-          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjV1iHIGqzycjaABuoZb3ZVKdxuluM0C-cV-IcYDog6qYdfeHAkW=s128-c0x00000000-cc-rp-mo"
-        },
-        "publishTime": "2025-12-29T09:55:29.612163525Z",
-        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT2pGeFZrTlJOMlkxVGpsU2VUQm5TVXREYW1GSFFVRRAB&d=17924085&t=1&wv=1",
-        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2pGeFZrTlJOMlkxVGpsU2VUQm5TVXREYW1GSFFVRRAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
-      },
-      {
-        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT25KTGFIcGlaRVJQZURabmRVeElhbkJEYjNaRFRFRRAB",
+        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT205VldHMW1lblZoYldZNVRYUlpXRlJhVTNwTFMzYxAB",
         "relativePublishTimeDescription": "vor 3 Monaten",
         "rating": 5,
         "text": {
-          "text": "Ich habe mich bei FareWell Beauty Salon von Anfang an sehr wohlgefühlt. Nikol und Joe sind unglaublich freundlich, herzlich und einfühlsam. Besonders hervorheben möchte ich, dass sich Nikol sehr viel Zeit für mich genommen hat und mit großer Sorgfalt gearbeitet hat. Man merkt, dass hier die Kundinnen im Mittelpunkt stehen. Die angenehme Atmosphäre und der professionelle Umgang haben mich überzeugt. Klare Empfehlung – ich komme gerne wieder!",
+          "text": "⭐⭐⭐⭐⭐\n\nIch bin absolut begeistert und kann diese Massage von Herzen weiterempfehlen! Schon beim Betreten fühlt man sich sofort wohl. Die Atmosphäre ist sehr angenehm, ruhig und entspannend, und auch in Sachen Sauberkeit und Hygiene ist alles wirklich vorbildlich.\n\nBesonders hervorheben möchte ich die freundliche, respektvolle und äußerst professionelle Art. Man fühlt sich von Anfang an willkommen und in sehr guten Händen. Die Massage selbst war hervorragend – professionell, sehr angenehm und genau auf die richtigen Stellen abgestimmt. Man merkt sofort, dass hier mit viel Erfahrung, Können und Aufmerksamkeit gearbeitet wird.\n\nNach der Massage habe ich mich unglaublich entspannt und erholt gefühlt. Für mich war wirklich alles perfekt – von der Atmosphäre über die Hygiene und den Umgang bis hin zur Qualität der Massage.\n\nIch komme auf jeden Fall sehr gerne wieder und kann diesen Ort uneingeschränkt weiterempfehlen. Vielen Dank für diese tolle Erfahrung! 😊",
           "languageCode": "de"
         },
         "originalText": {
-          "text": "Ich habe mich bei FareWell Beauty Salon von Anfang an sehr wohlgefühlt. Nikol und Joe sind unglaublich freundlich, herzlich und einfühlsam. Besonders hervorheben möchte ich, dass sich Nikol sehr viel Zeit für mich genommen hat und mit großer Sorgfalt gearbeitet hat. Man merkt, dass hier die Kundinnen im Mittelpunkt stehen. Die angenehme Atmosphäre und der professionelle Umgang haben mich überzeugt. Klare Empfehlung – ich komme gerne wieder!",
+          "text": "⭐⭐⭐⭐⭐\n\nIch bin absolut begeistert und kann diese Massage von Herzen weiterempfehlen! Schon beim Betreten fühlt man sich sofort wohl. Die Atmosphäre ist sehr angenehm, ruhig und entspannend, und auch in Sachen Sauberkeit und Hygiene ist alles wirklich vorbildlich.\n\nBesonders hervorheben möchte ich die freundliche, respektvolle und äußerst professionelle Art. Man fühlt sich von Anfang an willkommen und in sehr guten Händen. Die Massage selbst war hervorragend – professionell, sehr angenehm und genau auf die richtigen Stellen abgestimmt. Man merkt sofort, dass hier mit viel Erfahrung, Können und Aufmerksamkeit gearbeitet wird.\n\nNach der Massage habe ich mich unglaublich entspannt und erholt gefühlt. Für mich war wirklich alles perfekt – von der Atmosphäre über die Hygiene und den Umgang bis hin zur Qualität der Massage.\n\nIch komme auf jeden Fall sehr gerne wieder und kann diesen Ort uneingeschränkt weiterempfehlen. Vielen Dank für diese tolle Erfahrung! 😊",
           "languageCode": "de"
         },
         "authorAttribution": {
-          "displayName": "Nazia Noory",
-          "uri": "https://www.google.com/maps/contrib/100801702439496244124/reviews",
-          "photoUri": "https://lh3.googleusercontent.com/a/ACg8ocJea4vcJd0CIuhM0oI_TWW3w5yC30ONR1vSgrc8h07tG3gzmQ=s128-c0x00000000-cc-rp-mo"
+          "displayName": "Shima Peiravi",
+          "uri": "https://www.google.com/maps/contrib/106384032364258763768/reviews",
+          "photoUri": "https://lh3.googleusercontent.com/a/ACg8ocIT8z_02Q-GQnkpMqvPhDora3Wm8kCx_z8T0oqFf2k70QjOmg=s128-c0x00000000-cc-rp-mo"
         },
-        "publishTime": "2026-06-17T11:33:42.015092405Z",
-        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT25KTGFIcGlaRVJQZURabmRVeElhbkJEYjNaRFRFRRAB&d=17924085&t=1&wv=1",
-        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25KTGFIcGlaRVJQZURabmRVeElhbkJEYjNaRFRFRRAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
+        "publishTime": "2026-08-12T11:12:00.835344270Z",
+        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT205VldHMW1lblZoYldZNVRYUlpXRlJhVTNwTFMzYxAB&d=17924085&t=1&wv=1",
+        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT205VldHMW1lblZoYldZNVRYUlpXRlJhVTNwTFMzYxAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
+      },
+      {
+        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT2tGRFNUSk5kM3BNY0haNWIzQnVZa2h0Ym5adE9YYxAB",
+        "relativePublishTimeDescription": "vor 3 Monaten",
+        "rating": 5,
+        "text": {
+          "text": "Ich habe eine Behandlung bei FareWell - Kosmetikstudios zum Geburtstag geschenkt bekommen. Ich habe mir die Haare in den Ohren entfernen lassen. Bei grauen Haaren wie meinen gibt es da nicht viele Behandlungsmethoden. Ich bin super zufrieden mit dem Ergebnis und habe insgesamt nur 2 Sitzungen gebraucht. Das Personal ist sehr nett und freundlich. Ich kann FairWell nur weiterempfehlen.",
+          "languageCode": "de"
+        },
+        "originalText": {
+          "text": "Ich habe eine Behandlung bei FareWell - Kosmetikstudios zum Geburtstag geschenkt bekommen. Ich habe mir die Haare in den Ohren entfernen lassen. Bei grauen Haaren wie meinen gibt es da nicht viele Behandlungsmethoden. Ich bin super zufrieden mit dem Ergebnis und habe insgesamt nur 2 Sitzungen gebraucht. Das Personal ist sehr nett und freundlich. Ich kann FairWell nur weiterempfehlen.",
+          "languageCode": "de"
+        },
+        "authorAttribution": {
+          "displayName": "Rene Gückel",
+          "uri": "https://www.google.com/maps/contrib/101312674947680417259/reviews",
+          "photoUri": "https://lh3.googleusercontent.com/a-/ALV-UjUsuhbboFC05K0KL3zbD4PCkma6XFiMUQuGt24Nh0SykNlYuGKn=s128-c0x00000000-cc-rp-mo"
+        },
+        "publishTime": "2026-08-24T18:44:41.908394769Z",
+        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT2tGRFNUSk5kM3BNY0haNWIzQnVZa2h0Ym5adE9YYxAB&d=17924085&t=1&wv=1",
+        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tGRFNUSk5kM3BNY0haNWIzQnVZa2h0Ym5adE9YYxAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
+      },
+      {
+        "name": "places/ChIJZRtxOqdXn0cR5C9Q7j0xvPw/reviews/Ci9DQUlRQUNvZENodHljRjlvT25KdFkxcEVXa0o0T1VjdFVVaGZSV05zY20xd1NrRRAB",
+        "relativePublishTimeDescription": "vor 3 Monaten",
+        "rating": 5,
+        "text": {
+          "text": "Sehr schöne und professionelle Massage-Erfahrung. Ich habe gleich zu Beginn erwähnt, dass ich generell keine starke Massage vertrage, und es wurde sofort darauf eingegangen – perfekt an meine Bedürfnisse angepasst. Rundum entspannend und professionell.\n\nAuch das Ambiente hat überzeugt! Ein Ort, an dem man wirklich abschalten kann.\n\nKann ich zu 100% weiterempfehlen – unbedingt ausprobieren!",
+          "languageCode": "de"
+        },
+        "originalText": {
+          "text": "Sehr schöne und professionelle Massage-Erfahrung. Ich habe gleich zu Beginn erwähnt, dass ich generell keine starke Massage vertrage, und es wurde sofort darauf eingegangen – perfekt an meine Bedürfnisse angepasst. Rundum entspannend und professionell.\n\nAuch das Ambiente hat überzeugt! Ein Ort, an dem man wirklich abschalten kann.\n\nKann ich zu 100% weiterempfehlen – unbedingt ausprobieren!",
+          "languageCode": "de"
+        },
+        "authorAttribution": {
+          "displayName": "Theodora Karanika",
+          "uri": "https://www.google.com/maps/contrib/118079282943567094903/reviews",
+          "photoUri": "https://lh3.googleusercontent.com/a/ACg8ocJcO_AnzSm-C0iCvZfRtYmG1VMU0_oBmJHWYjVZ7nJkDYENSg=s128-c0x00000000-cc-rp-mo"
+        },
+        "publishTime": "2026-08-15T12:05:52.545170085Z",
+        "flagContentUri": "https://www.google.com/local/content/rap/report?postId=Ci9DQUlRQUNvZENodHljRjlvT25KdFkxcEVXa0o0T1VjdFVVaGZSV05zY20xd1NrRRAB&d=17924085&t=1&wv=1",
+        "googleMapsUri": "https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT25KdFkxcEVXa0o0T1VjdFVVaGZSV05zY20xd1NrRRAB!2m1!1s0x479f57a73a711b65:0xfcbc313dee502fe4"
       }
     ]
   },
-  "fetchedAt": "2026-10-14T09:05:03.009Z"
+  "fetchedAt": "2026-12-02T12:43:58.462Z"
 }
