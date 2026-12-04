@@ -45,7 +45,7 @@ describe('PriceComponent', () => {
       expect(dezember).toContain('vom 01.12. bis 31.12.2026');
       expect(dezember).toContain('47,50 € statt 95 €');
       expect(dezember).toContain('42,50 € statt 85 €');
-      expect(dezember).toContain('Die Schröpfmassage und die 5er- und 10er-Karte sind ausgenommen.');
+      expect(dezember).toContain('die Schröpfmassage 47,50 € statt 95 €. Die 5er- und 10er-Karte sind ausgenommen.');
       expect(dezember).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
       expect(dezember).toContain('Keine Heilbehandlung');
       expect(dezember).not.toContain('ERSTEBEHANDLUNG');

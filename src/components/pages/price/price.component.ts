@@ -53,15 +53,18 @@ interface PromoPrice {
   was: number;
 }
 
-/** Die zwei Massagen der Dezember-Aktion; null, wenn eine der Zeilen keinen Preis hat. */
-function dezemberPromoOf(rows: PriceRow[]): { code: string; sport: PromoPrice; wellness: PromoPrice } | null {
+/** Die drei Massagen der Dezember-Aktion; null, wenn eine der Zeilen keinen Preis hat. */
+function dezemberPromoOf(
+  rows: PriceRow[],
+): { code: string; sport: PromoPrice; wellness: PromoPrice; cupping: PromoPrice } | null {
   const single = (de: string): PromoPrice | null => {
     const was = rows.find((row) => row.de === de && !row.sessions)?.price;
     return was == null ? null : { was, price: dezemberMassagePrice(was) };
   };
   const sport = single('Sportmassage (kräftig)');
   const wellness = single('Wellnessmassage (sanft)');
-  return sport && wellness ? { code: DEZEMBER_MASSAGE.code, sport, wellness } : null;
+  const cupping = single('Schröpfmassage (Rücken)');
+  return sport && wellness && cupping ? { code: DEZEMBER_MASSAGE.code, sport, wellness, cupping } : null;
 }
 
 /**

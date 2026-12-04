@@ -689,19 +689,22 @@
                (src/app/domain/massage-dezember-promo.ts). Die Tabelle zeigt die regulären Preise. -->
           <app-guide-note variant="win" [label]="t('Im Dezember: 50 % mit Code', 'In December: 50% off with a code')">
             <span class="lang de">
-              Im Dezember bekommst du 50 % auf die Sport- und die Wellnessmassage bei Nikolaj: Gib bei der Onlinebuchung
+              Im Dezember bekommst du 50 % auf jede Massage bei Nikolaj: Gib bei der Onlinebuchung
               den Code <strong>DEZEMBER50</strong> ein. Er gilt für Termine vom 01.12. bis
               31.12.2026. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
               {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }}
-              statt {{ amount(promo.wellness.was) }}. Die Schröpfmassage und die 5er- und 10er-Karte sind ausgenommen.
+              statt {{ amount(promo.wellness.was) }}, die Schröpfmassage
+              {{ amount(promo.cupping.price) }} statt {{ amount(promo.cupping.was) }}. Die 5er- und
+              10er-Karte sind ausgenommen.
             </span>
             <span class="lang en">
-              In December you get 50% off the sports and the wellness massage with Nikolaj: enter the code
+              In December you get 50% off every massage with Nikolaj: enter the code
               <strong>DEZEMBER50</strong> when you book online. It is valid for appointments from
               1 to 31 December 2026. With it the sports massage costs
               {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness
               massage {{ amount(promo.wellness.price) }} instead of
-              {{ amount(promo.wellness.was) }}. The cupping massage and the packs of 5 and 10 are excluded.
+              {{ amount(promo.wellness.was) }}, the cupping massage {{ amount(promo.cupping.price) }}
+              instead of {{ amount(promo.cupping.was) }}. The packs of 5 and 10 are excluded.
             </span>
           </app-guide-note>
         }

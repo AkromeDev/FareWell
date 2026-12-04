@@ -41,7 +41,8 @@ interface Highlight {
   legacyAnchor: string;
 }
 
-const ROWS: PriceRow[] = PRICE_TABLES.massageNikolaj.rows;
+/** Nur die zwei Massagen der Anzeige und ihre Karten; die Schröpfmassage steht nur auf der Preisseite. */
+const ROWS: PriceRow[] = PRICE_TABLES.massageNikolaj.rows.filter((r) => r.sessions || r.de in SERVICE_IDS);
 const rowsNamed = (de: string) => ROWS.filter((r) => r.de === de && !r.sessions);
 
 /** Eine Zeile des Dezember-Hinweises: der Preis mit dem Code neben dem regulären. */

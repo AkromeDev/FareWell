@@ -31,7 +31,7 @@ describe('PromotionenHubComponent', () => {
       expect(first.code).toBe('DEZEMBER50');
       expect(first.code).not.toBe(PROMO_CODE);
       expect(first.path + '#' + first.fragment).toBe('/price#massage-nikolaj');
-      expect(first.text.de.replace(/\u00a0/g, ' ')).toContain('Sportmassage 47,50 € statt 95 €, Wellnessmassage 42,50 € statt 85 €');
+      expect(first.text.de.replace(/\u00a0/g, ' ')).toContain('Sportmassage 47,50 € statt 95 €, Wellnessmassage 42,50 € statt 85 €, Schröpfmassage 47,50 € statt 95 €');
       expect(rest.length).toBe(6);
     });
 
