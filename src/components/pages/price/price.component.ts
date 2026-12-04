@@ -161,8 +161,8 @@ export class PriceComponent implements OnInit, OnDestroy {
     massageNikolaj: {
       qDe: 'Was kostet eine Massage bei Nikolaj?',
       qEn: 'How much does a massage with Nikolaj cost?',
-      aDe: 'Bei Nikolaj kostet die kräftige Sportmassage 95 € (60 Min.), als 5er-Karte 400 € und als 10er-Karte 710 € (je 60 Min.). Die sanfte Wellnessmassage kostet 85 € (60 Min.).',
-      aEn: 'With Nikolaj, the firm sports massage costs €95 (60 min), €400 as a pack of 5 and €710 as a pack of 10 (60 min each). The gentle wellness massage costs €85 (60 min).',
+      aDe: 'Bei Nikolaj kostet die kräftige Sportmassage 95 € (60 Min.), als 5er-Karte 400 € und als 10er-Karte 710 € (je 60 Min.). Die sanfte Wellnessmassage kostet 85 € (60 Min.), die Schröpfmassage für den Rücken 95 € (60 Min.).',
+      aEn: 'With Nikolaj, the firm sports massage costs €95 (60 min), €400 as a pack of 5 and €710 as a pack of 10 (60 min each). The gentle wellness massage costs €85 (60 min), the cupping massage for the back €95 (60 min).',
     },
   };
 

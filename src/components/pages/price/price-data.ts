@@ -299,12 +299,14 @@ export const PRICE_TABLES = {
       // Seit 28.11.2026 (JC) zwei Massagen, beide 60 Min.: Sportmassage (kräftig, seine
       // Empfehlung) und Wellnessmassage (sanft). Preise der bisherigen 60-Minuten-Massagen
       // übernommen (kräftige Ganzkörpermassage 95 €, Schwedische Massage 85 €), von JC zu
-      // bestätigen. Gestrichen: 90 Min., Sportmassage 45 Min., Schröpfmassage, Fußmassage-Zusatz.
+      // bestätigen. Gestrichen: 90 Min., Sportmassage 45 Min., Fußmassage-Zusatz.
+      // Schröpfmassage (Rücken) seit 04.12.2026 (JC) wieder auf der Liste: 60 Min., 95 € (Salonkee 238619).
       // Karten seit 02.12.2026 (JC): 5er-Karte 400 € (vorher 450 €), 10er-Karte 710 € (vorher 850 €).
       { de: 'Sportmassage (kräftig)', en: 'Sports massage (firm)', minutes: 60, price: 95 },
       { de: 'Sportmassage, 5er-Karte', en: 'Sports massage, pack of 5', minutes: 60, sessions: 5, price: 400 },
       { de: 'Sportmassage, 10er-Karte', en: 'Sports massage, pack of 10', minutes: 60, sessions: 10, price: 710 },
       { de: 'Wellnessmassage (sanft)', en: 'Wellness massage (gentle)', minutes: 60, price: 85 },
+      { de: 'Schröpfmassage (Rücken)', en: 'Cupping massage (back)', minutes: 60, price: 95 },
     ],
   },
 } satisfies Record<string, PriceTable>;
@@ -435,9 +437,9 @@ export const PRICE_SERVICES: PriceService[] = [
     serviceTypeDe: 'Massage',
     serviceTypeEn: 'Massage',
     descriptionDe:
-      'Massagen bei Nikolaj in Nürnberg: die kräftige Sportmassage, seine Empfehlung, und die sanfte Wellnessmassage, je 60 Minuten, mit neutralem Basisöl und auf Wunsch etwas Aromaöl.',
+      'Massagen bei Nikolaj in Nürnberg: die kräftige Sportmassage, seine Empfehlung, die sanfte Wellnessmassage und die Schröpfmassage für den Rücken, je 60 Minuten.',
     descriptionEn:
-      'Massages with Nikolaj in Nuremberg: the firm sports massage, his recommendation, and the gentle wellness massage, 60 minutes each, with a neutral base oil and a little aroma oil if you like.',
+      'Massages with Nikolaj in Nuremberg: the firm sports massage, his recommendation, the gentle wellness massage and the cupping massage for the back, 60 minutes each.',
     tables: ['massageNikolaj'],
   },
 ];

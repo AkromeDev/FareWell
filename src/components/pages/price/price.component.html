@@ -675,13 +675,13 @@
             Nikolaj massiert seit 2008, mehr als 13 Jahre davon in einem Wellnesshotel, unter
             anderem für Sportmannschaften. 2023 hat er an der PRIMA Akademie Nürnberg die
             einjährige Ausbildung zum Massagepraktiker abgeschlossen. Bei ihm wählst du zwischen
-            zwei Massagen, beide 60 Minuten: kräftig oder sanft.
+            drei Massagen, alle 60 Minuten: kräftig, sanft oder mit Saugglocken.
           </span>
           <span class="lang en">
             Nikolaj has been massaging since 2008, more than 13 years of it in a wellness hotel,
             among others for sports teams. In 2023 he completed the one-year training as a massage
-            practitioner at PRIMA Akademie in Nuremberg. With him you choose between two massages,
-            both 60 minutes: firm or gentle.
+            practitioner at PRIMA Akademie in Nuremberg. With him you choose between three massages,
+            all 60 minutes: firm, gentle or with cups.
           </span>
         </p>
         @if (dezemberPromo; as promo) {
@@ -689,19 +689,19 @@
                (src/app/domain/massage-dezember-promo.ts). Die Tabelle zeigt die regulären Preise. -->
           <app-guide-note variant="win" [label]="t('Im Dezember: 50 % mit Code', 'In December: 50% off with a code')">
             <span class="lang de">
-              Im Dezember bekommst du 50 % auf jede Massage bei Nikolaj: Gib bei der Onlinebuchung
+              Im Dezember bekommst du 50 % auf die Sport- und die Wellnessmassage bei Nikolaj: Gib bei der Onlinebuchung
               den Code <strong>DEZEMBER50</strong> ein. Er gilt für Termine vom 01.12. bis
               31.12.2026. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
               {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }}
-              statt {{ amount(promo.wellness.was) }}. Die 5er- und 10er-Karte sind ausgenommen.
+              statt {{ amount(promo.wellness.was) }}. Die Schröpfmassage und die 5er- und 10er-Karte sind ausgenommen.
             </span>
             <span class="lang en">
-              In December you get 50% off every massage with Nikolaj: enter the code
+              In December you get 50% off the sports and the wellness massage with Nikolaj: enter the code
               <strong>DEZEMBER50</strong> when you book online. It is valid for appointments from
               1 to 31 December 2026. With it the sports massage costs
               {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness
               massage {{ amount(promo.wellness.price) }} instead of
-              {{ amount(promo.wellness.was) }}. The packs of 5 and 10 are excluded.
+              {{ amount(promo.wellness.was) }}. The cupping massage and the packs of 5 and 10 are excluded.
             </span>
           </app-guide-note>
         }
@@ -727,6 +727,21 @@
           <span class="lang en">
             Calm, flowing strokes with gentle pressure. An hour in which you can simply switch off
             and let go.
+          </span>
+        </p>
+        <h3>{{ t('Schröpfmassage, 60 Minuten: für den Rücken', 'Cupping massage, 60 minutes: for the back') }}</h3>
+        <p>
+          <span class="lang de">
+            Nikolaj arbeitet am Rücken mit Saugglocken (trockenes Schröpfen), die über die Haut
+            gleiten oder kurz stehen bleiben. Danach können einige Tage rote Flecken sichtbar sein. Wenn du Blutverdünner nimmst, schwanger bist oder eine Hauterkrankung am
+            Rücken hast, buche bitte eine andere Massage oder frag vorher deine Ärztin oder deinen
+            Arzt.
+          </span>
+          <span class="lang en">
+            Nikolaj works on your back with suction cups (dry cupping) that glide over the skin or
+            stay in place briefly. Red marks can remain visible for a few days. If you take blood
+            thinners, are pregnant or have a skin condition on your back, please book another
+            massage or ask your doctor first.
           </span>
         </p>
         <p>
@@ -767,11 +782,11 @@
       <div class="gd-read">
         <app-guide-note variant="warn" [label]="t('Wichtig', 'Please note')">
           <span class="lang de">
-            Wellness- und Sportmassage zur Entspannung und Regeneration. Keine Heilbehandlung,
+            Wellness-, Sport- und Schröpfmassage zur Entspannung und Regeneration. Keine Heilbehandlung,
             ersetzt keine ärztliche oder physiotherapeutische Behandlung.
           </span>
           <span class="lang en">
-            Wellness and sports massage for relaxation and recovery. Not a medical treatment and
+            Wellness, sports and cupping massage for relaxation and recovery. Not a medical treatment and
             no substitute for treatment by a doctor or physiotherapist.
           </span>
         </app-guide-note>
