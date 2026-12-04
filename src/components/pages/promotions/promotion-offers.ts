@@ -51,6 +51,8 @@ export interface PromoOffer {
   bookingUrl?: string;
   /** Erster Augenblick, in dem die Aktion nicht mehr gezeigt wird (Millisekunden seit 1970). */
   until?: number;
+  /** true: die Aktion ist vorübergehend ausgesetzt und wird nirgends gezeigt. */
+  paused?: boolean;
   fact: Bi;
   foot: Bi;
   zones?: ZoneCalc;
@@ -114,6 +116,9 @@ const MASSAGE_DEZEMBER: PromoOffer = {
   },
   bookingUrl: 'https://salonkee.de/checkout/farewell?serviceID=238612',
   until: DEZEMBER_MASSAGE.endsAt,
+  get paused() {
+    return DEZEMBER_MASSAGE.paused;
+  },
   fact: {
     de: 'Nikolaj ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren.',
     en: 'Nikolaj is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years.',
@@ -304,7 +309,7 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
   },
 ];
 
-/** Die Aktionen, die jetzt laufen: PROMO_OFFERS ohne die abgelaufenen. */
+/** Die Aktionen, die jetzt laufen: PROMO_OFFERS ohne die abgelaufenen und pausierten. */
 export function currentPromoOffers(now: number = Date.now()): readonly PromoOffer[] {
-  return PROMO_OFFERS.filter((offer) => offer.until === undefined || now < offer.until);
+  return PROMO_OFFERS.filter((offer) => !offer.paused && (offer.until === undefined || now < offer.until));
 }
