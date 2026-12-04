@@ -22,11 +22,17 @@ export const DEZEMBER_MASSAGE = {
    * Winter gilt dort MEZ (UTC+1), also 31.12.2026, 23:00 Uhr UTC.
    */
   endsAt: Date.UTC(2026, 11, 31, 23, 0, 0),
+  /**
+   * Pausiert (JC, 04.12.2026): bis Groupon die drei Kampagnen für Nikolaj annimmt,
+   * zeigt keine Seite die Aktion; der Code ist in Salonkee abgeschaltet. Zum
+   * Wiedereinschalten hier `false` setzen und den Code in Salonkee aktivieren.
+   */
+  paused: true as boolean,
 } as const;
 
-/** true bis einschließlich 31.12.2026, 23:59 Uhr (Europe/Berlin). */
-export function dezemberMassageActive(now: number = Date.now()): boolean {
-  return now < DEZEMBER_MASSAGE.endsAt;
+/** true bis einschließlich 31.12.2026, 23:59 Uhr (Europe/Berlin), außer die Aktion ist pausiert. */
+export function dezemberMassageActive(now: number = Date.now(), paused: boolean = DEZEMBER_MASSAGE.paused): boolean {
+  return !paused && now < DEZEMBER_MASSAGE.endsAt;
 }
 
 /** Der Preis mit dem Code: die Hälfte des regulären Preises. */
