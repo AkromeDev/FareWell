@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
 import { PriceComponent } from './price.component';
 
 describe('PriceComponent', () => {
@@ -23,7 +24,27 @@ describe('PriceComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('nennt die Dezember-Aktion nicht, solange sie pausiert ist', () => {
+    expect(DEZEMBER_MASSAGE.paused).toBeTrue();
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-10T12:00:00+01:00'));
+    try {
+      const dated = TestBed.createComponent(PriceComponent);
+      dated.detectChanges();
+      const section: HTMLElement = dated.nativeElement.querySelector('#massage-nikolaj');
+      expect((section.textContent ?? '').replace(/\s+/g, ' ')).not.toMatch(/DEZEMBER50|47,50|42,50/);
+    } finally {
+      jasmine.clock().uninstall();
+    }
+  });
+
   describe('Dezember-Aktion der Massagen bei Nikolaj', () => {
+    // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.
+    const schalter = DEZEMBER_MASSAGE as { paused: boolean };
+    let pausiert: boolean;
+    beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });
+    afterEach(() => { schalter.paused = pausiert; });
+
     const massageAt = (date: Date): string => {
       jasmine.clock().install();
       jasmine.clock().mockDate(date);
