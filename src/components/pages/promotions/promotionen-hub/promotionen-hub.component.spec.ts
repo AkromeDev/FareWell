@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { PROMO_CODE, currentPromoOffers } from '../promotion-offers';
+import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
 import { PromotionenHubComponent } from './promotionen-hub.component';
 
 describe('PromotionenHubComponent', () => {
@@ -21,9 +22,21 @@ describe('PromotionenHubComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
+  it('lässt die Dezember-Aktion weg, solange sie pausiert ist', () => {
+    expect(DEZEMBER_MASSAGE.paused).toBeTrue();
+    const offers = currentPromoOffers(Date.parse('2026-12-10T12:00:00+01:00'));
+    expect(offers.map((o) => o.id)).toEqual(['botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
+  });
+
   describe('Dezember-Aktion der Massagen bei Nikolaj', () => {
     const dezember = Date.parse('2026-12-10T12:00:00+01:00');
     const januar = Date.parse('2027-01-01T00:00:00+01:00');
+    // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.
+    const schalter = DEZEMBER_MASSAGE as { paused: boolean };
+    let pausiert: boolean;
+    beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });
+    afterEach(() => { schalter.paused = pausiert; });
+
 
     it('steht im Dezember vorn, mit eigenem Code und dem Link zur Preisliste', () => {
       const [first, ...rest] = currentPromoOffers(dezember);
@@ -31,7 +44,7 @@ describe('PromotionenHubComponent', () => {
       expect(first.code).toBe('DEZEMBER50');
       expect(first.code).not.toBe(PROMO_CODE);
       expect(first.path + '#' + first.fragment).toBe('/price#massage-nikolaj');
-      expect(first.text.de.replace(/\u00a0/g, ' ')).toContain('Sportmassage 47,50 € statt 95 €, Wellnessmassage 42,50 € statt 85 €');
+      expect(first.text.de.replace(/\u00a0/g, ' ')).toContain('Sportmassage 47,50 € statt 95 €, Wellnessmassage 42,50 € statt 85 €, Schröpfmassage 47,50 € statt 95 €');
       expect(rest.length).toBe(6);
     });
 

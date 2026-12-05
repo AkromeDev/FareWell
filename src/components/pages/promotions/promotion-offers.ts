@@ -51,6 +51,8 @@ export interface PromoOffer {
   bookingUrl?: string;
   /** Erster Augenblick, in dem die Aktion nicht mehr gezeigt wird (Millisekunden seit 1970). */
   until?: number;
+  /** true: die Aktion ist vorübergehend ausgesetzt und wird nirgends gezeigt. */
+  paused?: boolean;
   fact: Bi;
   foot: Bi;
   zones?: ZoneCalc;
@@ -78,6 +80,7 @@ function massagePrice(de: string): number {
 
 const SPORT = massagePrice('Sportmassage (kräftig)');
 const WELLNESS = massagePrice('Wellnessmassage (sanft)');
+const CUPPING = massagePrice('Schröpfmassage (Rücken)');
 /** Betrag und Eurozeichen bleiben in einer Zeile. */
 const eur = (price: number, lang: 'de' | 'en') => euroAmount(price, lang).replace(' ', NB);
 const half = (price: number, lang: 'de' | 'en') => eur(dezemberMassagePrice(price), lang);
@@ -96,8 +99,8 @@ const MASSAGE_DEZEMBER: PromoOffer = {
   tag: { de: 'Massage', en: 'Massage' },
   title: { de: 'Im Dezember: 50 % auf jede Massage bei Nikolaj', en: 'In December: 50% off every massage with Nikolaj' },
   text: {
-    de: `Mit dem Code ${DEZEMBER_MASSAGE.code} bei der Onlinebuchung: Sportmassage ${half(SPORT, 'de')} statt ${eur(SPORT, 'de')}, Wellnessmassage ${half(WELLNESS, 'de')} statt ${eur(WELLNESS, 'de')}, je 60 Minuten.`,
-    en: `With the code ${DEZEMBER_MASSAGE.code} when you book online: sports massage ${half(SPORT, 'en')} instead of ${eur(SPORT, 'en')}, wellness massage ${half(WELLNESS, 'en')} instead of ${eur(WELLNESS, 'en')}, 60 minutes each.`,
+    de: `Mit dem Code ${DEZEMBER_MASSAGE.code} bei der Onlinebuchung: Sportmassage ${half(SPORT, 'de')} statt ${eur(SPORT, 'de')}, Wellnessmassage ${half(WELLNESS, 'de')} statt ${eur(WELLNESS, 'de')}, Schröpfmassage ${half(CUPPING, 'de')} statt ${eur(CUPPING, 'de')}, je 60 Minuten.`,
+    en: `With the code ${DEZEMBER_MASSAGE.code} when you book online: sports massage ${half(SPORT, 'en')} instead of ${eur(SPORT, 'en')}, wellness massage ${half(WELLNESS, 'en')} instead of ${eur(WELLNESS, 'en')}, cupping massage ${half(CUPPING, 'en')} instead of ${eur(CUPPING, 'en')}, 60 minutes each.`,
   },
   short: { de: 'Jede Massage bei Nikolaj, im Dezember', en: 'Every massage with Nikolaj, in December' },
   value: FIFTY,
@@ -113,6 +116,9 @@ const MASSAGE_DEZEMBER: PromoOffer = {
   },
   bookingUrl: 'https://salonkee.de/checkout/farewell?serviceID=238612',
   until: DEZEMBER_MASSAGE.endsAt,
+  get paused() {
+    return DEZEMBER_MASSAGE.paused;
+  },
   fact: {
     de: 'Nikolaj ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren.',
     en: 'Nikolaj is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years.',
@@ -303,7 +309,7 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
   },
 ];
 
-/** Die Aktionen, die jetzt laufen: PROMO_OFFERS ohne die abgelaufenen. */
+/** Die Aktionen, die jetzt laufen: PROMO_OFFERS ohne die abgelaufenen und pausierten. */
 export function currentPromoOffers(now: number = Date.now()): readonly PromoOffer[] {
-  return PROMO_OFFERS.filter((offer) => offer.until === undefined || now < offer.until);
+  return PROMO_OFFERS.filter((offer) => !offer.paused && (offer.until === undefined || now < offer.until));
 }

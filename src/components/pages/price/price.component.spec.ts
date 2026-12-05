@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
 import { PriceComponent } from './price.component';
 
 describe('PriceComponent', () => {
@@ -23,7 +24,27 @@ describe('PriceComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('nennt die Dezember-Aktion nicht, solange sie pausiert ist', () => {
+    expect(DEZEMBER_MASSAGE.paused).toBeTrue();
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-10T12:00:00+01:00'));
+    try {
+      const dated = TestBed.createComponent(PriceComponent);
+      dated.detectChanges();
+      const section: HTMLElement = dated.nativeElement.querySelector('#massage-nikolaj');
+      expect((section.textContent ?? '').replace(/\s+/g, ' ')).not.toMatch(/DEZEMBER50|47,50|42,50/);
+    } finally {
+      jasmine.clock().uninstall();
+    }
+  });
+
   describe('Dezember-Aktion der Massagen bei Nikolaj', () => {
+    // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.
+    const schalter = DEZEMBER_MASSAGE as { paused: boolean };
+    let pausiert: boolean;
+    beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });
+    afterEach(() => { schalter.paused = pausiert; });
+
     const massageAt = (date: Date): string => {
       jasmine.clock().install();
       jasmine.clock().mockDate(date);
@@ -45,7 +66,7 @@ describe('PriceComponent', () => {
       expect(dezember).toContain('vom 01.12. bis 31.12.2026');
       expect(dezember).toContain('47,50 € statt 95 €');
       expect(dezember).toContain('42,50 € statt 85 €');
-      expect(dezember).toContain('Die 5er- und 10er-Karte sind ausgenommen.');
+      expect(dezember).toContain('die Schröpfmassage 47,50 € statt 95 €. Die 5er- und 10er-Karte sind ausgenommen.');
       expect(dezember).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
       expect(dezember).toContain('Keine Heilbehandlung');
       expect(dezember).not.toContain('ERSTEBEHANDLUNG');
@@ -53,6 +74,7 @@ describe('PriceComponent', () => {
 
     it('zeigt ab dem 01.01.2027 nur noch die regulären Preise', () => {
       const januar = massageAt(new Date('2027-01-01T00:00:00+01:00'));
+      expect(januar).toMatch(/Schröpfmassage \(Rücken\) \(60 Min\.\) ?95 €/);
       expect(januar).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);
       expect(januar).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
     });

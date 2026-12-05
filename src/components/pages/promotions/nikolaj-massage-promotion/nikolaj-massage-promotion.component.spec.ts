@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
+import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
 import { NikolajMassagePromotionComponent } from './nikolaj-massage-promotion.component';
 
 describe('NikolajMassagePromotionComponent', () => {
@@ -64,7 +65,28 @@ describe('NikolajMassagePromotionComponent', () => {
     expect(text()).not.toMatch(/PLATZHALTER|PLACEHOLDER/);
   });
 
+  it('zeigt die Dezember-Aktion nicht, solange sie pausiert ist', () => {
+    expect(DEZEMBER_MASSAGE.paused).toBeTrue();
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2026-12-10T12:00:00+01:00'));
+    try {
+      const dated = TestBed.createComponent(NikolajMassagePromotionComponent);
+      dated.detectChanges();
+      const text = dated.nativeElement.textContent.replace(/\s+/g, ' ');
+      expect(text).not.toMatch(/DEZEMBER50|47,50|42,50/);
+      expect(text).toContain('95 €');
+    } finally {
+      jasmine.clock().uninstall();
+    }
+  });
+
   describe('Dezember-Aktion DEZEMBER50', () => {
+    // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.
+    const schalter = DEZEMBER_MASSAGE as { paused: boolean };
+    let pausiert: boolean;
+    beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });
+    afterEach(() => { schalter.paused = pausiert; });
+
     const at = (date: Date): string => {
       jasmine.clock().install();
       jasmine.clock().mockDate(date);
