@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { ORG_ID } from 'src/app/domain/entities';
-import { LEVEL44, euroDe, level44EventId } from 'src/app/domain/level44';
+import { LEVEL44, euroDe, level44EventId, sessionIsSpecial, sessionPrice } from 'src/app/domain/level44';
 import { Level44Component, level44Description } from './level-44.component';
 
 /** Die Sprachfassungen stehen als <span class="lang de|en"> nebeneinander; hier nur die deutsche. */
@@ -128,13 +128,23 @@ describe('Level44Component', () => {
         expect(event['location']).toEqual({ '@id': ORG_ID });
         expect(event['organizer']).toEqual({ '@id': LEVEL44.ids.person });
         expect(event['maximumAttendeeCapacity']).toBe(LEVEL44.groupMaxPlaces);
-        expect(event['offers'].price).toBe(LEVEL44.offers.find((offer) => offer.id === 'group')!.price);
+        expect(event['offers'].price).toBe(sessionPrice(session));
         expect(event['offers'].priceCurrency).toBe('EUR');
         expect(event['offers'].url).toContain('salonkee.de/salon/farewell');
       }
       expect(graph.find((node) => node['@id'] === LEVEL44.ids.person)?.['@type']).toBe('Person');
       expect(graph.find((node) => node['@id'] === LEVEL44.ids.brand)?.['@type']).toBe('Brand');
       expect(raw).not.toMatch(/Medical|Therapy|Physician/);
+    });
+
+    it('zeigt bei einem Termin mit eigenem Preis diesen Preis und keinen Erstbesuchs-Code', () => {
+      for (const session of LEVEL44.sessions.filter((item) => sessionIsSpecial(item))) {
+        const row = el.querySelector(`#termin-${session.id}`);
+        if (!row) continue; // schon vorbei
+        const text = row.textContent!;
+        expect(text).withContext(session.id).toContain(`Sonderpreis ${euroDe(sessionPrice(session))}`);
+        expect(text).withContext(session.id).not.toContain(LEVEL44.firstVisit.code);
+      }
     });
 
     it('lässt vergangene Termine weg und sagt es, wenn keiner mehr ansteht', () => {
