@@ -17,6 +17,8 @@ import {
   level44Price,
   level44SalonUrl,
   level44SiteUrl,
+  sessionIsSpecial,
+  sessionPrice,
   sessionWhen,
   upcomingSessions,
 } from 'src/app/domain/level44';
@@ -272,6 +274,10 @@ interface DateRow {
   journey: string | null;
   /** Die Seite der Journey auf ihrer Website. Verlinkt wird sie erst, wenn die öffentlich ist. */
   journeyUrl: string | null;
+  /** Preis dieses Termins. */
+  price: Bi;
+  /** true = eigener Sonderpreis des Termins (z. B. Dezember 2026): kein Erstbesuchs-Code. */
+  special: boolean;
 }
 
 /** So viele der nächsten Termine bekommen eine ganze Karte; die danach stehen je in einer Zeile. */
@@ -582,6 +588,8 @@ export class Level44Component implements OnInit, OnDestroy {
     ...sessionWhen(session),
     journey: session.journey,
     journeyUrl: session.journeySlug ? level44SiteUrl('journey', session.journeySlug) : null,
+    price: { de: euroDe(sessionPrice(session)), en: euroEn(sessionPrice(session)) },
+    special: sessionIsSpecial(session),
   }));
   readonly nextDates = this.dates.slice(0, DATE_CARDS);
   readonly moreDates = this.dates.slice(DATE_CARDS);
@@ -741,7 +749,7 @@ export class Level44Component implements OnInit, OnDestroy {
           url: pageUrl,
           offers: {
             '@type': 'Offer',
-            price: GROUP_PRICE,
+            price: sessionPrice(session),
             priceCurrency: LEVEL44.currency,
             url: level44SalonUrl(this.bookingLang, false),
           },

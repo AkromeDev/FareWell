@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "updated": "2026-11-25",
+  "updated": "2026-12-07",
   "owner": "farewell.salon. This file lives in the repository AkromeDev/FareWell at src/app/domain/level44.json and is published at https://farewell.salon/data/level44.json. The LEVEL 44 site reads the published file when it is built and keeps a copy. Change a fact here, never in the copy.",
-  "source": "Salonkee, salon 'farewell', service group 43284 '9D Breathwork & Soul Touch', read on 2026-11-13. Salonkee is the truth for prices: change a price there first, then here. The Evening Experience and Group + Soul Touch Integration have no date in Salonkee yet, so they cannot be booked online. Online sessions are not in Salonkee: Franziska Preusche's mail of 2026-11-03 plans them weekly, about 2 hours, 49 €; where they are booked is not decided, so price and booking are null. The group dates from 13.12.2026 to 21.02.2027 (every second Sunday, 11:00 to 14:00) were set in Salonkee on 2026-11-20 at Joé's word, as one series of six; Franziska has not named their journeys yet, so journey and journeySlug are null and the pages say so. On 2026-11-24, at Joé's word, the journey FULL RESET got a course of its own in Salonkee, '9D Group Experience: Full Reset' (service 238859, same group: 99 €, 180 minutes, 12 places, the code LEVEL44START applies to it). It has no date in Salonkee yet, so it cannot be booked and no session here names it: Joé sets its date himself (2026-11-25). Once he has, the session of that day gets journey 'FULL RESET' and journeySlug 'full-reset'.",
+  "source": "Salonkee, salon 'farewell', service group 43284 '9D Breathwork & Soul Touch', read on 2026-11-13. Salonkee is the truth for prices: change a price there first, then here. The Evening Experience and Group + Soul Touch Integration have no date in Salonkee yet, so they cannot be booked online. Online sessions are not in Salonkee: Franziska Preusche's mail of 2026-11-03 plans them weekly, about 2 hours, 49 €; where they are booked is not decided, so price and booking are null. The group dates from 13.12.2026 to 21.02.2027 (every second Sunday, 11:00 to 14:00) were set in Salonkee on 2026-11-20 at Joé's word, as one series of six; Franziska has not named their journeys yet, so journey and journeySlug are null and the pages say so. On 2026-11-24, at Joé's word, the journey FULL RESET got a course of its own in Salonkee, '9D Group Experience: Full Reset' (service 238859, same group: 99 €, 180 minutes, 12 places, the code LEVEL44START applies to it). It has no date in Salonkee yet, so it cannot be booked and no session here names it: Joé sets its date himself (2026-11-25). Once he has, the session of that day gets journey 'FULL RESET' and journeySlug 'full-reset'. December 2026 (Salonkee, set up 2026-11-30 from Franziska's flyer): five journeys at 49 € each (courses 241853, 238859, 241854, 241855, 241856), the 49 € is the session's own price; back to the normal plan in January.",
   "currency": "EUR",
   "ids": {
     "organization": "https://farewell.salon/#organization",
@@ -166,12 +166,49 @@
       "end": "2026-11-29T14:00:00+01:00"
     },
     {
+      "id": "2026-12-03",
+      "offer": "group",
+      "journey": "THE ORIGIN",
+      "journeySlug": "the-origin",
+      "start": "2026-12-03T19:30:00+01:00",
+      "end": "2026-12-03T22:30:00+01:00",
+      "price": 49
+    },
+    {
+      "id": "2026-12-06",
+      "offer": "group",
+      "journey": "FULL RESET",
+      "journeySlug": "full-reset",
+      "start": "2026-12-06T11:00:00+01:00",
+      "end": "2026-12-06T14:00:00+01:00",
+      "price": 49
+    },
+    {
       "id": "2026-12-13",
       "offer": "group",
-      "journey": null,
-      "journeySlug": null,
+      "journey": "CELLULAR REGENERATION",
+      "journeySlug": "cellular-regeneration",
       "start": "2026-12-13T11:00:00+01:00",
-      "end": "2026-12-13T14:00:00+01:00"
+      "end": "2026-12-13T14:00:00+01:00",
+      "price": 49
+    },
+    {
+      "id": "2026-12-17",
+      "offer": "group",
+      "journey": "SOVEREIGN BREATH",
+      "journeySlug": "sovereign-breath",
+      "start": "2026-12-17T19:30:00+01:00",
+      "end": "2026-12-17T22:30:00+01:00",
+      "price": 49
+    },
+    {
+      "id": "2026-12-20",
+      "offer": "group",
+      "journey": "LETTING GO",
+      "journeySlug": "letting-go",
+      "start": "2026-12-20T11:00:00+01:00",
+      "end": "2026-12-20T14:00:00+01:00",
+      "price": 49
     },
     {
       "id": "2026-12-27",
