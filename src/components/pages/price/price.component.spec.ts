@@ -38,7 +38,7 @@ describe('PriceComponent', () => {
     }
   });
 
-  describe('Dezember-Aktion der Massagen bei Nikolaj', () => {
+  describe('Dezember-Aktion der Massagen bei Mykola', () => {
     // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.
     const schalter = DEZEMBER_MASSAGE as { paused: boolean };
     let pausiert: boolean;

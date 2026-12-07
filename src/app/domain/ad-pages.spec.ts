@@ -25,7 +25,7 @@ describe('ad-pages', () => {
     expect(hidesDrugTermLinks('/')).toBeFalse();
   });
 
-  it('nimmt den Stellenlink „Blinde:r Masseur:in“ nur von der Anzeigenseite der Massagen bei Nikolaj', () => {
+  it('nimmt den Stellenlink „Blinde:r Masseur:in“ nur von der Anzeigenseite der Massagen bei Mykola', () => {
     expect(hidesBlindJobLink('/promotionen/massage-nikolaj-nuernberg')).toBeTrue();
     expect(hidesBlindJobLink('/en/promotionen/massage-nikolaj-nuernberg?gclid=abc#preise')).toBeTrue();
     expect(hidesBlindJobLink('/price')).toBeFalse();

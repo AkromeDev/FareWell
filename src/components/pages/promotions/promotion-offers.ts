@@ -97,12 +97,12 @@ const MASSAGE_DEZEMBER: PromoOffer = {
   path: '/price',
   fragment: 'massage-nikolaj',
   tag: { de: 'Massage', en: 'Massage' },
-  title: { de: 'Im Dezember: 50 % auf jede Massage bei Nikolaj', en: 'In December: 50% off every massage with Nikolaj' },
+  title: { de: 'Im Dezember: 50 % auf jede Massage bei Mykola', en: 'In December: 50% off every massage with Mykola' },
   text: {
     de: `Mit dem Code ${DEZEMBER_MASSAGE.code} bei der Onlinebuchung: Sportmassage ${half(SPORT, 'de')} statt ${eur(SPORT, 'de')}, Wellnessmassage ${half(WELLNESS, 'de')} statt ${eur(WELLNESS, 'de')}, Schröpfmassage ${half(CUPPING, 'de')} statt ${eur(CUPPING, 'de')}, je 60 Minuten.`,
     en: `With the code ${DEZEMBER_MASSAGE.code} when you book online: sports massage ${half(SPORT, 'en')} instead of ${eur(SPORT, 'en')}, wellness massage ${half(WELLNESS, 'en')} instead of ${eur(WELLNESS, 'en')}, cupping massage ${half(CUPPING, 'en')} instead of ${eur(CUPPING, 'en')}, 60 minutes each.`,
   },
-  short: { de: 'Jede Massage bei Nikolaj, im Dezember', en: 'Every massage with Nikolaj, in December' },
+  short: { de: 'Jede Massage bei Mykola, im Dezember', en: 'Every massage with Mykola, in December' },
   value: FIFTY,
   figure: FIFTY,
   image: '/assets/images/treatment/massage-back.webp',
@@ -120,8 +120,8 @@ const MASSAGE_DEZEMBER: PromoOffer = {
     return DEZEMBER_MASSAGE.paused;
   },
   fact: {
-    de: 'Nikolaj ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren.',
-    en: 'Nikolaj is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years.',
+    de: 'Mykola ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren.',
+    en: 'Mykola is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years.',
   },
   foot: { de: `Code ${DEZEMBER_MASSAGE.code}`, en: `Code ${DEZEMBER_MASSAGE.code}` },
 };

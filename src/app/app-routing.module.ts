@@ -729,12 +729,12 @@ function localizedRoutes(lang: PageLang): Routes {
           .then(m => m.NikolajMassagePromotionComponent),
       data: d(
         {
-          title: 'Sportmassage bei Nikolaj in Nürnberg, 60 Min. 95 € | FareWell',
-          description: 'Kräftige Sportmassage oder sanfte Wellnessmassage, je 60 Minuten, bei Nikolaj, Massagepraktiker mit über 13 Jahren Erfahrung. FareWell, Nürnberg.'
+          title: 'Sportmassage bei Mykola in Nürnberg, 60 Min. 95 € | FareWell',
+          description: 'Kräftige Sportmassage oder sanfte Wellnessmassage, je 60 Minuten, bei Mykola, Massagepraktiker mit über 13 Jahren Erfahrung. FareWell, Nürnberg.'
         },
         {
-          title: 'Sports massage with Nikolaj in Nuremberg, 60 min €95 | FareWell',
-          description: 'Firm sports massage or gentle wellness massage, 60 minutes each, with Nikolaj, massage practitioner with over 13 years of experience. FareWell, Nuremberg.'
+          title: 'Sports massage with Mykola in Nuremberg, 60 min €95 | FareWell',
+          description: 'Firm sports massage or gentle wellness massage, 60 minutes each, with Mykola, massage practitioner with over 13 years of experience. FareWell, Nuremberg.'
         }
       )
     },

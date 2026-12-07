@@ -162,10 +162,10 @@ export class PriceComponent implements OnInit, OnDestroy {
       aEn: 'Body forming with ultrasound cavitation and radio frequency at FareWell in Nuremberg costs €80 for 30 minutes, €140 for 60 minutes and €200 for 90 minutes. There are also packages: 2 hours for €230 and 5 hours for €550. The same prices apply to fat reduction and to the cellulite treatment.',
     },
     massageNikolaj: {
-      qDe: 'Was kostet eine Massage bei Nikolaj?',
-      qEn: 'How much does a massage with Nikolaj cost?',
-      aDe: 'Bei Nikolaj kostet die kräftige Sportmassage 95 € (60 Min.), als 5er-Karte 400 € und als 10er-Karte 710 € (je 60 Min.). Die sanfte Wellnessmassage kostet 85 € (60 Min.), die Schröpfmassage für den Rücken 95 € (60 Min.).',
-      aEn: 'With Nikolaj, the firm sports massage costs €95 (60 min), €400 as a pack of 5 and €710 as a pack of 10 (60 min each). The gentle wellness massage costs €85 (60 min), the cupping massage for the back €95 (60 min).',
+      qDe: 'Was kostet eine Massage bei Mykola?',
+      qEn: 'How much does a massage with Mykola cost?',
+      aDe: 'Bei Mykola kostet die kräftige Sportmassage 95 € (60 Min.), als 5er-Karte 400 € und als 10er-Karte 710 € (je 60 Min.). Die sanfte Wellnessmassage kostet 85 € (60 Min.), die Schröpfmassage für den Rücken 95 € (60 Min.).',
+      aEn: 'With Mykola, the firm sports massage costs €95 (60 min), €400 as a pack of 5 and €710 as a pack of 10 (60 min each). The gentle wellness massage costs €85 (60 min), the cupping massage for the back €95 (60 min).',
     },
   };
 
@@ -286,7 +286,7 @@ export class PriceComponent implements OnInit, OnDestroy {
         id: 'aesthetische-medizin',
         label: this.t('Ästhetische Medizin: Dr. med. Andrea Leo', 'Aesthetic medicine: Dr. med. Andrea Leo'),
       },
-      { id: 'massage-nikolaj', label: this.t('Massage bei Nikolaj', 'Massage with Nikolaj') },
+      { id: 'massage-nikolaj', label: this.t('Massage bei Mykola', 'Massage with Mykola') },
       { id: 'gut-zu-wissen', label: this.t('Gut zu wissen', 'Good to know') },
     ];
   }

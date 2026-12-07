@@ -28,7 +28,7 @@ describe('PromotionenHubComponent', () => {
     expect(offers.map((o) => o.id)).toEqual(['botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
   });
 
-  describe('Dezember-Aktion der Massagen bei Nikolaj', () => {
+  describe('Dezember-Aktion der Massagen bei Mykola', () => {
     const dezember = Date.parse('2026-12-10T12:00:00+01:00');
     const januar = Date.parse('2027-01-01T00:00:00+01:00');
     // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.

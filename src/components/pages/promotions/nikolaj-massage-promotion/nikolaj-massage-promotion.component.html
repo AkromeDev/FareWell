@@ -1,11 +1,11 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">{{ t('Massage · Nürnberg', 'Massage · Nuremberg') }}</p>
-    <h1>{{ t('Sportmassage bei', 'Sports massage with') }} <em>Nikolaj</em></h1>
+    <h1>{{ t('Sportmassage bei', 'Sports massage with') }} <em>Mykola</em></h1>
     @if (promo; as promo) {
       <div class="december" id="dezember">
         <p class="december-title">
-          {{ t('Im Dezember: 50 % auf jede Massage bei Nikolaj', 'In December: 50% off every massage with Nikolaj') }}
+          {{ t('Im Dezember: 50 % auf jede Massage bei Mykola', 'In December: 50% off every massage with Mykola') }}
         </p>
         <p class="december-code">
           {{ t('Code', 'Enter the code') }} <strong>{{ promo.code }}</strong>
@@ -34,8 +34,8 @@
     <ng-template #lead>
       <p class="lead" [class.lead-after]="promo">
         {{ t(
-          'Nikolaj ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren. Bei FareWell, Frauentorgraben 5, Nürnberg, 2 Minuten vom Hauptbahnhof.',
-          'Nikolaj is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years. At FareWell, Frauentorgraben 5, Nuremberg, 2 minutes from the main station.'
+          'Mykola ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren. Bei FareWell, Frauentorgraben 5, Nürnberg, 2 Minuten vom Hauptbahnhof.',
+          'Mykola is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years. At FareWell, Frauentorgraben 5, Nuremberg, 2 minutes from the main station.'
         ) }}
       </p>
     </ng-template>
@@ -94,11 +94,11 @@
 
 <section id="nikolaj">
   <div class="wrap">
-    <h2>{{ t('Über Nikolaj', 'About Nikolaj') }}</h2>
+    <h2>{{ t('Über Mykola', 'About Mykola') }}</h2>
     <p class="about">
       {{ t(
-        'Nikolaj massiert seit 2008, mehr als 13 Jahre davon in einem Wellnesshotel, unter anderem für Sportmannschaften. 2023 hat er in Nürnberg die einjährige Ausbildung zum Massagepraktiker an der PRIMA Akademie abgeschlossen. Bei ihm wählst du zwischen zwei Massagen, beide 60 Minuten: kräftig oder sanft. Massiert wird mit einem neutralen, unparfümierten Basisöl. Wenn du magst, gibt Nikolaj ein paar Tropfen Aromaöl dazu.',
-        'Nikolaj has been massaging since 2008, more than 13 years of it in a wellness hotel, among others for sports teams. In 2023 he completed the one-year training as a massage practitioner at PRIMA Akademie in Nuremberg. With him you choose between two massages, both 60 minutes: firm or gentle. Nikolaj massages with a neutral, unscented base oil. If you like, he adds a few drops of aroma oil.'
+        'Mykola massiert seit 2008, mehr als 13 Jahre davon in einem Wellnesshotel, unter anderem für Sportmannschaften. 2023 hat er in Nürnberg die einjährige Ausbildung zum Massagepraktiker an der PRIMA Akademie abgeschlossen. Bei ihm wählst du zwischen zwei Massagen, beide 60 Minuten: kräftig oder sanft. Massiert wird mit einem neutralen, unparfümierten Basisöl. Wenn du magst, gibt Mykola ein paar Tropfen Aromaöl dazu.',
+        'Mykola has been massaging since 2008, more than 13 years of it in a wellness hotel, among others for sports teams. In 2023 he completed the one-year training as a massage practitioner at PRIMA Akademie in Nuremberg. With him you choose between two massages, both 60 minutes: firm or gentle. Mykola massages with a neutral, unscented base oil. If you like, he adds a few drops of aroma oil.'
       ) }}
     </p>
   </div>
@@ -106,7 +106,7 @@
 
 <section class="alt" id="preise">
   <div class="wrap">
-    <h2>{{ t('Alle Massagen bei Nikolaj', 'All massages with Nikolaj') }}</h2>
+    <h2>{{ t('Alle Massagen bei Mykola', 'All massages with Mykola') }}</h2>
     <ul class="prices price-list">
       @for (row of rows; track $index) {
         <li>
@@ -124,8 +124,8 @@
     @if (promo; as promo) {
       <p class="note december-note">
         {{ t(
-          'Im Dezember 50 % auf jede Massage bei Nikolaj: Code',
-          'In December 50% off every massage with Nikolaj: enter the code'
+          'Im Dezember 50 % auf jede Massage bei Mykola: Code',
+          'In December 50% off every massage with Mykola: enter the code'
         ) }}
         <strong>{{ promo.code }}</strong>
         {{ t(
