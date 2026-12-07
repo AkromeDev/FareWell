@@ -56,7 +56,7 @@ interface PromoLine {
 const HIGHLIGHTS: Highlight[] = [
   {
     id: 'sport',
-    title: { de: 'Sportmassage: Nikolajs Empfehlung', en: 'Sports massage: Nikolaj’s recommendation' },
+    title: { de: 'Sportmassage: Mykolas Empfehlung', en: 'Sports massage: Mykola’s recommendation' },
     text: {
       de: 'Fester, kräftiger Druck mit langen, tiefen Griffen, ähnlich der klassischen schwedischen Massage, nur mit deutlich mehr Kraft. Seine liebste Massage: Für ihn ist sie die wirkungsvollste, deshalb empfiehlt er sie.',
       en: 'Firm, strong pressure with long, deep strokes, similar to a classic Swedish massage, only with clearly more strength. His favourite massage: to him it is the most effective one, which is why he recommends it.',
@@ -173,10 +173,10 @@ export class NikolajMassagePromotionComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPageSeo({
-      title: this.t('Sportmassage bei Nikolaj in Nürnberg, 60 Min. 95 € | FareWell', 'Sports massage with Nikolaj in Nuremberg, 60 min €95 | FareWell'),
+      title: this.t('Sportmassage bei Mykola in Nürnberg, 60 Min. 95 € | FareWell', 'Sports massage with Mykola in Nuremberg, 60 min €95 | FareWell'),
       description: this.t(
-        'Kräftige Sportmassage oder sanfte Wellnessmassage, je 60 Minuten, bei Nikolaj, Massagepraktiker mit über 13 Jahren Erfahrung. FareWell, Nürnberg.',
-        'Firm sports massage or gentle wellness massage, 60 minutes each, with Nikolaj, massage practitioner with over 13 years of experience. FareWell, Nuremberg.',
+        'Kräftige Sportmassage oder sanfte Wellnessmassage, je 60 Minuten, bei Mykola, Massagepraktiker mit über 13 Jahren Erfahrung. FareWell, Nürnberg.',
+        'Firm sports massage or gentle wellness massage, 60 minutes each, with Mykola, massage practitioner with over 13 years of experience. FareWell, Nuremberg.',
       ),
       path: PAGE_PATH,
       noindex: true,

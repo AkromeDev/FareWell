@@ -40,7 +40,7 @@ describe('FooterComponent', () => {
       expect(jobLink()?.textContent).toContain('Blinde:r Masseur:in');
     });
 
-    it('fehlt auf der Anzeigenseite der Massagen bei Nikolaj, deutsch und englisch, und mit ihm jedes Wort zur Blindheit', () => {
+    it('fehlt auf der Anzeigenseite der Massagen bei Mykola, deutsch und englisch, und mit ihm jedes Wort zur Blindheit', () => {
       for (const address of ['/promotionen/massage-nikolaj-nuernberg?gclid=abc', '/en/promotionen/massage-nikolaj-nuernberg']) {
         at(address);
         expect(jobLink()).withContext(address).toBeNull();

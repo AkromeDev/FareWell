@@ -1,6 +1,6 @@
 import { DEZEMBER_MASSAGE, dezemberMassageActive, dezemberMassagePrice, euroAmount } from './massage-dezember-promo';
 
-describe('Dezember-Aktion Massage bei Nikolaj', () => {
+describe('Dezember-Aktion Massage bei Mykola', () => {
   it('läuft bis 31.12.2026, 23:59 Uhr in Nürnberg, und keine Sekunde länger', () => {
     // 31.12.2026, 23:59:59 MEZ = 22:59:59 UTC.
     expect(dezemberMassageActive(Date.UTC(2026, 11, 31, 22, 59, 59), false)).toBeTrue();

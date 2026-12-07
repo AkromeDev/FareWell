@@ -101,7 +101,7 @@ describe('NikolajMassagePromotionComponent', () => {
 
     it('zeigt im Dezember den Code, beide Preise und die Ausnahme der Karten', () => {
       const dezember = at(new Date('2026-12-10T12:00:00+01:00'));
-      expect(dezember).toContain('Im Dezember: 50 % auf jede Massage bei Nikolaj');
+      expect(dezember).toContain('Im Dezember: 50 % auf jede Massage bei Mykola');
       expect(dezember).toContain('DEZEMBER50');
       expect(dezember).toContain('47,50 € statt 95 €');
       expect(dezember).toContain('42,50 € statt 85 €');

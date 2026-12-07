@@ -432,14 +432,14 @@ export const PRICE_SERVICES: PriceService[] = [
   },
   {
     anchor: 'massage-nikolaj',
-    nameDe: 'Massage bei Nikolaj',
-    nameEn: 'Massage with Nikolaj',
+    nameDe: 'Massage bei Mykola',
+    nameEn: 'Massage with Mykola',
     serviceTypeDe: 'Massage',
     serviceTypeEn: 'Massage',
     descriptionDe:
-      'Massagen bei Nikolaj in Nürnberg: die kräftige Sportmassage, seine Empfehlung, die sanfte Wellnessmassage und die Schröpfmassage für den Rücken, je 60 Minuten.',
+      'Massagen bei Mykola in Nürnberg: die kräftige Sportmassage, seine Empfehlung, die sanfte Wellnessmassage und die Schröpfmassage für den Rücken, je 60 Minuten.',
     descriptionEn:
-      'Massages with Nikolaj in Nuremberg: the firm sports massage, his recommendation, the gentle wellness massage and the cupping massage for the back, 60 minutes each.',
+      'Massages with Mykola in Nuremberg: the firm sports massage, his recommendation, the gentle wellness massage and the cupping massage for the back, 60 minutes each.',
     tables: ['massageNikolaj'],
   },
 ];
