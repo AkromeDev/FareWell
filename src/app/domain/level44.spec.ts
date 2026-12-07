@@ -9,6 +9,8 @@ import {
   level44Price,
   level44SalonUrl,
   level44SiteUrl,
+  sessionIsSpecial,
+  sessionPrice,
   sessionWhen,
   upcomingSessions,
 } from './level44';
@@ -67,6 +69,16 @@ describe('level44.json, the shared facts', () => {
       if (session.journey === null) expect(session.journeySlug).withContext(session.id).toBeNull();
       else expect(session.journeySlug).withContext(session.id).toMatch(/^[a-z0-9-]+$/);
       expect(level44EventId(session)).toBe(`${LEVEL44_PAGE}#event-${session.id}`);
+      // A date's own price is a special: a whole number of euros below the offer's price.
+      if (session.price !== undefined) {
+        expect(Number.isInteger(session.price) && session.price > 0).withContext(session.id).toBeTrue();
+        expect(session.price).withContext(session.id).toBeLessThan(level44Price(session.offer));
+        expect(sessionPrice(session)).toBe(session.price);
+        expect(sessionIsSpecial(session)).toBeTrue();
+      } else {
+        expect(sessionPrice(session)).toBe(level44Price(session.offer));
+        expect(sessionIsSpecial(session)).toBeFalse();
+      }
     }
   });
 
