@@ -47,6 +47,12 @@ export interface Level44Session {
   /** ISO 8601 with the offset of Europe/Berlin. */
   start: string;
   end: string;
+  /**
+   * Euros, only when this date has its own price in Salonkee (a special such as
+   * the December journeys 2026). Then the page shows this price for the date
+   * and no first-visit code. Missing = the offer's price.
+   */
+  price?: number;
 }
 
 export interface Level44Facts {
@@ -100,6 +106,14 @@ export function level44Minutes(id: Level44OfferId): number {
   if (minutes === null) throw new Error(`level44.json has no duration for "${id}"`);
   return minutes;
 }
+
+/** The price of one dated session: its own special price, else the price of its offer. */
+export function sessionPrice(session: Level44Session): number {
+  return session.price ?? level44Price(session.offer);
+}
+
+/** true when the date has its own price, so the first-visit code is not offered for it. */
+export const sessionIsSpecial = (session: Level44Session): boolean => session.price !== undefined;
 
 /** "99 €" on German pages (with a no-break space, so the sign never wraps alone), "€99" on English ones. */
 export const euroDe = (amount: number): string => `${amount}\u00a0€`;
