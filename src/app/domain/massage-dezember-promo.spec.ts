@@ -9,9 +9,13 @@ describe('Dezember-Aktion Massage bei Mykola', () => {
     expect(dezemberMassageActive(Date.UTC(2027, 0, 15), false)).toBeFalse();
   });
 
-  it('ist pausiert (JC, 04.12.2026) und dann auch im Dezember aus', () => {
-    expect(DEZEMBER_MASSAGE.paused).toBeTrue();
-    expect(dezemberMassageActive(Date.UTC(2026, 11, 15, 12))).toBeFalse();
+  it('ist seit 08.12.2026 wieder eingeschaltet (JC)', () => {
+    expect(DEZEMBER_MASSAGE.paused).toBeFalse();
+    expect(dezemberMassageActive(Date.UTC(2026, 11, 15, 12))).toBeTrue();
+  });
+
+  it('ist pausiert auch im Dezember aus', () => {
+    expect(dezemberMassageActive(Date.UTC(2026, 11, 15, 12), true)).toBeFalse();
   });
 
   it('ist eingeschaltet am 30.11. und den ganzen Dezember über aktiv', () => {
