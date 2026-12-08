@@ -22,16 +22,22 @@ describe('PromotionenHubComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('lässt die Dezember-Aktion weg, solange sie pausiert ist', () => {
-    expect(DEZEMBER_MASSAGE.paused).toBeTrue();
-    const offers = currentPromoOffers(Date.parse('2026-12-10T12:00:00+01:00'));
-    expect(offers.map((o) => o.id)).toEqual(['botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
+  it('lässt die Dezember-Aktion weg, wenn sie pausiert ist', () => {
+    const schalter = DEZEMBER_MASSAGE as { paused: boolean };
+    const vorher = schalter.paused;
+    schalter.paused = true;
+    try {
+      const offers = currentPromoOffers(Date.parse('2026-12-10T12:00:00+01:00'));
+      expect(offers.map((o) => o.id)).toEqual(['botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
+    } finally {
+      schalter.paused = vorher;
+    }
   });
 
   describe('Dezember-Aktion der Massagen bei Mykola', () => {
     const dezember = Date.parse('2026-12-10T12:00:00+01:00');
     const januar = Date.parse('2027-01-01T00:00:00+01:00');
-    // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.
+    // Diese Tests prüfen die Aktion eingeschaltet, wie auch der Schalter gerade steht.
     const schalter = DEZEMBER_MASSAGE as { paused: boolean };
     let pausiert: boolean;
     beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });

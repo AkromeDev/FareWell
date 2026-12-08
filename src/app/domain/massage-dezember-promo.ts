@@ -23,11 +23,12 @@ export const DEZEMBER_MASSAGE = {
    */
   endsAt: Date.UTC(2026, 11, 31, 23, 0, 0),
   /**
-   * Pausiert (JC, 04.12.2026): bis Groupon die drei Kampagnen für Nikolaj annimmt,
-   * zeigt keine Seite die Aktion; der Code ist in Salonkee abgeschaltet. Zum
-   * Wiedereinschalten hier `false` setzen und den Code in Salonkee aktivieren.
+   * Der Schalter. Vom 04.12. bis 08.12.2026 pausiert (JC), solange Groupon die drei
+   * Kampagnen für Mykola prüfte; seit 08.12.2026 wieder an (JC: „activate the promo
+   * again on the website, everywhere possible“), der Code in Salonkee ebenso. Zum
+   * Pausieren hier `true` setzen und den Code in Salonkee abschalten.
    */
-  paused: true as boolean,
+  paused: false as boolean,
 } as const;
 
 /** true bis einschließlich 31.12.2026, 23:59 Uhr (Europe/Berlin), außer die Aktion ist pausiert. */

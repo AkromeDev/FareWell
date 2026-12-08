@@ -65,8 +65,10 @@ describe('NikolajMassagePromotionComponent', () => {
     expect(text()).not.toMatch(/PLATZHALTER|PLACEHOLDER/);
   });
 
-  it('zeigt die Dezember-Aktion nicht, solange sie pausiert ist', () => {
-    expect(DEZEMBER_MASSAGE.paused).toBeTrue();
+  it('zeigt die Dezember-Aktion nicht, wenn sie pausiert ist', () => {
+    const schalter = DEZEMBER_MASSAGE as { paused: boolean };
+    const vorher = schalter.paused;
+    schalter.paused = true;
     jasmine.clock().install();
     jasmine.clock().mockDate(new Date('2026-12-10T12:00:00+01:00'));
     try {
@@ -77,11 +79,12 @@ describe('NikolajMassagePromotionComponent', () => {
       expect(text).toContain('95 €');
     } finally {
       jasmine.clock().uninstall();
+      schalter.paused = vorher;
     }
   });
 
   describe('Dezember-Aktion DEZEMBER50', () => {
-    // Die Aktion ist seit 04.12.2026 pausiert; diese Tests prüfen sie eingeschaltet.
+    // Diese Tests prüfen die Aktion eingeschaltet, wie auch der Schalter gerade steht.
     const schalter = DEZEMBER_MASSAGE as { paused: boolean };
     let pausiert: boolean;
     beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });
