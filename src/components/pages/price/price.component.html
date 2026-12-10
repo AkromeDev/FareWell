@@ -675,13 +675,14 @@
             Mykola massiert seit 2008, mehr als 13 Jahre davon in einem Wellnesshotel, unter
             anderem für Sportmannschaften. 2023 hat er an der PRIMA Akademie Nürnberg die
             einjährige Ausbildung zum Massagepraktiker abgeschlossen. Bei ihm wählst du zwischen
-            drei Massagen, alle 60 Minuten: kräftig, sanft oder mit Saugglocken.
+            vier Massagen: kräftig, sanft, mit Saugglocken oder mit Aromaöl für Rücken, Schulter
+            und Nacken.
           </span>
           <span class="lang en">
             Mykola has been massaging since 2008, more than 13 years of it in a wellness hotel,
             among others for sports teams. In 2023 he completed the one-year training as a massage
-            practitioner at PRIMA Akademie in Nuremberg. With him you choose between three massages,
-            all 60 minutes: firm, gentle or with cups.
+            practitioner at PRIMA Akademie in Nuremberg. With him you choose between four massages:
+            firm, gentle, with cups or with aroma oil for back, shoulders and neck.
           </span>
         </p>
         @if (dezemberPromo; as promo) {
@@ -689,22 +690,23 @@
                (src/app/domain/massage-dezember-promo.ts). Die Tabelle zeigt die regulären Preise. -->
           <app-guide-note variant="win" [label]="t('Im Dezember: 50 % mit Code', 'In December: 50% off with a code')">
             <span class="lang de">
-              Im Dezember bekommst du 50 % auf jede Massage bei Mykola: Gib bei der Onlinebuchung
+              Im Dezember bekommst du 50 % auf die Sport-, Wellness- und Schröpfmassage bei Mykola: Gib bei der Onlinebuchung
               den Code <strong>DEZEMBER50</strong> ein. Er gilt für Termine vom 01.12. bis
               31.12.2026. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
               {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }}
               statt {{ amount(promo.wellness.was) }}, die Schröpfmassage
-              {{ amount(promo.cupping.price) }} statt {{ amount(promo.cupping.was) }}. Die 5er- und
-              10er-Karte sind ausgenommen.
+              {{ amount(promo.cupping.price) }} statt {{ amount(promo.cupping.was) }}. Die Aromaöl Massage
+              und die 5er- und 10er-Karte sind ausgenommen.
             </span>
             <span class="lang en">
-              In December you get 50% off every massage with Mykola: enter the code
+              In December you get 50% off the sports, wellness and cupping massage with Mykola: enter the code
               <strong>DEZEMBER50</strong> when you book online. It is valid for appointments from
               1 to 31 December 2026. With it the sports massage costs
               {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness
               massage {{ amount(promo.wellness.price) }} instead of
               {{ amount(promo.wellness.was) }}, the cupping massage {{ amount(promo.cupping.price) }}
-              instead of {{ amount(promo.cupping.was) }}. The packs of 5 and 10 are excluded.
+              instead of {{ amount(promo.cupping.was) }}. The aroma oil massage and the packs of 5 and 10 are
+              excluded.
             </span>
           </app-guide-note>
         }
@@ -757,6 +759,21 @@
             of aroma oil.
           </span>
         </p>
+        <h3>{{ t('Aromaöl Massage, 45 oder 60 Minuten: für Rücken, Schulter und Nacken', 'Aroma oil massage, 45 or 60 minutes: for back, shoulders and neck') }}</h3>
+        <p>
+          <span class="lang de">
+            Eine Massage für Rücken, Schulter und Nacken mit warmem, naturreinem Mandelöl und
+            beruhigenden Aromaölen. Du kommst zur Ruhe und gehst spürbar leichter wieder hinaus.
+            Das 5er-Paket und das 10er-Paket enthalten 5 oder 10 Massagen zu je 60 Minuten und
+            gelten 6 Monate ab dem ersten Termin.
+          </span>
+          <span class="lang en">
+            A massage for your back, shoulders and neck with warm, pure almond oil and calming
+            aroma oils. You settle down and leave feeling noticeably lighter. The pack of 5 and the
+            pack of 10 include 5 or 10 massages of 60 minutes each and are valid for 6 months from
+            the first appointment.
+          </span>
+        </p>
       </div>
       <div
         class="gd-table-wrap gd-table-wrap--price"
@@ -774,6 +791,12 @@
           </thead>
           <tbody>
             @for (row of tables.massageNikolaj.rows; track $index) {
+              <tr>
+                <td>{{ t(row.de, row.en) }} ({{ duration(row) }})</td>
+                <td class="num">{{ price(row) }}</td>
+              </tr>
+            }
+            @for (row of tables.massageAromaoel.rows; track $index) {
               <tr>
                 <td>{{ t(row.de, row.en) }} ({{ duration(row) }})</td>
                 <td class="num">{{ price(row) }}</td>
