@@ -69,7 +69,14 @@ describe('PriceComponent', () => {
       expect(dezember).toContain('vom 01.12. bis 31.12.2026');
       expect(dezember).toContain('47,50 € statt 95 €');
       expect(dezember).toContain('42,50 € statt 85 €');
-      expect(dezember).toContain('die Schröpfmassage 47,50 € statt 95 €. Die 5er- und 10er-Karte sind ausgenommen.');
+      expect(dezember).toContain('50 % auf die Sport-, Wellness- und Schröpfmassage bei Mykola');
+      expect(dezember).toContain('die Schröpfmassage 47,50 € statt 95 €. Die Aromaöl Massage und die 5er- und 10er-Karte sind ausgenommen.');
+      // Die Aromaöl Massage (Salonkee 211056) steht regulär in der Tabelle, ohne Preis mit Code.
+      expect(dezember).toMatch(/Aromaöl Massage für Rücken, Schulter und Nacken \(45 Min\.\) ?78 €/);
+      expect(dezember).toMatch(/Aromaöl Massage für Rücken, Schulter und Nacken \(60 Min\.\) ?90 €/);
+      expect(dezember).toMatch(/Aromaöl Massage, 5er-Paket \(5 × 60 Min\.\) ?350 €/);
+      expect(dezember).toMatch(/Aromaöl Massage, 10er-Paket \(10 × 60 Min\.\) ?600 €/);
+      expect(dezember).not.toMatch(/39 €|45 € statt/);
       expect(dezember).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
       expect(dezember).toContain('Keine Heilbehandlung');
       expect(dezember).not.toContain('ERSTEBEHANDLUNG');
