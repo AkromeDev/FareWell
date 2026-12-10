@@ -16,15 +16,18 @@ const SALONKEE = 'https://salonkee.de/checkout/farewell?serviceID=';
 
 /**
  * Salonkee-Leistungen von Nikolaj (Gruppe „Massage - Nikolaj“, angelegt am
- * 23.11.2026). Seit 28.11.2026 (JC) nur noch zwei Massagen, beide 60 Min.: die
- * Sportmassage unter der serviceID der früheren kräftigen Ganzkörpermassage (238612),
- * die Wellnessmassage unter der der früheren Schwedischen Massage (238614). Je Name aus
- * PRICE_TABLES.massageNikolaj. Die 5er- und 10er-Karte sind in Salonkee ein Abonnement
- * ohne eigenen Buchungslink, deshalb fehlen sie hier.
+ * 23.11.2026). Drei Massagen, alle 60 Min.: die Sportmassage unter der serviceID der
+ * früheren kräftigen Ganzkörpermassage (238612), die Wellnessmassage unter der der
+ * früheren Schwedischen Massage (238614) und seit 10.12.2026 (JC: „change the page to
+ * also have this Schröpfmassage“) die Schröpfmassage für den Rücken (238619), die auch
+ * im Text der Meta-Anzeigen steht. Je Name aus PRICE_TABLES.massageNikolaj. Die 5er-
+ * und 10er-Karte sind in Salonkee ein Abonnement ohne eigenen Buchungslink, deshalb
+ * fehlen sie hier.
  */
 const SERVICE_IDS: Record<string, number> = {
   'Sportmassage (kräftig)': 238612,
   'Wellnessmassage (sanft)': 238614,
+  'Schröpfmassage (Rücken)': 238619,
 };
 
 interface Highlight {
@@ -36,12 +39,12 @@ interface Highlight {
   serviceId: number;
   /**
    * Alte Sprungziele der Sitelinks in den Google-Anzeigen (#ganzkoerper, #schwedisch),
-   * bis die Anzeigen auf die zwei Massagen umgestellt sind.
+   * bis die Anzeigen umgestellt sind. Die Schröpfmassage hat keines.
    */
-  legacyAnchor: string;
+  legacyAnchor?: string;
 }
 
-/** Nur die zwei Massagen der Anzeige und ihre Karten; die Schröpfmassage steht nur auf der Preisseite. */
+/** Die drei Massagen der Anzeigen und die Karten der Sportmassage. */
 const ROWS: PriceRow[] = PRICE_TABLES.massageNikolaj.rows.filter((r) => r.sessions || r.de in SERVICE_IDS);
 const rowsNamed = (de: string) => ROWS.filter((r) => r.de === de && !r.sessions);
 
@@ -76,6 +79,17 @@ const HIGHLIGHTS: Highlight[] = [
     serviceId: 238614,
     legacyAnchor: 'schwedisch',
   },
+  {
+    // Wortlaut wie auf der Preisseite (#massage-nikolaj), ohne Heilversprechen.
+    id: 'schroepf',
+    title: { de: 'Schröpfmassage: für den Rücken', en: 'Cupping massage: for the back' },
+    text: {
+      de: 'Mykola arbeitet am Rücken mit Saugglocken (trockenes Schröpfen), die über die Haut gleiten oder kurz stehen bleiben. Danach können einige Tage rote Flecken sichtbar sein. Wenn du Blutverdünner nimmst, schwanger bist oder eine Hauterkrankung am Rücken hast, buche bitte eine andere Massage oder frag vorher deine Ärztin oder deinen Arzt.',
+      en: 'Mykola works on your back with suction cups (dry cupping) that glide over the skin or stay in place briefly. Red marks can remain visible for a few days. If you take blood thinners, are pregnant or have a skin condition on your back, please book another massage or ask your doctor first.',
+    },
+    rows: rowsNamed('Schröpfmassage (Rücken)'),
+    serviceId: 238619,
+  },
 ];
 
 /**
@@ -89,6 +103,9 @@ const HIGHLIGHTS: Highlight[] = [
  * Heilversprechen, mit dem Hinweis „keine Heilbehandlung“. Kein Wort zu seiner
  * Blindheit und kein Foto von ihm, solange seine schriftliche Einwilligung fehlt
  * (Art. 9 DSGVO); die spec.ts prüft das.
+ *
+ * Auch die Zielseite der Meta-Anzeigen „Mykola | Kalt A B C“ (seit 08.12.2026). Deren
+ * Text nennt drei Massagen, deshalb zeigt die Seite seit 10.12.2026 alle drei.
  *
  * Im Dezember 2026 steht oben die Aktion DEZEMBER50 (50 % auf jede Massage, wie in
  * den Anzeigen und in Salonkee). Sie verschwindet nach dem 31.12.2026 von selbst.
@@ -126,6 +143,7 @@ export class NikolajMassagePromotionComponent implements OnInit {
         lines: [
           { id: 'sport', name: { de: 'Sportmassage', en: 'Sports massage' }, row: rowsNamed('Sportmassage (kräftig)')[0] },
           { id: 'wellness', name: { de: 'Wellnessmassage', en: 'Wellness massage' }, row: rowsNamed('Wellnessmassage (sanft)')[0] },
+          { id: 'schroepf', name: { de: 'Schröpfmassage', en: 'Cupping massage' }, row: rowsNamed('Schröpfmassage (Rücken)')[0] },
         ].flatMap(({ id, name, row }) =>
           row?.price != null ? [{ id, name, was: row.price, price: dezemberMassagePrice(row.price) }] : [],
         ),
@@ -175,8 +193,8 @@ export class NikolajMassagePromotionComponent implements OnInit {
     this.seo.setPageSeo({
       title: this.t('Sportmassage bei Mykola in Nürnberg, 60 Min. 95 € | FareWell', 'Sports massage with Mykola in Nuremberg, 60 min €95 | FareWell'),
       description: this.t(
-        'Kräftige Sportmassage oder sanfte Wellnessmassage, je 60 Minuten, bei Mykola, Massagepraktiker mit über 13 Jahren Erfahrung. FareWell, Nürnberg.',
-        'Firm sports massage or gentle wellness massage, 60 minutes each, with Mykola, massage practitioner with over 13 years of experience. FareWell, Nuremberg.',
+        'Kräftige Sportmassage, sanfte Wellnessmassage oder Schröpfmassage für den Rücken, je 60 Minuten, bei Mykola, Massagepraktiker mit über 13 Jahren Erfahrung. FareWell, Nürnberg.',
+        'Firm sports massage, gentle wellness massage or cupping massage for the back, 60 minutes each, with Mykola, massage practitioner with over 13 years of experience. FareWell, Nuremberg.',
       ),
       path: PAGE_PATH,
       noindex: true,
