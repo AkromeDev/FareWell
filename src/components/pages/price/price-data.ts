@@ -309,6 +309,25 @@ export const PRICE_TABLES = {
       { de: 'Schröpfmassage (Rücken)', en: 'Cupping massage (back)', minutes: 60, price: 95 },
     ],
   },
+
+  /**
+   * Aromaöl Massage für Rücken, Schulter und Nacken: seit 10.12.2026 (JC) online
+   * bei Mykola buchbar. Salonkee 211056 (Gruppe „Wellness Massage"), Optionen und
+   * Preise wortwörtlich von dort. Eigene Tabelle, damit die Anzeigenseite und die
+   * Dezember-Aktion sie nicht mitziehen: Der Code DEZEMBER50 hängt in Salonkee an
+   * der Gruppe „Massage - Mykola" und gilt für diese Massage nicht. Auf der
+   * Preisseite steht sie in derselben Sektion (#massage-nikolaj).
+   */
+  massageAromaoel: {
+    de: '',
+    en: '',
+    rows: [
+      { de: 'Aromaöl Massage für Rücken, Schulter und Nacken', en: 'Aroma oil massage for back, shoulders and neck', minutes: 45, price: 78 },
+      { de: 'Aromaöl Massage für Rücken, Schulter und Nacken', en: 'Aroma oil massage for back, shoulders and neck', minutes: 60, price: 90 },
+      { de: 'Aromaöl Massage, 5er-Paket', en: 'Aroma oil massage, pack of 5', minutes: 60, sessions: 5, price: 350 },
+      { de: 'Aromaöl Massage, 10er-Paket', en: 'Aroma oil massage, pack of 10', minutes: 60, sessions: 10, price: 600 },
+    ],
+  },
 } satisfies Record<string, PriceTable>;
 
 export type PriceTableKey = keyof typeof PRICE_TABLES;
@@ -437,9 +456,9 @@ export const PRICE_SERVICES: PriceService[] = [
     serviceTypeDe: 'Massage',
     serviceTypeEn: 'Massage',
     descriptionDe:
-      'Massagen bei Mykola in Nürnberg: die kräftige Sportmassage, seine Empfehlung, die sanfte Wellnessmassage und die Schröpfmassage für den Rücken, je 60 Minuten.',
+      'Massagen bei Mykola in Nürnberg: die kräftige Sportmassage, seine Empfehlung, die sanfte Wellnessmassage und die Schröpfmassage für den Rücken, je 60 Minuten, dazu die Aromaöl Massage für Rücken, Schulter und Nacken.',
     descriptionEn:
-      'Massages with Mykola in Nuremberg: the firm sports massage, his recommendation, the gentle wellness massage and the cupping massage for the back, 60 minutes each.',
-    tables: ['massageNikolaj'],
+      'Massages with Mykola in Nuremberg: the firm sports massage, his recommendation, the gentle wellness massage and the cupping massage for the back, 60 minutes each, plus the aroma oil massage for back, shoulders and neck.',
+    tables: ['massageNikolaj', 'massageAromaoel'],
   },
 ];

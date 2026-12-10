@@ -33,9 +33,9 @@ const PAGE_TITLE_DE =
 const PAGE_TITLE_EN =
   'Prices: Laser, Electrolysis & More | FareWell Nuremberg';
 const PAGE_DESCRIPTION_DE =
-  'Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 85 €. Beratung gratis.';
+  'Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 78 €. Beratung gratis.';
 const PAGE_DESCRIPTION_EN =
-  'Prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €85. Free advice.';
+  'Prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €78. Free advice.';
 
 const ORGANIZATION_ID = 'https://farewell.salon/#organization';
 
@@ -164,8 +164,8 @@ export class PriceComponent implements OnInit, OnDestroy {
     massageNikolaj: {
       qDe: 'Was kostet eine Massage bei Mykola?',
       qEn: 'How much does a massage with Mykola cost?',
-      aDe: 'Bei Mykola kostet die kräftige Sportmassage 95 € (60 Min.), als 5er-Karte 400 € und als 10er-Karte 710 € (je 60 Min.). Die sanfte Wellnessmassage kostet 85 € (60 Min.), die Schröpfmassage für den Rücken 95 € (60 Min.).',
-      aEn: 'With Mykola, the firm sports massage costs €95 (60 min), €400 as a pack of 5 and €710 as a pack of 10 (60 min each). The gentle wellness massage costs €85 (60 min), the cupping massage for the back €95 (60 min).',
+      aDe: 'Bei Mykola kostet die kräftige Sportmassage 95 € (60 Min.), als 5er-Karte 400 € und als 10er-Karte 710 € (je 60 Min.). Die sanfte Wellnessmassage kostet 85 € (60 Min.), die Schröpfmassage für den Rücken 95 € (60 Min.). Die Aromaöl Massage für Rücken, Schulter und Nacken kostet 78 € (45 Min.) oder 90 € (60 Min.), als 5er-Paket 350 € und als 10er-Paket 600 € (je 60 Min.).',
+      aEn: 'With Mykola, the firm sports massage costs €95 (60 min), €400 as a pack of 5 and €710 as a pack of 10 (60 min each). The gentle wellness massage costs €85 (60 min), the cupping massage for the back €95 (60 min). The aroma oil massage for back, shoulders and neck costs €78 (45 min) or €90 (60 min), €350 as a pack of 5 and €600 as a pack of 10 (60 min each).',
     },
   };
 

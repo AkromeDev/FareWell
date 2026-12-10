@@ -353,11 +353,11 @@ function localizedRoutes(lang: PageLang): Routes {
       data: d(
         {
           title: 'Preise Nürnberg: Laser, Nadelepilation, Microneedling & Massage | FareWell',
-          description: 'Alle Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 85 €. Beratung kostenlos.'
+          description: 'Alle Preise bei FareWell Nürnberg: Laser ab 30 €, Nadelepilation ab 40 €, Microneedling ab 180 €, Body Forming ab 80 €, Massage ab 78 €. Beratung kostenlos.'
         },
         {
           title: 'Prices Nuremberg: Laser, Electrolysis, Microneedling & Massage | FareWell',
-          description: 'All prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €85. Free consultation.'
+          description: 'All prices at FareWell Nuremberg: laser from €30, electrolysis from €40, RF microneedling from €180, body forming from €80, massage from €78. Free consultation.'
         }
       )
     },
