@@ -54,8 +54,8 @@
     }
     <p class="disclaimer">
       {{ t(
-        'Wellness- und Sportmassage zur Entspannung und Regeneration. Keine Heilbehandlung, ersetzt keine ärztliche oder physiotherapeutische Behandlung.',
-        'Wellness and sports massage for relaxation and recovery. Not a medical treatment and no substitute for treatment by a doctor or physiotherapist.'
+        'Wellness-, Sport- und Schröpfmassage zur Entspannung und Regeneration. Keine Heilbehandlung, ersetzt keine ärztliche oder physiotherapeutische Behandlung.',
+        'Wellness, sports and cupping massage for relaxation and recovery. Not a medical treatment and no substitute for treatment by a doctor or physiotherapist.'
       ) }}
     </p>
   </div>
@@ -63,11 +63,13 @@
 
 <section class="alt" id="massagen">
   <div class="wrap">
-    <h2>{{ t('Kräftig oder sanft: du wählst', 'Firm or gentle: you choose') }}</h2>
+    <h2>{{ t('Kräftig, sanft oder mit Schröpfen: du wählst', 'Firm, gentle or with cupping: you choose') }}</h2>
     <div class="grid">
       @for (item of highlights; track item.id) {
         <div class="card" [id]="item.id">
-          <span class="anchor" [id]="item.legacyAnchor"></span>
+          @if (item.legacyAnchor; as anchor) {
+            <span class="anchor" [id]="anchor"></span>
+          }
           <h3 class="card-title">{{ bi(item.title) }}</h3>
           <p>{{ bi(item.text) }}</p>
           <ul class="prices">
@@ -97,8 +99,8 @@
     <h2>{{ t('Über Mykola', 'About Mykola') }}</h2>
     <p class="about">
       {{ t(
-        'Mykola massiert seit 2008, mehr als 13 Jahre davon in einem Wellnesshotel, unter anderem für Sportmannschaften. 2023 hat er in Nürnberg die einjährige Ausbildung zum Massagepraktiker an der PRIMA Akademie abgeschlossen. Bei ihm wählst du zwischen zwei Massagen, beide 60 Minuten: kräftig oder sanft. Massiert wird mit einem neutralen, unparfümierten Basisöl. Wenn du magst, gibt Mykola ein paar Tropfen Aromaöl dazu.',
-        'Mykola has been massaging since 2008, more than 13 years of it in a wellness hotel, among others for sports teams. In 2023 he completed the one-year training as a massage practitioner at PRIMA Akademie in Nuremberg. With him you choose between two massages, both 60 minutes: firm or gentle. Mykola massages with a neutral, unscented base oil. If you like, he adds a few drops of aroma oil.'
+        'Mykola massiert seit 2008, mehr als 13 Jahre davon in einem Wellnesshotel, unter anderem für Sportmannschaften. 2023 hat er in Nürnberg die einjährige Ausbildung zum Massagepraktiker an der PRIMA Akademie abgeschlossen. Bei ihm wählst du zwischen drei Massagen, alle 60 Minuten: kräftig, sanft oder mit Schröpfen am Rücken. Massiert wird mit einem neutralen, unparfümierten Basisöl. Wenn du magst, gibt Mykola ein paar Tropfen Aromaöl dazu.',
+        'Mykola has been massaging since 2008, more than 13 years of it in a wellness hotel, among others for sports teams. In 2023 he completed the one-year training as a massage practitioner at PRIMA Akademie in Nuremberg. With him you choose between three massages, all 60 minutes: firm, gentle or with cupping on the back. Mykola massages with a neutral, unscented base oil. If you like, he adds a few drops of aroma oil.'
       ) }}
     </p>
   </div>
@@ -154,8 +156,8 @@
     </div>
     <p class="disclaimer">
       {{ t(
-        'Wellness- und Sportmassage zur Entspannung und Regeneration. Keine Heilbehandlung, ersetzt keine ärztliche oder physiotherapeutische Behandlung.',
-        'Wellness and sports massage for relaxation and recovery. Not a medical treatment and no substitute for treatment by a doctor or physiotherapist.'
+        'Wellness-, Sport- und Schröpfmassage zur Entspannung und Regeneration. Keine Heilbehandlung, ersetzt keine ärztliche oder physiotherapeutische Behandlung.',
+        'Wellness, sports and cupping massage for relaxation and recovery. Not a medical treatment and no substitute for treatment by a doctor or physiotherapist.'
       ) }}
     </p>
   </div>
