@@ -46,7 +46,7 @@ describe('NikolajMassagePromotionComponent', () => {
   });
 
   it('hat die Sprungziele der Sitelinks', () => {
-    for (const id of ['sport', 'wellness', 'ganzkoerper', 'schwedisch', 'preise', 'anfahrt']) {
+    for (const id of ['sport', 'wellness', 'schroepf', 'ganzkoerper', 'schwedisch', 'preise', 'anfahrt']) {
       expect(fixture.nativeElement.querySelector(`#${id}`)).withContext(id).not.toBeNull();
     }
   });
@@ -58,11 +58,17 @@ describe('NikolajMassagePromotionComponent', () => {
     links.forEach((a) => expect(a.href).toMatch(/^https:\/\/salonkee\.de\/checkout\/farewell\?serviceID=\d+$/));
   });
 
-  it('zeigt genau zwei Massagen von 60 Minuten und keinen Platzhalter', () => {
-    expect(fixture.nativeElement.querySelectorAll('#massagen .card').length).toBe(2);
+  it('zeigt genau drei Massagen von 60 Minuten und keinen Platzhalter', () => {
+    expect(fixture.nativeElement.querySelectorAll('#massagen .card').length).toBe(3);
     expect(text()).toContain('Wellnessmassage');
-    expect(text()).not.toMatch(/Schröpf|Fußmassage|Schwedische Massage|90 Min/);
+    expect(text()).toContain('Schröpfmassage: für den Rücken');
+    expect(text()).not.toMatch(/Fußmassage|Schwedische Massage|90 Min/);
     expect(text()).not.toMatch(/PLATZHALTER|PLACEHOLDER/);
+  });
+
+  it('bucht die Schröpfmassage auf ihrer Karte direkt bei Salonkee', () => {
+    const book: HTMLAnchorElement = fixture.nativeElement.querySelector('#schroepf a.book');
+    expect(book.href).toBe('https://salonkee.de/checkout/farewell?serviceID=238619');
   });
 
   it('zeigt die Dezember-Aktion nicht, wenn sie pausiert ist', () => {
@@ -102,7 +108,26 @@ describe('NikolajMassagePromotionComponent', () => {
       }
     };
 
-    it('zeigt im Dezember den Code, beide Preise und die Ausnahme der Karten', () => {
+    it('nennt im Dezember-Kasten alle drei Massagen mit dem halben Preis', () => {
+      jasmine.clock().install();
+      jasmine.clock().mockDate(new Date('2026-12-10T12:00:00+01:00'));
+      try {
+        const dated = TestBed.createComponent(NikolajMassagePromotionComponent);
+        dated.detectChanges();
+        const lines: string[] = Array.from(dated.nativeElement.querySelectorAll('.december-prices li') as NodeListOf<HTMLElement>).map((li) =>
+          Array.from(li.children, (part) => (part.textContent ?? '').replace(/\s+/g, ' ').trim()).join(': '),
+        );
+        expect(lines).toEqual([
+          'Sportmassage: 47,50 € statt 95 €',
+          'Wellnessmassage: 42,50 € statt 85 €',
+          'Schröpfmassage: 47,50 € statt 95 €',
+        ]);
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    });
+
+    it('zeigt im Dezember den Code, die Preise und die Ausnahme der Karten', () => {
       const dezember = at(new Date('2026-12-10T12:00:00+01:00'));
       expect(dezember).toContain('Im Dezember: 50 % auf jede Massage bei Mykola');
       expect(dezember).toContain('DEZEMBER50');
