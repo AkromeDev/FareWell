@@ -66,7 +66,27 @@ export interface PriceRow {
    * ist dann die Dauer je Termin, `price` der Gesamtpreis des Pakets.
    */
   sessions?: number;
+  /**
+   * Hinweis zum Preis, leise zweite Zeile in der Tabelle und `description`
+   * des Offers im JSON-LD (z. B. „Aktionspreis, nicht kombinierbar").
+   */
+  note?: { de: string; en: string };
 }
+
+/**
+ * Der Ganzkörper-Preis beim Laser ist selbst eine Aktion (JC, 15.12.2026):
+ * Für ihn gilt kein Rabattcode (auch nicht ERSTEBEHANDLUNG) und kein Zonen
+ * Rabatt. Kurzform für die Preiszeile, Satz für Fließtext. In Salonkee steht
+ * dasselbe am Optionsnamen und in der Beschreibung von „Laser - Körper".
+ */
+export const FULL_BODY_PROMO_NOTE = {
+  de: 'Aktionspreis, nicht mit anderen Aktionen oder Rabattcodes kombinierbar',
+  en: 'Promotional price, cannot be combined with other offers or discount codes',
+};
+export const FULL_BODY_PROMO_SENTENCE = {
+  de: 'Der Preis für den ganzen Körper ist bereits ein Aktionspreis und nicht mit anderen Aktionen oder Rabattcodes kombinierbar.',
+  en: 'The full-body price is already a promotional price and cannot be combined with other offers or discount codes.',
+};
 
 /** Namenszusatz der Kassenpreise (Name im JSON-LD). */
 export const KASSE_DE = 'für den Kassenantrag';
@@ -139,7 +159,7 @@ export const PRICE_TABLES = {
       { de: 'Füße', en: 'Feet', minutes: 15, price: 40 },
       { de: 'Zehen', en: 'Toes', minutes: 15, price: 30 },
       { de: 'Beine komplett', en: 'Complete legs', minutes: 105, price: 180 },
-      { de: 'Ganzer Körper', en: 'Full body', minutes: 180, price: 449 },
+      { de: 'Ganzer Körper', en: 'Full body', minutes: 180, price: 449, note: FULL_BODY_PROMO_NOTE },
     ],
   },
 
