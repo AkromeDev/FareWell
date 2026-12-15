@@ -134,8 +134,8 @@ export class PriceComponent implements OnInit, OnDestroy {
     laser: {
       qDe: 'Was kostet Laser Haarentfernung in Nürnberg?',
       qEn: 'How much does laser hair removal cost in Nuremberg?',
-      aDe: 'Laser Haarentfernung kostet bei FareWell in Nürnberg ab 30 € pro Zone. Beispiele: Achseln 60 €, Oberlippe 50 €, Rücken komplett 120 €, Beine komplett 180 €, Intim vorne 180 € (Penis), Intim komplett 200 € (Vulva) beziehungsweise 220 € (Penis), ganzer Körper 449 €. Für den Kassenantrag kosten die Komplettpakete 250 € (unteres Gesicht komplett, Rücken komplett, Intim vorne) und 300 € (Intim komplett), Endpreise inklusive Betäubungscreme. Alle Preise gelten pro Sitzung und inklusive 19% MwSt.',
-      aEn: 'Laser hair removal at FareWell in Nuremberg starts at €30 per area. Examples: underarms €60, upper lip €50, complete back €120, complete legs €180, front intimate area €180 (penis), complete intimate area €200 (vulva) or €220 (penis), full body €449. For insurance applications the complete packages cost €250 (complete lower face, complete back, front intimate area) and €300 (complete intimate area), final prices including numbing cream. All prices are per session and include 19% VAT.',
+      aDe: 'Laser Haarentfernung kostet bei FareWell in Nürnberg ab 30 € pro Zone. Beispiele: Achseln 60 €, Oberlippe 50 €, Rücken komplett 120 €, Beine komplett 180 €, Intim vorne 180 € (Penis), Intim komplett 200 € (Vulva) beziehungsweise 220 € (Penis), ganzer Körper 449 €. Der Preis für den ganzen Körper ist bereits ein Aktionspreis und nicht mit anderen Aktionen oder Rabattcodes kombinierbar. Für den Kassenantrag kosten die Komplettpakete 250 € (unteres Gesicht komplett, Rücken komplett, Intim vorne) und 300 € (Intim komplett), Endpreise inklusive Betäubungscreme. Alle Preise gelten pro Sitzung und inklusive 19% MwSt.',
+      aEn: 'Laser hair removal at FareWell in Nuremberg starts at €30 per area. Examples: underarms €60, upper lip €50, complete back €120, complete legs €180, front intimate area €180 (penis), complete intimate area €200 (vulva) or €220 (penis), full body €449. The full-body price is already a promotional price and cannot be combined with other offers or discount codes. For insurance applications the complete packages cost €250 (complete lower face, complete back, front intimate area) and €300 (complete intimate area), final prices including numbing cream. All prices are per session and include 19% VAT.',
     },
     kassenantrag: {
       qDe: 'Was kostet die Behandlung, wenn ich die Kostenübernahme bei der Krankenkasse beantrage?',
@@ -387,6 +387,7 @@ export class PriceComponent implements OnInit, OnDestroy {
     return {
       '@type': 'Offer',
       name: `${scope}${this.t(row.de, row.en)}${suffix} (${this.duration(row)})`,
+      ...(row.note ? { description: this.t(row.note.de, row.note.en) } : {}),
       url: `${pageUrl}#${anchor}`,
       price,
       priceCurrency: 'EUR',

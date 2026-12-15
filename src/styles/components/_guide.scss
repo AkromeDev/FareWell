@@ -1074,7 +1074,10 @@
     // Herkunft der Behandlung in der Liste mit ärztlicher Begleitung: dort stehen Methoden
     // nebeneinander, deren Namen aus dem Buchungssystem allein mehrdeutig
     // wären. Leise zweite Zeile, damit der Name selbst führend bleibt.
-    .gd-row-scope {
+    // .gd-row-note: Hinweis zum Preis einer Zeile (Aktionspreis beim Laser),
+    // gleiche leise zweite Zeile.
+    .gd-row-scope,
+    .gd-row-note {
       display: block;
       margin-top: 0.12rem;
       font-size: 0.82em;

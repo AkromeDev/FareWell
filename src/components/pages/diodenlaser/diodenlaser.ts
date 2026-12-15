@@ -9,7 +9,7 @@ import {
   GuideStat,
   GuideTocItem,
 } from 'src/components/molecules/guide';
-import { PRICE_TABLES, PriceRow } from '../price/price-data';
+import { FULL_BODY_PROMO_SENTENCE, PRICE_TABLES, PriceRow } from '../price/price-data';
 
 const PAGE_PATH = '/behandlungen/diodenlaser-4-wellen';
 const HERO_IMAGE = 'assets/images/treatment/laser.webp';
@@ -73,6 +73,11 @@ export class Diodenlaser implements OnInit, OnDestroy {
         (fullBody ? `, the full body €${fullBody}. ` : '. ') +
         'We use the 4-wavelength diode laser with AI-assisted skin-type detection. The first consultation is free.',
     );
+  }
+
+  /** Der Ganzkörper-Preis ist selbst eine Aktion: kein Code, kein Zonen Rabatt (price-data.ts). */
+  get fullBodyPromo(): string {
+    return this.t(FULL_BODY_PROMO_SENTENCE.de, FULL_BODY_PROMO_SENTENCE.en);
   }
 
   t(de: string, en: string): string {

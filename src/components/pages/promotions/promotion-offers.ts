@@ -3,7 +3,7 @@ import {
   dezemberMassagePrice,
   euroAmount,
 } from 'src/app/domain/massage-dezember-promo';
-import { PRICE_TABLES } from '../price/price-data';
+import { FULL_BODY_PROMO_SENTENCE, PRICE_TABLES } from '../price/price-data';
 import { Bi } from './promotion-page.model';
 
 /**
@@ -205,8 +205,8 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
         { de: '30 % Zonen Rabatt', en: '30% zone discount' },
       ],
       note: {
-        de: 'Der Zonen Rabatt ist nicht mit dem Neukunden-Rabatt kombinierbar.',
-        en: 'The zone discount cannot be combined with the new-client discount.',
+        de: `Der Zonen Rabatt ist nicht mit dem Neukunden-Rabatt kombinierbar. ${FULL_BODY_PROMO_SENTENCE.de}`,
+        en: `The zone discount cannot be combined with the new-client discount. ${FULL_BODY_PROMO_SENTENCE.en}`,
       },
     },
   },

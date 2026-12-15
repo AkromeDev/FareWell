@@ -24,6 +24,17 @@ describe('PriceComponent', () => {
     expect(component).toBeTruthy();
   });
 
+  it('kennzeichnet den Ganzkörper-Preis beim Laser als Aktionspreis, der nicht kombinierbar ist', () => {
+    const section: HTMLElement = fixture.nativeElement.querySelector('#laser');
+    const notes = section.querySelectorAll('.gd-row-note');
+    expect(notes.length).toBe(1);
+    const row = notes[0].closest('tr') as HTMLElement;
+    expect((row.textContent ?? '').replace(/\s+/g, ' ')).toContain(
+      'Ganzer Körper Aktionspreis, nicht mit anderen Aktionen oder Rabattcodes kombinierbar',
+    );
+    expect(row.textContent).toContain('449');
+  });
+
   it('nennt die Dezember-Aktion nicht, wenn sie pausiert ist', () => {
     const schalter = DEZEMBER_MASSAGE as { paused: boolean };
     const vorher = schalter.paused;

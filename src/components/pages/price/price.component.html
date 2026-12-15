@@ -218,7 +218,12 @@
               <tbody>
                 @for (row of tbl.rows; track $index) {
                   <tr>
-                    <td>{{ t(row.de, row.en) }}</td>
+                    <td>
+                      {{ t(row.de, row.en) }}
+                      @if (row.note) {
+                        <span class="gd-row-note">{{ t(row.note.de, row.note.en) }}</span>
+                      }
+                    </td>
                     <td class="num">{{ price(row) }}</td>
                   </tr>
                 }

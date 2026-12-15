@@ -3,6 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
 import { GuideLang } from '../guide-lang-toggle/guide-lang-toggle.component';
+import { FULL_BODY_PROMO_SENTENCE } from 'src/components/pages/price/price-data';
 
 interface ZoneDef {
   key: string;
@@ -228,6 +229,7 @@ const CATALOG: ZoneGroupDef[] = [
             )
           }}
         </p>
+        <p class="gd-rechner__fineprint">{{ t(fullBodyPromo.de, fullBodyPromo.en) }}</p>
       </div>
     </div>
   `,
@@ -236,6 +238,9 @@ export class GuideZoneRechnerComponent implements OnDestroy {
   private readonly language = inject(LanguageService);
   private readonly doc = inject(DOCUMENT);
   private resetTimer: ReturnType<typeof setTimeout> | null = null;
+
+  /** Der Ganzkörper-Preis ist selbst eine Aktion: weder Code noch Zonen Rabatt gelten dafür. */
+  readonly fullBodyPromo = FULL_BODY_PROMO_SENTENCE;
 
   /** Vorauswahl (3 Zonen → gleich in der ersten Rabattstufe). */
   readonly selected = new Set<string>(['achseln', 'unterschenkel', 'bikini']);
