@@ -7,7 +7,6 @@ import { PROMO_VARIANT_PATHS, PromoExperimentService, PromoVariant } from '../pr
 import { currentPromoOffers } from '../promotion-offers';
 import { Bi, ORIGIN } from '../promotion-page.model';
 import { PromoBuehneComponent } from './promo-buehne/promo-buehne.component';
-import { PromoFeldComponent } from './promo-feld/promo-feld.component';
 
 const PAGE_PATH = '/promotionen';
 
@@ -15,11 +14,10 @@ const PAGE_PATH = '/promotionen';
  * Der Reiter „Promotionen" im Kopf der Seite: eine Adresse für alle Aktionen,
  * damit Suchmaschinen und KI-Dienste sie gesammelt finden.
  *
- * A/B-Test seit 09.11.2026 (promo-experiment.service.ts): im Browser zeigt
- * /promotionen abwechselnd Variante A „Das Feld" und Variante B „Die
- * Drehbühne", bei gleicher Adresse. Vorgerendert zeigt sie die schlichte
- * Kartenübersicht, so lesen Suchmaschinen und KI-Dienste ohne JavaScript
- * alle Aktionen.
+ * Im Browser zeigt /promotionen die Drehbühne (Sieger des A/B-Tests vom
+ * 10.11. bis 18.12.2026, promo-experiment.service.ts). Vorgerendert zeigt sie
+ * die schlichte Kartenübersicht, so lesen Suchmaschinen und KI-Dienste ohne
+ * JavaScript alle Aktionen.
  *
  * Die Anzeigenseiten /promotionen/aesthetische-medizin-nuernberg,
  * /promotionen/lippen-nuernberg und /promotionen/massage-nikolaj-nuernberg
@@ -30,7 +28,7 @@ const PAGE_PATH = '/promotionen';
 @Component({
   selector: 'app-promotionen-hub',
   standalone: true,
-  imports: [RouterLink, PromoFeldComponent, PromoBuehneComponent],
+  imports: [RouterLink, PromoBuehneComponent],
   templateUrl: './promotionen-hub.component.html',
   styleUrls: ['../promotion-page.scss'],
 })
@@ -43,7 +41,7 @@ export class PromotionenHubComponent implements OnInit, OnDestroy {
 
   /** Die laufenden Aktionen; die Dezember-Aktion der Massagen fällt nach dem 31.12.2026 weg. */
   readonly cards = currentPromoOffers();
-  /** Im Browser abwechselnd 'a' oder 'b', im Prerender null (Übersicht). */
+  /** Im Browser 'b' (Drehbühne), im Prerender null (Übersicht). */
   readonly variant: PromoVariant | null = this.experiment.next();
 
   constructor() {
