@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
+import { PromoBuehneComponent } from '../promotions/promotionen-hub/promo-buehne/promo-buehne.component';
 import { SeoService } from 'src/services/seo.service';
 import { LanguageService } from 'src/services/language.service';
 import {
@@ -77,7 +78,7 @@ function dezemberPromoOf(
 @Component({
   standalone: true,
   selector: 'app-price',
-  imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink, PromoBuehneComponent],
   templateUrl: './price.component.html',
 })
 export class PriceComponent implements OnInit, OnDestroy {
