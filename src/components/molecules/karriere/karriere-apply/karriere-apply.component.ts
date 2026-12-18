@@ -24,6 +24,9 @@ import {
     <div class="gd-cta" [attr.id]="sectionId || null" appReveal>
       <h2>{{ heading }}</h2>
       <p><ng-content /></p>
+      <!-- Aufnahmestopp bis April 2027 (siehe app-karriere-pause): Wer jetzt
+           schreibt, wird vorgemerkt, nicht sofort aufgenommen. -->
+      <p class="ka-pause-note">{{ pauseNote }}</p>
 
       <div class="gd-cta__actions">
         <a class="gd-btn" [href]="mailHref" [attr.aria-label]="mailAria">{{ mailLabel }}</a>
@@ -91,8 +94,19 @@ export class KarriereApplyComponent {
     return this.language.t('Start:', 'Start date:');
   }
 
+  /** Knopftext: während des Aufnahmestopps „vormerken“ statt „bewerben“. */
   get mailLabel(): string {
-    return this.buttonOverride || this.language.t('Jetzt bewerben', 'Apply now');
+    return (
+      this.buttonOverride ||
+      this.language.t('Für April vormerken lassen', 'Get on the list for April')
+    );
+  }
+
+  get pauseNote(): string {
+    return this.language.t(
+      'Aufnahmestopp bis April 2027: Im Moment nehmen wir niemanden neu auf. Schreib uns trotzdem, wir merken dich vor und melden uns im April.',
+      'Hiring freeze until April 2027: we are not taking anyone new at the moment. Write to us anyway, we will note your enquiry and get back to you in April.'
+    );
   }
 
   get mailHref(): string {

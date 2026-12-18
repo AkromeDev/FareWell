@@ -69,14 +69,14 @@ import {
         <app-guide-note variant="tip" [label]="t('Lieber eine feste Miete?', 'Prefer a fixed rent?')">
           <span class="lang de">
             Wer schon Stammkundschaft mitbringt und lieber planbar zahlt, kann den Raum auch zu
-            einer festen Miete nutzen: ab 200 € im Monat für einen festen Tag pro Woche, mehr Tage
-            auf Anfrage.
+            einer festen Miete nutzen: 65 € für einen einzelnen Tag oder 240 € im Monat für einen
+            festen Tag pro Woche, mehr Tage günstiger.
             <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Raum mieten in Nürnberg</a>
           </span>
           <span class="lang en">
             If you already bring regular clients and prefer a predictable cost, you can also use
-            the room at a fixed rent: from 200 € a month for one fixed day a week, more days on
-            request.
+            the room at a fixed rent: 65 € for a single day or 240 € a month for one fixed day a
+            week, more days for less per day.
             <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Rent a room in Nuremberg</a>
           </span>
         </app-guide-note>
