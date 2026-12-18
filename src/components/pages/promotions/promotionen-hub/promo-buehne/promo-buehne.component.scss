@@ -372,7 +372,7 @@ a { text-decoration: none; }
     .kp { grid-template-columns: minmax(0, 1fr); }
     .stage { height: calc(var(--ch) + 64px); }
     .back-fact, .kp-more { display: none; }
-    .d-text, .d-tag { display: none; }
+    .d-text, .d-tag, .fine { display: none; } // Platz sparen auf dem Telefon (Joé, 18.12.2026)
     .kp-detail { gap: 8px; }
     .kp-head { flex-wrap: nowrap; }
     .eyebrow { font-size: 11px; letter-spacing: 0.2em; }
