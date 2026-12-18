@@ -14,50 +14,42 @@ export const PROMO_VARIANT_PATHS: Record<PromoVariant, string> = {
   b: '/promotionen/drehbuehne',
 };
 
-/** Merkt sich die zuletzt gezeigte Variante, nur mit Einwilligung in Statistik. */
-const MEMORY_KEY = 'fw_promo_ab';
+/** Wo die Drehbühne steht: auf /promotionen oder oben auf der Preisseite. */
+export type PromoPlace = 'promotionen' | 'price';
 
 /**
- * A/B-Test der Seite /promotionen (Joé, 09.11.2026, abwechselnd seit
- * 10.11.2026): /promotionen zeigt im Browser abwechselnd Variante A „Das Feld"
- * und Variante B „Die Drehbühne", bei jedem Öffnen die andere. Die Adresse
- * bleibt /promotionen, damit Neuladen, Lesezeichen und die Vorschläge der
- * Adresszeile immer wieder zum Wechsel führen.
+ * Die Seite /promotionen und ihre Ereignisse in Google Analytics.
  *
- * Google Analytics sieht jede Variante trotzdem als eigene Seite:
- * AnalyticsService meldet den Aufruf als /promotionen/feld oder
- * /promotionen/drehbuehne, mit Suchparametern wie gclid. Jedes Ereignis trägt
- * zusätzlich promo_test und promo_variant.
+ * A/B-Test von 10.11. bis 18.12.2026: /promotionen zeigte abwechselnd
+ * Variante A „Das Feld" und Variante B „Die Drehbühne". Nach gut fünf Wochen
+ * (23 gegen 28 Besuche, 2 gegen 3 Buchungsklicks) gab es keinen messbaren
+ * Sieger; Joé hat am 18.12.2026 die Drehbühne gewählt (Thread „Pick the
+ * winner of the promotions page test"). Seitdem zeigt /promotionen im Browser
+ * immer die Drehbühne, und eine kleine Drehbühne steht oben auf /price.
+ *
+ * Google Analytics führt /promotionen weiter unter /promotionen/drehbuehne,
+ * damit die Zahlen an die des Tests anschließen; Ereignisse dort tragen
+ * weiter promo_test und promo_variant. Ereignisse der kleinen Drehbühne auf
+ * der Preisseite tragen promo_place = 'price' und bleiben auf /price.
  *
  * Suchmaschinen und KI-Dienste: vorgerendert zeigt /promotionen die schlichte
  * Übersicht mit allen Aktionen, ohne JavaScript lesbar. Die alten Adressen
  * /promotionen/feld und /promotionen/drehbuehne leiten vorübergehend (302) auf
- * /promotionen weiter.
- *
- * Gedächtnis: innerhalb eines Besuchs im Arbeitsspeicher. Über das Neuladen
- * hinweg nur, wenn der Besuch der Statistik zugestimmt hat (localStorage,
- * Schlüssel fw_promo_ab); ohne Einwilligung wird nichts auf dem Endgerät
- * gespeichert oder gelesen (§ 25 TDDDG), und das erste Öffnen eines Besuchs
- * wird halb und halb gelost.
+ * /promotionen weiter. Auf dem Endgerät wird nichts gespeichert.
  */
 @Injectable({ providedIn: 'root' })
 export class PromoExperimentService {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly analytics = inject(AnalyticsService);
-  private last: PromoVariant | null = null;
   private current: PromoVariant | null = null;
   private readonly once = new Set<string>();
 
-  /** Die Variante für dieses Öffnen von /promotionen, immer die andere als zuletzt; im Prerender null. */
+  /** Die Variante für dieses Öffnen von /promotionen: seit 18.12.2026 immer die Drehbühne; im Prerender null. */
   next(): PromoVariant | null {
     if (!this.isBrowser) return null;
-    const last = this.last ?? this.remembered();
-    const variant: PromoVariant = last ? (last === 'a' ? 'b' : 'a') : Math.random() < 0.5 ? 'a' : 'b';
-    this.last = variant;
-    this.current = variant;
+    this.current = 'b';
     this.once.clear();
-    this.remember(variant);
-    return variant;
+    return 'b';
   }
 
   /** Die Seite ist zu; Ereignisse danach gehören zu keiner Variante. */
@@ -65,17 +57,22 @@ export class PromoExperimentService {
     this.current = null;
   }
 
-  /** Ein Testereignis; ohne gtag oder außerhalb einer Variante still. */
-  track(name: string, params: Record<string, unknown> = {}): void {
-    if (!this.isBrowser || !this.current || !window.gtag) return;
-    window.gtag('event', name, { ...this.tags(), ...params });
+  /**
+   * Ein Ereignis der Drehbühne; ohne gtag still. Auf /promotionen nur, solange
+   * die Seite offen ist, auf der Preisseite mit promo_place = 'price'.
+   */
+  track(name: string, params: Record<string, unknown> = {}, place: PromoPlace = 'promotionen'): void {
+    if (!this.isBrowser || !window.gtag) return;
+    if (place === 'promotionen' && !this.current) return;
+    window.gtag('event', name, { ...this.tags(place), ...params });
   }
 
-  /** Wie track, aber nur einmal pro Besuch und Schlüssel. */
-  trackOnce(key: string, name: string, params: Record<string, unknown> = {}): void {
-    if (this.once.has(key)) return;
-    this.once.add(key);
-    this.track(name, params);
+  /** Wie track, aber nur einmal pro Besuch, Ort und Schlüssel. */
+  trackOnce(key: string, name: string, params: Record<string, unknown> = {}, place: PromoPlace = 'promotionen'): void {
+    const k = place + ':' + key;
+    if (this.once.has(k)) return;
+    this.once.add(k);
+    this.track(name, params, place);
   }
 
   /**
@@ -84,7 +81,7 @@ export class PromoExperimentService {
    * hat, spätestens nach 800 ms. `url` ist der Buchungslink der Aktion, wenn
    * sie einen eigenen hat.
    */
-  book(event: MouseEvent, where: string, label: string, url: string = BOOKING_URL): void {
+  book(event: MouseEvent, where: string, label: string, url: string = BOOKING_URL, place: PromoPlace = 'promotionen'): void {
     if (!this.isBrowser) return;
     event.preventDefault();
     let opened = false;
@@ -99,13 +96,13 @@ export class PromoExperimentService {
     }
     const params: Record<string, unknown> = {
       event_category: 'engagement',
-      event_label: `Termin Buchen promotionen-${where}`,
+      event_label: `Termin Buchen ${place}-${where}`,
       link_text: label,
-      location: `promotionen-${where}`,
+      location: `${place}-${where}`,
       destination: 'salonkee',
       event_callback: open,
     };
-    window.gtag('event', 'generate_lead', { ...params, ...this.tags() });
+    window.gtag('event', 'generate_lead', { ...params, ...this.tags(place) });
     setTimeout(open, 800);
   }
 
@@ -113,8 +110,8 @@ export class PromoExperimentService {
    * Kopiert den Code einer Aktion, ohne Angabe den Neukunden-Code; 'fail', wenn
    * der Browser es nicht erlaubt.
    */
-  async copyCode(where: string, code: string = PROMO_CODE): Promise<'ok' | 'fail'> {
-    this.track('promo_code_copy', { where });
+  async copyCode(where: string, code: string = PROMO_CODE, place: PromoPlace = 'promotionen'): Promise<'ok' | 'fail'> {
+    this.track('promo_code_copy', { where }, place);
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(code);
@@ -139,39 +136,13 @@ export class PromoExperimentService {
     }
   }
 
-  /** Test, Variante und die Adresse, unter der GA die Variante führt. */
-  private tags(): Record<string, unknown> {
+  /** Auf /promotionen Test, Variante und die Adresse, unter der GA die Seite führt; auf /price der Ort. */
+  private tags(place: PromoPlace = 'promotionen'): Record<string, unknown> {
+    if (place === 'price') return { promo_place: 'price' };
     if (!this.current) return {};
     const tags: Record<string, unknown> = { promo_test: PROMO_TEST, promo_variant: this.current };
     const location = this.analytics.virtualLocation();
     if (location) tags['page_location'] = location;
     return tags;
-  }
-
-  private mayRemember(): boolean {
-    try {
-      return window.fwConsent?.state()?.an === true;
-    } catch {
-      return false;
-    }
-  }
-
-  private remembered(): PromoVariant | null {
-    if (!this.mayRemember()) return null;
-    try {
-      const v = window.localStorage.getItem(MEMORY_KEY);
-      return v === 'a' || v === 'b' ? v : null;
-    } catch {
-      return null;
-    }
-  }
-
-  private remember(variant: PromoVariant): void {
-    if (!this.mayRemember()) return;
-    try {
-      window.localStorage.setItem(MEMORY_KEY, variant);
-    } catch {
-      // Speicher gesperrt: dann wechselt es nur innerhalb des Besuchs
-    }
   }
 }

@@ -12,8 +12,8 @@
     tagline="Für immer sanft."
     [lead]="
       t(
-        'Du willst dich als Kosmetiker:in, Masseur:in oder Yoga-Lehrer:in selbständig machen und suchst Räume? Bei FareWell mietest du dich in ein eingerichtetes Studio im Zentrum ein: zur festen Miete ab 200 € im Monat oder ganz ohne Fixkosten mit Umsatzbeteiligung.',
-        'Want to go freelance as a beautician, massage therapist or yoga teacher and looking for a room? At FareWell you move into a fully set-up studio in the city centre: at a fixed rent from 200 € a month, or with no fixed costs at all on a revenue share.'
+        'Du willst dich als Kosmetiker:in, Masseur:in oder Yoga-Lehrer:in selbständig machen und suchst Räume? Bei FareWell mietest du dich in ein eingerichtetes Studio im Zentrum ein: zur festen Miete ab 65 € pro Tag oder ganz ohne Fixkosten mit Umsatzbeteiligung.',
+        'Want to go freelance as a beautician, massage therapist or yoga teacher and looking for a room? At FareWell you move into a fully set-up studio in the city centre: at a fixed rent from 65 € a day, or with no fixed costs at all on a revenue share.'
       )
     "
     image="assets/images/farewell/studio.webp"
@@ -23,6 +23,8 @@
   <app-guide-stats [stats]="stats" />
 
   <div class="gd-wrap">
+    <app-karriere-pause />
+
     <div class="gd-intro">
       <div class="gd-read">
         <p class="gd-kick" appReveal>{{ t('Kurz gesagt', 'In short') }}</p>
@@ -72,17 +74,17 @@
       <div class="gd-cards gd-cards--2">
         <app-guide-card
           icon="🔑"
-          [heading]="t('Feste Miete, ab 200 € im Monat', 'Fixed rent, from 200 € a month')"
+          [heading]="t('Feste Miete, ab 65 € pro Tag', 'Fixed rent, from 65 € a day')"
         >
           <span class="lang de">
             Du zahlst einen festen Betrag und behältst alles, was du einnimmst. Planbar für alle,
-            die schon Stammkundschaft mitbringen. Ein fester Tag pro Woche kostet 200 € im Monat;
-            für mehr Tage oder einzelne Abende machen wir dir ein Angebot.
+            die schon Stammkundschaft mitbringen. Ein einzelner Tag kostet 65 €, ein fester Tag
+            pro Woche 240 € im Monat; alle Stufen stehen in der Tabelle unten.
           </span>
           <span class="lang en">
             You pay a fixed amount and keep everything you take in. Predictable for anyone who
-            already brings regular clients. One fixed day a week costs 200 € a month; for more
-            days or single evenings we will make you an offer.
+            already brings regular clients. A single day costs 65 €, one fixed day a week 240 € a
+            month; every level is in the table below.
           </span>
         </app-guide-card>
 
@@ -103,6 +105,39 @@
           </span>
         </app-guide-card>
       </div>
+
+      <div
+        class="gd-table-wrap gd-table-wrap--price"
+        appReveal
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="t('Preise feste Miete', 'Fixed rent prices')"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ t('Feste Miete', 'Fixed rent') }}</th>
+              <th scope="col" class="num">{{ t('Preis', 'Price') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of mietPreise; track row.price) {
+              <tr>
+                <th scope="row">{{ t(row.de, row.en) }}</th>
+                <td class="num">{{ priceLabel(row) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="gd-fine" style="margin-top: 0.8rem">
+        <span class="lang de">
+          Neue Mieter:innen nehmen wir ab April 2027 wieder auf, wenn unsere neuen Räume da sind.
+        </span>
+        <span class="lang en">
+          We take on new tenants again from April 2027, once our new rooms are ready.
+        </span>
+      </p>
 
       <div class="gd-read">
         <app-guide-note variant="tip" [label]="t('Welcher Weg passt?', 'Which way fits?')">
@@ -222,17 +257,19 @@
     <app-karriere-apply
       [subject]="t('Anfrage: Raum mieten bei FareWell', 'Enquiry: renting a room at FareWell')"
       [headingOverride]="t('Raum anfragen', 'Ask about the room')"
-      [buttonOverride]="t('Jetzt anfragen', 'Send an enquiry')"
+      [buttonOverride]="t('Für April vormerken lassen', 'Get on the list for April')"
     >
       <span class="lang de">
         Schreib uns, was du anbietest, an welchen Tagen oder Zeiten du den Raum brauchst und ob du
-        lieber eine feste Miete oder die Umsatzbeteiligung möchtest. Wir melden uns mit einem
-        Angebot und laden dich zu einem ersten Gespräch ins Studio ein.
+        lieber eine feste Miete oder die Umsatzbeteiligung möchtest. Wir merken dich vor und
+        melden uns im April 2027 mit einem Angebot und einer Einladung zu einem ersten Gespräch
+        ins Studio.
       </span>
       <span class="lang en">
         Write to us about what you offer, on which days or at which times you need the room, and
-        whether you would rather pay a fixed rent or work on the revenue share. We will come back
-        to you with an offer and invite you to a first conversation at the studio.
+        whether you would rather pay a fixed rent or work on the revenue share. We will note your
+        enquiry and come back to you in April 2027 with an offer and an invitation to a first
+        conversation at the studio.
       </span>
     </app-karriere-apply>
 

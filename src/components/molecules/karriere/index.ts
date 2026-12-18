@@ -13,6 +13,7 @@ export { KarriereApplyComponent } from './karriere-apply/karriere-apply.componen
 export { KarriereStartComponent } from './karriere-start/karriere-start.component';
 export { KarriereZeitenComponent } from './karriere-zeiten/karriere-zeiten.component';
 export { KarriereKanaeleComponent } from './karriere-kanaele/karriere-kanaele.component';
+export { KarrierePauseComponent } from './karriere-pause/karriere-pause.component';
 export {
   type KarriereRole,
   type ZeitLane,
@@ -30,6 +31,7 @@ import { KarriereApplyComponent } from './karriere-apply/karriere-apply.componen
 import { KarriereStartComponent } from './karriere-start/karriere-start.component';
 import { KarriereZeitenComponent } from './karriere-zeiten/karriere-zeiten.component';
 import { KarriereKanaeleComponent } from './karriere-kanaele/karriere-kanaele.component';
+import { KarrierePauseComponent } from './karriere-pause/karriere-pause.component';
 
 /** Komplettes Set für `imports: [...KARRIERE_COMPONENTS]`. */
 export const KARRIERE_COMPONENTS = [
@@ -39,4 +41,5 @@ export const KARRIERE_COMPONENTS = [
   KarriereStartComponent,
   KarriereZeitenComponent,
   KarriereKanaeleComponent,
+  KarrierePauseComponent,
 ] as const;

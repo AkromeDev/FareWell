@@ -7,12 +7,13 @@ import {
   afterNextRender,
   computed,
   inject,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from 'src/services/language.service';
-import { PromoExperimentService } from '../../promo-experiment.service';
+import { PromoExperimentService, PromoPlace } from '../../promo-experiment.service';
 import { Bi } from '../../promotion-page.model';
 import { BOOKING_URL, NEW_CLIENT_NOTE, PROMO_CODE, currentPromoOffers } from '../../promotion-offers';
 import { sizeOf, srcsetOf } from 'src/services/responsive-images';
@@ -25,6 +26,11 @@ import { sizeOf, srcsetOf } from 'src/services/responsive-images';
  *
  * Drehen und Abdunkeln laufen außerhalb von Angular; nur der Wechsel der
  * vorderen Karte geht über ein Signal.
+ *
+ * `compact` (seit 18.12.2026, oben auf /price): nur Bühne und Einzelheiten
+ * der vorderen Aktion nebeneinander, kleinere Karten, ohne Kopf, Reiter,
+ * Umdrehen-Knopf und Code-Anleitung, ohne die Botox-Karte (§ 10 HWG, die
+ * Preisseite geht direkt an Kund:innen). Ereignisse mit `place` = 'price'.
  */
 @Component({
   selector: 'app-promo-buehne',
@@ -39,18 +45,24 @@ export class PromoBuehneComponent {
   private readonly experiment = inject(PromoExperimentService);
   private readonly zone = inject(NgZone);
 
+  /** Kleine Fassung für den Kopf der Preisseite. */
+  readonly compact = input(false);
+  /** Wo die Bühne steht, für Google Analytics. */
+  readonly place = input<PromoPlace>('promotionen');
+
   /** Die laufenden Aktionen; eine abgelaufene (Dezember-Aktion der Massagen) steht nicht mehr auf dem Ring. */
-  readonly offers = currentPromoOffers();
+  private readonly all = currentPromoOffers();
+  readonly offers = computed(() => (this.compact() ? this.all.filter((o) => o.id !== 'botox') : this.all));
   readonly srcsetOf = srcsetOf;
   readonly sizeOf = sizeOf;
   /** Winkel zwischen zwei Karten auf dem Ring. */
-  readonly step = 360 / this.offers.length;
+  readonly step = computed(() => 360 / this.offers().length);
 
   readonly activeIndex = signal(0);
   readonly flipped = signal(-1);
   readonly dragging = signal(false);
   readonly copied = signal<'ok' | 'fail' | null>(null);
-  readonly active = computed(() => this.offers[this.activeIndex()]);
+  readonly active = computed(() => this.offers()[this.activeIndex()]);
   /** Code, Bedingungen und Buchungslink der vorderen Aktion. */
   readonly code = computed(() => this.active().code ?? PROMO_CODE);
   readonly codeNote = computed(() => this.active().codeNote ?? NEW_CLIENT_NOTE);
@@ -177,19 +189,19 @@ export class PromoBuehneComponent {
     const a = this.activeIndex();
     const turning = this.flipped() !== a;
     this.flipped.set(turning ? a : -1);
-    if (turning) this.experiment.track('promo_card_flip', { offer: this.offers[a].id });
+    if (turning) this.experiment.track('promo_card_flip', { offer: this.offers()[a].id }, this.place());
   }
 
   offerClick(): void {
-    this.experiment.track('promo_offer_click', { offer: this.active().id });
+    this.experiment.track('promo_offer_click', { offer: this.active().id }, this.place());
   }
 
   book(event: MouseEvent, where: string): void {
-    this.experiment.book(event, where, this.bookLabel(), this.bookingUrl());
+    this.experiment.book(event, where, this.bookLabel(), this.bookingUrl(), this.place());
   }
 
   copy(): void {
-    this.experiment.copyCode('buehne', this.code()).then((r) => {
+    this.experiment.copyCode('buehne', this.code(), this.place()).then((r) => {
       this.copied.set(r);
       clearTimeout(this.copyTimer);
       this.copyTimer = window.setTimeout(() => this.copied.set(null), 2200);
@@ -200,7 +212,7 @@ export class PromoBuehneComponent {
 
   private interact(how: string): void {
     this.touched = true;
-    this.experiment.trackOnce('stage', 'promo_stage_interact', { how });
+    this.experiment.trackOnce('stage', 'promo_stage_interact', { how }, this.place());
   }
 
   private on(el: EventTarget, type: string, fn: (e: any) => void): void {
@@ -247,7 +259,7 @@ export class PromoBuehneComponent {
         this.loop();
       }
       if (this.moved) {
-        const k = this.step / (this.cw * 1.15);
+        const k = this.step() / (this.cw * 1.15);
         const now = performance.now();
         const dt = Math.max(1, now - this.lastT);
         this.vel = Math.max(-9, Math.min(9, ((this.lastX - e.clientX) * k * 16) / dt));
@@ -264,7 +276,7 @@ export class PromoBuehneComponent {
       this.justDragged = true;
       setTimeout(() => (this.justDragged = false), 0);
       if (this.reduced) {
-        this.goal = Math.round(this.A / this.step) * this.step;
+        this.goal = Math.round(this.A / this.step()) * this.step();
         this.mode = 'goal';
       } else {
         this.mode = 'coast';
@@ -297,12 +309,12 @@ export class PromoBuehneComponent {
 
   private measure(): void {
     this.cw = this.ring.offsetWidth || 260;
-    this.R = (this.cw / 2 / Math.tan(Math.PI / this.offers.length)) * 1.5;
+    this.R = (this.cw / 2 / Math.tan(Math.PI / this.offers().length)) * 1.5;
     this.ring.style.setProperty('--r', this.R.toFixed(1) + 'px');
   }
 
   private goTo(i: number): void {
-    const target = i * this.step;
+    const target = i * this.step();
     this.goal = target + 360 * Math.round((this.A - target) / 360);
     this.mode = 'goal';
     if (this.reduced) {
@@ -323,7 +335,7 @@ export class PromoBuehneComponent {
         this.A += this.vel;
         this.vel *= 0.9;
         if (Math.abs(this.vel) < 0.35) {
-          this.goal = Math.round(this.A / this.step) * this.step;
+          this.goal = Math.round(this.A / this.step()) * this.step();
           this.mode = 'goal';
         }
       } else if (this.mode === 'goal') {
@@ -349,10 +361,11 @@ export class PromoBuehneComponent {
 
   private apply(): void {
     if (!this.ring) return;
-    this.ring.style.transform = `translateZ(${(-this.R).toFixed(1)}px) rotateX(-6deg) rotateY(${(-this.A).toFixed(2)}deg)`;
-    const n = this.offers.length;
+    this.ring.style.transform = `translateZ(${(-this.R).toFixed(1)}px) rotateX(${this.compact() ? -12 : -6}deg) rotateY(${(-this.A).toFixed(2)}deg)`;
+    const n = this.offers().length;
+    const step = this.step();
     for (let i = 0; i < this.slots.length; i++) {
-      let rel = (i * this.step - this.A) % 360;
+      let rel = (i * step - this.A) % 360;
       if (rel > 180) rel -= 360;
       if (rel < -180) rel += 360;
       const c = Math.cos((rel * Math.PI) / 180);
@@ -360,7 +373,7 @@ export class PromoBuehneComponent {
       this.slots[i].style.setProperty('--dimf', (0.68 * (1 - cf * cf)).toFixed(3));
       this.slots[i].style.setProperty('--dimb', (0.5 * (1 - c * c)).toFixed(3));
     }
-    const idx = (((Math.round(this.A / this.step)) % n) + n) % n;
+    const idx = (((Math.round(this.A / step)) % n) + n) % n;
     if (idx !== this.activeIndex()) {
       this.zone.run(() => {
         this.activeIndex.set(idx);

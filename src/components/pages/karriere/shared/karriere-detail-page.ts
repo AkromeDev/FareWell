@@ -81,11 +81,18 @@ export abstract class KarriereDetailPage implements OnInit, OnDestroy {
    * Konzept → Launch). Ein erfundenes Datum wäre eine Tatsachenbehauptung über
    * den Betrieb. Sobald eine Stelle ein echtes Datum hat, setzt ihre
    * buildConfig() jobStartDate und überschreibt diesen Standard.
+   *
+   * Aufnahmestopp (Joé, 17.12.2026): neue Leute erst ab April 2027, wenn die
+   * neuen Räume da sind. Endet der Stopp, den Zusatz „frühestens April 2027“
+   * wieder herausnehmen (siehe app-karriere-pause).
    */
   get jobStartDate(): string {
     return (
       this.config.jobStartDate ??
-      this.t('nach Vereinbarung, im Erstgespräch festgelegt', 'by arrangement, agreed at the first conversation')
+      this.t(
+        'frühestens April 2027, nach Vereinbarung im Erstgespräch',
+        'April 2027 at the earliest, by arrangement at the first conversation'
+      )
     );
   }
 

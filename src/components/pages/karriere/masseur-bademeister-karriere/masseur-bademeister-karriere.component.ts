@@ -9,6 +9,7 @@ import {
 import { SeoService } from 'src/services/seo.service';
 import { LanguageService, Lang } from 'src/services/language.service';
 import { KARRIERE_EMAIL, KARRIERE_PHONE } from '../shared/karriere-content';
+import { KarrierePauseComponent } from 'src/components/molecules/karriere';
 
 const PAGE_PATH = '/karriere/masseur-bademeister-blind-nuernberg';
 const ORIGIN = 'https://farewell.salon';
@@ -55,7 +56,7 @@ function list(items: string[]): string {
 @Component({
   standalone: true,
   selector: 'app-masseur-bademeister-karriere',
-  imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  imports: [...GUIDE_COMPONENTS, KarrierePauseComponent, RevealOnScrollDirective, RouterLink],
   templateUrl: './masseur-bademeister-karriere.component.html',
 })
 export class MasseurBademeisterKarriereComponent implements OnInit, OnDestroy {

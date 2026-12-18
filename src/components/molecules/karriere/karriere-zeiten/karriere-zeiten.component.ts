@@ -498,13 +498,13 @@ export class KarriereZeitenComponent {
   get lead(): string {
     if (this.role === 'uebersicht') {
       return this.t(
-        'Welche Fenster wir geöffnet haben: drei Spuren, die sich die Woche teilen. Frei sind sie derzeit fast alle.',
-        'Which windows we have opened: three lanes sharing the week. Almost all of them are free at the moment.'
+        'Welche Fenster wir geöffnet haben: drei Spuren, die sich die Woche teilen. Neue Plätze darin vergeben wir wieder ab April 2027.',
+        'Which windows we have opened: three lanes sharing the week. We will give out new places in them again from April 2027.'
       );
     }
     return this.t(
-      'Welche Fenster wir geöffnet haben, und wo deins liegt. Grün ist deine Spur, und die ist im Moment fast komplett frei.',
-      'Which windows we have opened, and where yours sits. Green is your lane, and right now it is almost entirely free.'
+      'Welche Fenster wir geöffnet haben, und wo deins liegt. Grün ist deine Spur. Neue Plätze darin vergeben wir wieder ab April 2027.',
+      'Which windows we have opened, and where yours sits. Green is your lane. We will give out new places in it again from April 2027.'
     );
   }
 
@@ -534,8 +534,8 @@ export class KarriereZeitenComponent {
         );
       case 'massage':
         return this.t(
-          'Dein Fenster ist das längste im Haus: montags bis samstags von 08:00 bis 22:00 Uhr. Du bist damit nicht an die Öffnungszeiten der Kosmetik gebunden und kannst früh morgens oder spät abends arbeiten. Der Raum ist in diesen Zeiten derzeit weitgehend frei; du suchst dir deine festen wöchentlichen Zeitfenster aus, und wir stimmen sie mit den anderen Masseur:innen ab.',
-          'Yours is the longest window in the house: Monday to Saturday from 08:00 to 22:00. That means you are not tied to the cosmetics opening hours and can work early in the morning or late in the evening. The room is largely free during those hours at the moment; you pick your fixed weekly slots and we align them with the other therapists.'
+          'Dein Fenster ist das längste im Haus: montags bis samstags von 08:00 bis 22:00 Uhr. Du bist damit nicht an die Öffnungszeiten der Kosmetik gebunden und kannst früh morgens oder spät abends arbeiten. Ab April 2027 suchst du dir darin deine festen wöchentlichen Zeitfenster aus, und wir stimmen sie mit den anderen Masseur:innen ab.',
+          'Yours is the longest window in the house: Monday to Saturday from 08:00 to 22:00. That means you are not tied to the cosmetics opening hours and can work early in the morning or late in the evening. From April 2027 you pick your fixed weekly slots within it, and we align them with the other therapists.'
         );
       case 'kurs':
         return this.t(
@@ -556,15 +556,15 @@ export class KarriereZeitenComponent {
    */
   get rulesText(): string {
     const shared = this.t(
-      'Wichtig zu verstehen: Das sind Fenster, die wir öffnen, keine Zeiten, in denen schon jemand arbeitet. Bis auf eine einzige Ausnahme sind sie im Moment alle frei. Wer sich ein Fenster nimmt, hat es: first come, first served. Genauso kann ein Platz von einem anderen Kurs oder einer anderen selbständigen Person belegt werden. ',
-      'Worth understanding: these are windows we open, not hours in which somebody is already working. With a single exception they are all free at the moment. Whoever claims a window has it: first come, first served. And just as easily, a slot can be claimed by another course or another freelancer. '
+      'Wichtig zu verstehen: Das sind Fenster, die wir öffnen, keine Zeiten, in denen schon jemand arbeitet. Im Moment vergeben wir darin keine neuen Plätze; ab April 2027, mit den neuen Räumen, geht es wieder los. Wer sich dann ein Fenster nimmt, hat es: first come, first served. Genauso kann ein Platz von einem anderen Kurs oder einer anderen selbständigen Person belegt werden. ',
+      'Worth understanding: these are windows we open, not hours in which somebody is already working. We are not giving out new places in them at the moment; from April 2027, with the new rooms, it starts again. Whoever then claims a window has it: first come, first served. And just as easily, a slot can be claimed by another course or another freelancer. '
     );
 
     const noise =
       this.role === 'kurs'
         ? this.t(
-            'Eine Einschränkung gibt es: Sobald in deinem Fenster tatsächlich eine Massage oder eine Injektionsbehandlung gebucht ist, kann zeitgleich kein Kurs mit Musik laufen. Weil derzeit kaum etwas belegt ist, ist das eher die Ausnahme als die Regel. Sonntags stellt sich die Frage ohnehin nicht, dann ist gar kein Behandlungsbetrieb im Haus.',
-            'One restriction applies: as soon as a massage or an injection treatment is actually booked in your window, no class with music can run at the same time. Since almost nothing is booked at the moment, that is the exception rather than the rule. On Sundays the question does not arise at all, as there are no treatments in the house.'
+            'Eine Einschränkung gibt es: Sobald in deinem Fenster tatsächlich eine Massage oder eine Injektionsbehandlung gebucht ist, kann zeitgleich kein Kurs mit Musik laufen. Sonntags stellt sich die Frage ohnehin nicht, dann ist gar kein Behandlungsbetrieb im Haus.',
+            'One restriction applies: as soon as a massage or an injection treatment is actually booked in your window, no class with music can run at the same time. On Sundays the question does not arise at all, as there are no treatments in the house.'
           )
         : this.t(
             'Eine Regel gilt zugunsten der Ruhe: Sobald bei dir eine Massage oder eine Injektionsbehandlung gebucht ist, kann zeitgleich kein Yoga- oder Tanzkurs stattfinden. Behandlungen gehen dem Lärm vor, nicht umgekehrt.',
@@ -576,8 +576,8 @@ export class KarriereZeitenComponent {
 
   get reservedText(): string {
     return this.t(
-      'Belegt ist im Moment genau ein einziges Fenster im ganzen Raster: Der letzte Dienstagabend im Monat gehört dem Yoga. Alles andere ist frei und wartet auf jemanden, der es sich nimmt.',
-      'Exactly one single window in the whole grid is taken at the moment: the last Tuesday evening of the month belongs to yoga. Everything else is free and waiting for someone to claim it.'
+      'Fest vergeben ist im Raster der letzte Dienstagabend im Monat: Er gehört dem Yoga. Neue feste Fenster vergeben wir wieder ab April 2027.',
+      'One window in the grid is permanently taken: the last Tuesday evening of the month belongs to yoga. We will give out new fixed windows again from April 2027.'
     );
   }
 }

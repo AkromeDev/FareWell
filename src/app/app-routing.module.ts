@@ -638,11 +638,11 @@ function localizedRoutes(lang: PageLang): Routes {
       data: d(
         {
           title: 'Raum mieten in Nürnberg für Kosmetik, Massage & Yoga | FareWell',
-          description: 'Behandlungsraum zur Untermiete in Nürnberg, Frauentorgraben 5: feste Miete ab 200 € im Monat oder 0 € Fixkosten mit Umsatzbeteiligung. Für selbständige Kosmetiker:innen, Masseur:innen, Yoga- und Tanzlehrer:innen.'
+          description: 'Behandlungsraum zur Untermiete in Nürnberg, Frauentorgraben 5: feste Miete ab 65 € pro Tag oder 240 € im Monat für einen festen Tag pro Woche. Neue Plätze ab April 2027. Für selbständige Kosmetiker:innen, Masseur:innen, Yoga- und Tanzlehrer:innen.'
         },
         {
           title: 'Rent a Room in Nuremberg for Beauty, Massage & Yoga | FareWell',
-          description: 'A treatment room to sublet in Nuremberg, Frauentorgraben 5: a fixed rent from 200 € a month, or 0 € fixed costs on a revenue share. For freelance beauticians, massage therapists, yoga and dance teachers.'
+          description: 'A treatment room to sublet in Nuremberg, Frauentorgraben 5: a fixed rent from 65 € a day or 240 € a month for one fixed day a week. New places from April 2027. For freelance beauticians, massage therapists, yoga and dance teachers.'
         }
       )
     },

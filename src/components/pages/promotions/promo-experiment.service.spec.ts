@@ -3,37 +3,10 @@ import { TestBed } from '@angular/core/testing';
 import { AnalyticsService } from 'src/services/analytics.service';
 import { PromoExperimentService } from './promo-experiment.service';
 
-const KEY = 'fw_promo_ab';
-
-function withConsent(analytics: boolean | null): () => void {
-  const saved = window.fwConsent;
-  window.fwConsent = {
-    state: () => (analytics === null ? null : { v: 1, an: analytics, ad: false, t: '' }),
-    needsBanner: () => analytics === null,
-    set: () => ({ v: 1, an: !!analytics, ad: false, t: '' }),
-    clear: () => undefined,
-  };
-  return () => {
-    window.fwConsent = saved;
-  };
-}
-
 describe('PromoExperimentService', () => {
-  let restore: () => void = () => undefined;
-
-  beforeEach(() => localStorage.removeItem(KEY));
-  afterEach(() => {
-    restore();
-    localStorage.removeItem(KEY);
-  });
-
-  it('alternates between the two pages on every opening', () => {
-    restore = withConsent(null);
+  it('always shows the Drehbühne since the test ended', () => {
     const service = TestBed.inject(PromoExperimentService);
-    const first = service.next();
-    expect(first === 'a' || first === 'b').toBeTrue();
-    const seen = [first, service.next(), service.next(), service.next()];
-    expect(seen).toEqual(first === 'a' ? ['a', 'b', 'a', 'b'] : ['b', 'a', 'b', 'a']);
+    expect([service.next(), service.next(), service.next()]).toEqual(['b', 'b', 'b']);
   });
 
   it('has no variant while prerendering', () => {
@@ -41,25 +14,49 @@ describe('PromoExperimentService', () => {
     expect(TestBed.inject(PromoExperimentService).next()).toBeNull();
   });
 
-  it('with statistics consent, continues the alternation after a reload', () => {
-    restore = withConsent(true);
-    localStorage.setItem(KEY, 'a');
-    expect(TestBed.inject(PromoExperimentService).next()).toBe('b');
-    expect(localStorage.getItem(KEY)).toBe('b');
-  });
-
-  it('without consent, neither reads nor writes the device', () => {
-    restore = withConsent(false);
-    localStorage.setItem(KEY, 'a');
-    const spy = spyOn(Storage.prototype, 'getItem').and.callThrough();
+  it('neither reads nor writes the device', () => {
+    const get = spyOn(Storage.prototype, 'getItem').and.callThrough();
     const set = spyOn(Storage.prototype, 'setItem').and.callThrough();
     TestBed.inject(PromoExperimentService).next();
-    expect(spy).not.toHaveBeenCalled();
+    expect(get).not.toHaveBeenCalled();
     expect(set).not.toHaveBeenCalled();
   });
 
+  it('tags events on the price page with the place, without the test', () => {
+    const calls: unknown[][] = [];
+    const saved = window.gtag;
+    window.gtag = (...args: unknown[]) => calls.push(args);
+    try {
+      const service = TestBed.inject(PromoExperimentService);
+      service.track('promo_stage_interact', { how: 'arrow' }, 'price');
+      service.trackOnce('stage', 'promo_stage_interact', {}, 'price');
+      service.trackOnce('stage', 'promo_stage_interact', {}, 'price');
+      expect(calls.length).toBe(2);
+      expect(calls[0][2]).toEqual(jasmine.objectContaining({ promo_place: 'price', how: 'arrow' }));
+      expect(calls[0][2]).not.toEqual(jasmine.objectContaining({ promo_test: jasmine.anything() }));
+    } finally {
+      window.gtag = saved;
+    }
+  });
+
+  it('reports a booking click on the price page as price-…', () => {
+    const calls: unknown[][] = [];
+    const saved = window.gtag;
+    const open = spyOn(window, 'open');
+    window.gtag = (...args: unknown[]) => calls.push(args);
+    try {
+      const service = TestBed.inject(PromoExperimentService);
+      service.book(new MouseEvent('click'), 'buehne-laser', 'Termin buchen', 'https://example.org', 'price');
+      expect(calls[0][1]).toBe('generate_lead');
+      expect(calls[0][2]).toEqual(jasmine.objectContaining({ location: 'price-buehne-laser', promo_place: 'price' }));
+      (calls[0][2] as { event_callback: () => void }).event_callback();
+      expect(open).toHaveBeenCalledTimes(1);
+    } finally {
+      window.gtag = saved;
+    }
+  });
+
   it('tags every event with the test, the variant and its GA address', () => {
-    restore = withConsent(null);
     const calls: unknown[][] = [];
     const saved = window.gtag;
     window.gtag = (...args: unknown[]) => calls.push(args);

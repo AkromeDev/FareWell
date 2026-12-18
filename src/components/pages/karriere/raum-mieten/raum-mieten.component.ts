@@ -23,6 +23,33 @@ interface RaumBeruf {
   path: string;
 }
 
+/** Eine Stufe der festen Miete. */
+export interface MietPreis {
+  de: string;
+  en: string;
+  /** Betrag in Euro. */
+  price: number;
+  /** UN/CEFACT-Code wie im JSON-LD: DAY = pro Tag, MON = pro Monat. */
+  unitCode: 'DAY' | 'MON';
+}
+
+/**
+ * Preisleiter der festen Miete (Joé, 17.12.2026, nach dem Marktvergleich vom
+ * 16.12.2026: Nürnberg und vergleichbare Städte liegen bei etwa 40 bis 80 € pro
+ * Tag und 350 bis 750 € im Monat für zwei bis drei feste Tage). Eine Quelle für
+ * die sichtbare Tabelle und das JSON-LD. Dieselben Beträge stehen als Text in
+ * den FAQ und der Beschreibung unten, in karriere-content.ts, karriere-deal,
+ * im Routing (app-routing.module.ts) und in llms.txt: Ändern sie sich, alle
+ * Stellen mitziehen.
+ */
+export const MIET_PREISE: readonly MietPreis[] = [
+  { de: 'Ein einzelner Tag', en: 'A single day', price: 65, unitCode: 'DAY' },
+  { de: '1 fester Tag pro Woche', en: '1 fixed day a week', price: 240, unitCode: 'MON' },
+  { de: '2 feste Tage pro Woche', en: '2 fixed days a week', price: 400, unitCode: 'MON' },
+  { de: '3 feste Tage pro Woche', en: '3 fixed days a week', price: 500, unitCode: 'MON' },
+  { de: 'Der ganze Raum, jeden Tag', en: 'The whole room, every day', price: 600, unitCode: 'MON' },
+];
+
 /**
  * Raum mieten: die Seite für alle, die nicht nach einer Stelle, sondern nach
  * Räumen suchen („Raum mieten als Kosmetikerin“, „als Untermieterin
@@ -34,12 +61,12 @@ interface RaumBeruf {
  * Schema beschreibt deshalb ein Service-Angebot des Salons plus FAQPage, damit
  * KI-Suchen die Antworten auf genau diese Fragen wörtlich finden.
  *
- * Die feste Miete beginnt bei 200 € im Monat für einen festen Tag pro Woche
- * (Joé, 31.10.2026), auf Höhe der Kleinanzeigen-Angebote, die ChatGPT bei der
- * Testsuche vom 30.10.2026 zitierte; mehr Tage und einzelne Abende auf Anfrage.
- * KI-Antworten zitieren konkrete Preise bevorzugt. Der Betrag steht auch in
- * karriere-content.ts, karriere-deal, im Routing und in llms.txt: Ändert er
- * sich, alle Stellen mitziehen.
+ * Die feste Miete folgt der Preisleiter MIET_PREISE oben (seit 17.12.2026;
+ * vorher ab 200 € im Monat für einen festen Tag pro Woche). KI-Antworten
+ * zitieren konkrete Preise bevorzugt.
+ *
+ * Aufnahmestopp bis April 2027 (Joé, 17.12.2026): Banner app-karriere-pause
+ * oben, erste FAQ und Beschreibung sagen es ebenfalls.
  */
 @Component({
   standalone: true,
@@ -75,8 +102,8 @@ export class RaumMietenComponent implements OnInit, OnDestroy {
   get stats(): GuideStat[] {
     return [
       {
-        value: this.t('ab 200 €', 'from 200 €'),
-        label: this.t('feste Miete im Monat, 1 Tag pro Woche', 'fixed rent a month, 1 day a week'),
+        value: this.t('ab 65 €', 'from 65 €'),
+        label: this.t('feste Miete pro Tag', 'fixed rent a day'),
         animate: false,
       },
       {
@@ -154,6 +181,19 @@ export class RaumMietenComponent implements OnInit, OnDestroy {
     ];
   }
 
+  /** Preisleiter der festen Miete für die Tabelle im Abschnitt 01. */
+  readonly mietPreise = MIET_PREISE;
+
+  unitText(row: MietPreis): string {
+    return row.unitCode === 'DAY' ? this.t('Tag', 'day') : this.t('Monat', 'month');
+  }
+
+  priceLabel(row: MietPreis): string {
+    return row.unitCode === 'DAY'
+      ? this.t(`${row.price} € pro Tag`, `${row.price} € a day`)
+      : this.t(`${row.price} € im Monat`, `${row.price} € a month`);
+  }
+
   get faq(): KarriereFaqEntry[] {
     const activeLang = this.language.lang();
     if (this.faqCache?.lang !== activeLang) {
@@ -171,6 +211,16 @@ export class RaumMietenComponent implements OnInit, OnDestroy {
     return [
       {
         question: t(
+          'Nehmt ihr gerade neue Mieter:innen auf?',
+          'Are you taking on new tenants at the moment?'
+        ),
+        answer: t(
+          'Im Moment nicht. FareWell ist gerade voll, deshalb nehmen wir zurzeit keine neuen Mieter:innen und keine neuen Selbständigen auf. Im April 2027 bekommen wir neue Räume, dann haben wir wieder Platz. Schreib uns trotzdem gern: Wir merken dich vor und melden uns im April bei dir.',
+          'Not at the moment. FareWell is full right now, so we are currently not taking on any new tenants or new freelancers. In April 2027 we get new rooms, and then we will have space again. You are still welcome to write to us: we will note your enquiry and get back to you in April.'
+        ),
+      },
+      {
+        question: t(
           'Wo kann ich mich in Nürnberg als Kosmetikerin einmieten?',
           'Where can I rent space as a beautician in Nuremberg?'
         ),
@@ -185,8 +235,8 @@ export class RaumMietenComponent implements OnInit, OnDestroy {
           'Can I sublet a room from you at a fixed rent?'
         ),
         answer: t(
-          'Ja. Neben unserem Modell mit Umsatzbeteiligung kannst du den Raum auch zu einer festen Miete nutzen: ab 200 € im Monat für einen festen Tag pro Woche. Brauchst du mehr Tage oder nur einzelne Abende, schreib uns, was du brauchst, und wir machen dir ein Angebot.',
-          'Yes. Alongside our revenue share model you can also use the room at a fixed rent: from 200 € a month for one fixed day a week. If you need more days or only single evenings, write to us with what you need and we will make you an offer.'
+          'Ja, ab April 2027 wieder. Neben unserem Modell mit Umsatzbeteiligung kannst du den Raum auch zu einer festen Miete nutzen: 65 € für einen einzelnen Tag, 240 € im Monat für einen festen Tag pro Woche, 400 € für zwei und 500 € für drei feste Tage pro Woche. Den ganzen Raum an jedem Tag gibt es für 600 € im Monat.',
+          'Yes, again from April 2027. Alongside our revenue share model you can also use the room at a fixed rent: 65 € for a single day, 240 € a month for one fixed day a week, 400 € for two and 500 € for three fixed days a week. The whole room every day costs 600 € a month.'
         ),
       },
       {
@@ -195,8 +245,8 @@ export class RaumMietenComponent implements OnInit, OnDestroy {
           'What does a treatment room at FareWell cost?'
         ),
         answer: t(
-          'Es gibt zwei Wege. Mit Umsatzbeteiligung zahlst du 0 € Fixkosten, FareWell bekommt einen kleineren Anteil an dem, was du tatsächlich umsetzt. Mit fester Miete zahlst du ab 200 € im Monat für einen festen Tag pro Woche und behältst deinen ganzen Umsatz; für mehr Tage oder andere Zeitfenster machen wir dir ein Angebot.',
-          'There are two ways. On a revenue share you pay 0 € in fixed costs, and FareWell receives a smaller share of what you actually take in. On a fixed rent you pay from 200 € a month for one fixed day a week and keep all of your revenue; for more days or other time slots we will make you an offer.'
+          'Es gibt zwei Wege. Mit Umsatzbeteiligung zahlst du 0 € Fixkosten, FareWell bekommt einen kleineren Anteil an dem, was du tatsächlich umsetzt. Mit fester Miete zahlst du 65 € für einen einzelnen Tag oder einen festen Monatsbetrag: 240 € für einen Tag pro Woche, 400 € für zwei, 500 € für drei und 600 € für den ganzen Raum an jedem Tag. Deinen Umsatz behältst du dabei ganz.',
+          'There are two ways. On a revenue share you pay 0 € in fixed costs, and FareWell receives a smaller share of what you actually take in. On a fixed rent you pay 65 € for a single day, or a fixed monthly amount: 240 € for one day a week, 400 € for two, 500 € for three and 600 € for the whole room every day. You keep all of your revenue.'
         ),
       },
       {
@@ -241,8 +291,8 @@ export class RaumMietenComponent implements OnInit, OnDestroy {
       'Rent a Room in Nuremberg: Beauty, Massage & Yoga'
     );
     const description = this.t(
-      'Behandlungsraum zur Untermiete am Frauentorgraben 5, Nürnberg: ab 200 € im Monat oder 0 € Fixkosten mit Umsatzbeteiligung. Für Selbständige.',
-      'A treatment room to sublet at Frauentorgraben 5, Nuremberg: from 200 € a month, or 0 € fixed costs on a revenue share. For freelancers.'
+      'Behandlungsraum zur Untermiete am Frauentorgraben 5, Nürnberg: 65 € pro Tag oder 240 € im Monat für einen festen Tag pro Woche. Neue Plätze ab April 2027.',
+      'A treatment room to sublet at Frauentorgraben 5, Nuremberg: 65 € a day or 240 € a month for one fixed day a week. New places from April 2027.'
     );
     const pageUrl = `${ORIGIN}${prefix}${PAGE_PATH}`;
     const homeUrl = `${ORIGIN}${prefix}`;
@@ -284,21 +334,21 @@ export class RaumMietenComponent implements OnInit, OnDestroy {
               'Freelance beauticians, massage therapists, physiotherapists, yoga and dance teachers'
             ),
           },
-          offers: {
+          offers: MIET_PREISE.map((row) => ({
             '@type': 'Offer',
-            name: this.t('Feste Miete', 'Fixed rent'),
+            name: `${this.t('Feste Miete', 'Fixed rent')}: ${this.t(row.de, row.en)}`,
             description: this.t(
-              'Ab 200 € im Monat für einen festen Tag pro Woche; mehr Tage und einzelne Abende auf Anfrage. Alternativ 0 € Fixkosten mit Umsatzbeteiligung.',
-              'From 200 € a month for one fixed day a week; more days and single evenings on request. Alternatively 0 € fixed costs on a revenue share.'
+              'Neue Mieter:innen nehmen wir ab April 2027 wieder auf. Alternativ 0 € Fixkosten mit Umsatzbeteiligung.',
+              'We take on new tenants again from April 2027. Alternatively 0 € fixed costs on a revenue share.'
             ),
             priceSpecification: {
               '@type': 'UnitPriceSpecification',
-              minPrice: 200,
+              price: row.price,
               priceCurrency: 'EUR',
-              unitCode: 'MON',
-              unitText: this.t('Monat', 'month'),
+              unitCode: row.unitCode,
+              unitText: this.unitText(row),
             },
-          },
+          })),
         },
         {
           '@type': 'FAQPage',
