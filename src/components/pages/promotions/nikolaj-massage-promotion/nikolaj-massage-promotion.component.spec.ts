@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
+import { JANUAR_MASSAGE } from 'src/app/domain/massage-januar-promo';
 import { NikolajMassagePromotionComponent } from './nikolaj-massage-promotion.component';
 
 describe('NikolajMassagePromotionComponent', () => {
@@ -143,6 +144,56 @@ describe('NikolajMassagePromotionComponent', () => {
       expect(januar).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);
       expect(januar).toContain('95 €');
       expect(januar).toContain('85 €');
+    });
+  });
+
+  describe('Januar-Aktion JANUAR40', () => {
+    const dez = DEZEMBER_MASSAGE as { paused: boolean };
+    const jan = JANUAR_MASSAGE as { paused: boolean };
+    let vorher: [boolean, boolean];
+    beforeEach(() => { vorher = [dez.paused, jan.paused]; dez.paused = false; jan.paused = false; });
+    afterEach(() => { [dez.paused, jan.paused] = vorher; });
+
+    const render = (date: Date): HTMLElement => {
+      jasmine.clock().install();
+      jasmine.clock().mockDate(date);
+      try {
+        const dated = TestBed.createComponent(NikolajMassagePromotionComponent);
+        dated.detectChanges();
+        return dated.nativeElement;
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    };
+    const flat = (el: Element | null): string => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+    it('steht ab dem 21.12.2026 oben, mit den Preisen mit 40 %, die Dezember-Aktion als Zeile darunter', () => {
+      const el = render(new Date('2026-12-28T12:00:00+01:00'));
+      expect(flat(el.querySelector('.december-title'))).toBe('Im Januar: 40 % auf jede Massage bei Mykola');
+      expect(flat(el.querySelector('.december-code'))).toContain('JANUAR40');
+      const lines = Array.from(el.querySelectorAll('.december-prices li') as NodeListOf<HTMLElement>).map((li) =>
+        Array.from(li.children, (part) => flat(part)).join(': '),
+      );
+      expect(lines).toEqual(['Sportmassage: 57 € statt 95 €', 'Wellnessmassage: 51 € statt 85 €', 'Schröpfmassage: 57 € statt 95 €']);
+      expect(flat(el.querySelector('.december-fine'))).toBe('Gilt für Termine bis 31.01.2027. Die 5er- und 10er-Karte sind ausgenommen.');
+      expect(flat(el.querySelector('.december-also'))).toBe('Termin noch im Dezember? Mit dem Code DEZEMBER50 sogar 50 %, für Termine bis 31.12.2026.');
+      // „Direkt online buchen“ steht direkt unter dem Kasten, auf dem ersten Bildschirm.
+      expect(el.querySelector('.hero .december + .ctas a.btn-gold')?.textContent).toContain('Direkt online buchen');
+      expect(flat(el.querySelector('#sport .december-hint'))).toBe('Im Januar mit dem Code JANUAR40');
+      expect(el.querySelectorAll('#preise .december-note').length).toBe(2);
+    });
+
+    it('steht im Januar allein oben, ohne ein Wort vom Dezember', () => {
+      const text = flat(render(new Date('2027-01-15T12:00:00+01:00')));
+      expect(text).toContain('Im Januar: 40 % auf jede Massage bei Mykola');
+      expect(text).toContain('57 € statt 95 €');
+      expect(text).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);
+    });
+
+    it('zeigt ab dem 01.02.2027 nur die regulären Preise', () => {
+      const text = flat(render(new Date('2027-02-01T00:00:00+01:00')));
+      expect(text).not.toMatch(/JANUAR40|Januar|DEZEMBER50|57 €|51 €/);
+      expect(text).toContain('95 €');
     });
   });
 

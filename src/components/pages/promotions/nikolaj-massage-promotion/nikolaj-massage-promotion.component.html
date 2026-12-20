@@ -3,10 +3,8 @@
     <p class="eyebrow">{{ t('Massage · Nürnberg', 'Massage · Nuremberg') }}</p>
     <h1>{{ t('Sportmassage bei', 'Sports massage with') }} <em>Mykola</em></h1>
     @if (promo; as promo) {
-      <div class="december" id="dezember">
-        <p class="december-title">
-          {{ t('Im Dezember: 50 % auf jede Massage bei Mykola', 'In December: 50% off every massage with Mykola') }}
-        </p>
+      <div class="december" [id]="promo.id">
+        <p class="december-title">{{ bi(promo.title) }}</p>
         <p class="december-code">
           {{ t('Code', 'Enter the code') }} <strong>{{ promo.code }}</strong>
           {{ t('bei der Onlinebuchung eingeben.', 'when you book online.') }}
@@ -19,12 +17,12 @@
             </li>
           }
         </ul>
-        <p class="december-fine">
-          {{ t(
-            'Gilt für Termine vom 01.12. bis 31.12.2026. Die 5er- und 10er-Karte sind ausgenommen.',
-            'Valid for appointments from 1 to 31 December 2026. The packs of 5 and 10 are excluded.'
-          ) }}
-        </p>
+        <p class="december-fine">{{ bi(promo.fine) }}</p>
+        @for (other of otherPromos; track other.id) {
+          <p class="december-also" [id]="other.id">
+            {{ bi(other.also[0]) }} <strong>{{ other.code }}</strong> {{ bi(other.also[1]) }}
+          </p>
+        }
       </div>
     } @else {
       <p class="offer">
@@ -39,7 +37,7 @@
         ) }}
       </p>
     </ng-template>
-    <!-- Mit der Dezember-Aktion steht „Buchen“ direkt unter dem Code, der Satz zu Nikolaj danach:
+    <!-- Mit einer Aktion (Dezember, Januar) steht „Buchen“ direkt unter dem Code, der Satz zu Nikolaj danach:
          auf dem Handy bleibt der Knopf so ohne Scrollen sichtbar. -->
     @if (!promo) {
       <ng-container [ngTemplateOutlet]="lead" />
@@ -85,7 +83,7 @@
             }
           </ul>
           @if (promo; as promo) {
-            <p class="december-hint">{{ t('Im Dezember mit dem Code', 'In December with the code') }} {{ promo.code }}</p>
+            <p class="december-hint">{{ bi(promo.hint) }} {{ promo.code }}</p>
           }
           <a class="btn-gold book" [href]="bookingFor(item.serviceId)" (click)="track('booking', item.id)" target="_blank" rel="noopener noreferrer">{{ t('Buchen', 'Book') }}</a>
         </div>
@@ -123,17 +121,9 @@
         </li>
       }
     </ul>
-    @if (promo; as promo) {
+    @for (p of promos; track p.id) {
       <p class="note december-note">
-        {{ t(
-          'Im Dezember 50 % auf jede Massage bei Mykola: Code',
-          'In December 50% off every massage with Mykola: enter the code'
-        ) }}
-        <strong>{{ promo.code }}</strong>
-        {{ t(
-          'bei der Onlinebuchung eingeben, für Termine vom 01.12. bis 31.12.2026. Die 5er- und 10er-Karte sind ausgenommen.',
-          'when you book online, for appointments from 1 to 31 December 2026. The packs of 5 and 10 are excluded.'
-        ) }}
+        {{ bi(p.note[0]) }} <strong>{{ p.code }}</strong> {{ bi(p.note[1]) }}
       </p>
     }
     <p class="note">

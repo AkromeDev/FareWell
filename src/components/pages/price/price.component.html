@@ -694,6 +694,31 @@
             firm, gentle, with cups or with aroma oil for back, shoulders and neck.
           </span>
         </p>
+        @if (januarPromo; as promo) {
+          <!-- Januar-Aktion JANUAR40: vom 21.12.2026 bis 31.01.2027, verschwindet danach von selbst
+               (src/app/domain/massage-januar-promo.ts). Die Tabelle zeigt die regulären Preise. -->
+          <app-guide-note variant="win" [label]="t('Im Januar: 40 % mit Code', 'In January: 40% off with a code')">
+            <span class="lang de">
+              Im Januar bekommst du 40 % auf die Sport-, Wellness- und Schröpfmassage bei Mykola: Gib bei der Onlinebuchung
+              den Code <strong>JANUAR40</strong> ein. Er gilt für Termine bis 31.01.2027. Die
+              Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
+              {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }}
+              statt {{ amount(promo.wellness.was) }}, die Schröpfmassage
+              {{ amount(promo.cupping.price) }} statt {{ amount(promo.cupping.was) }}. Die Aromaöl Massage
+              und die 5er- und 10er-Karte sind ausgenommen.
+            </span>
+            <span class="lang en">
+              In January you get 40% off the sports, wellness and cupping massage with Mykola: enter the code
+              <strong>JANUAR40</strong> when you book online. It is valid for appointments until
+              31 January 2027. With it the sports massage costs
+              {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness
+              massage {{ amount(promo.wellness.price) }} instead of
+              {{ amount(promo.wellness.was) }}, the cupping massage {{ amount(promo.cupping.price) }}
+              instead of {{ amount(promo.cupping.was) }}. The aroma oil massage and the packs of 5 and 10 are
+              excluded.
+            </span>
+          </app-guide-note>
+        }
         @if (dezemberPromo; as promo) {
           <!-- Dezember-Aktion DEZEMBER50: verschwindet nach dem 31.12.2026 von selbst
                (src/app/domain/massage-dezember-promo.ts). Die Tabelle zeigt die regulären Preise. -->

@@ -3,6 +3,7 @@ import {
   dezemberMassagePrice,
   euroAmount,
 } from 'src/app/domain/massage-dezember-promo';
+import { JANUAR_MASSAGE, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
 import { FULL_BODY_PROMO_SENTENCE, PRICE_TABLES } from '../price/price-data';
 import { Bi } from './promotion-page.model';
 
@@ -15,7 +16,7 @@ import { Bi } from './promotion-page.model';
  * currentPromoOffers(), das abgelaufene Aktionen weglässt.
  */
 
-export type OfferId = 'massage' | 'botox' | 'laser' | 'ipl' | 'elektrolyse' | 'nadelepilation' | 'microneedling';
+export type OfferId = 'massage' | 'massage-januar' | 'botox' | 'laser' | 'ipl' | 'elektrolyse' | 'nadelepilation' | 'microneedling';
 
 /** Ein kleiner Rechner auf der Karte: Auswahl → Ergebnis. */
 export interface ZoneCalc {
@@ -49,6 +50,8 @@ export interface PromoOffer {
   codeNote?: Bi;
   /** Eigener Buchungslink bei Salonkee; ohne Angabe BOOKING_URL. */
   bookingUrl?: string;
+  /** Erster Augenblick, in dem die Aktion gezeigt wird (Millisekunden seit 1970); ohne Angabe sofort. */
+  from?: number;
   /** Erster Augenblick, in dem die Aktion nicht mehr gezeigt wird (Millisekunden seit 1970). */
   until?: number;
   /** true: die Aktion ist vorübergehend ausgesetzt und wird nirgends gezeigt. */
@@ -63,6 +66,7 @@ export const BOOKING_URL = 'https://salonkee.de/salon/farewell?lang=de';
 
 const NB = ' ';
 const FIFTY: Bi = { de: `50${NB}%`, en: '50%' };
+const FORTY: Bi = { de: `40${NB}%`, en: '40%' };
 const CODE_FOOT: Bi = { de: `Code ${PROMO_CODE}`, en: `Code ${PROMO_CODE}` };
 
 /** Die Bedingungen des Neukunden-Codes, unter dem Code gezeigt. */
@@ -84,6 +88,47 @@ const CUPPING = massagePrice('Schröpfmassage (Rücken)');
 /** Betrag und Eurozeichen bleiben in einer Zeile. */
 const eur = (price: number, lang: 'de' | 'en') => euroAmount(price, lang).replace(' ', NB);
 const half = (price: number, lang: 'de' | 'en') => eur(dezemberMassagePrice(price), lang);
+const januar = (price: number, lang: 'de' | 'en') => eur(januarMassagePrice(price), lang);
+
+/**
+ * Die Januar-Aktion der Massagen bei Mykola (src/app/domain/massage-januar-promo.ts):
+ * 40 % mit JANUAR40, vom 21.12.2026 bis 31.01.2027. Sie steht vor der Dezember-Aktion,
+ * weil die Meta-Anzeigen im Januar für sie werben; Wortwahl wie die Dezember-Aktion.
+ */
+const MASSAGE_JANUAR: PromoOffer = {
+  id: 'massage-januar',
+  path: '/price',
+  fragment: 'massage-nikolaj',
+  tag: { de: 'Massage', en: 'Massage' },
+  title: { de: 'Im Januar: 40 % auf jede Massage bei Mykola', en: 'In January: 40% off every massage with Mykola' },
+  text: {
+    de: `Mit dem Code ${JANUAR_MASSAGE.code} bei der Onlinebuchung: Sportmassage ${januar(SPORT, 'de')} statt ${eur(SPORT, 'de')}, Wellnessmassage ${januar(WELLNESS, 'de')} statt ${eur(WELLNESS, 'de')}, Schröpfmassage ${januar(CUPPING, 'de')} statt ${eur(CUPPING, 'de')}, je 60 Minuten.`,
+    en: `With the code ${JANUAR_MASSAGE.code} when you book online: sports massage ${januar(SPORT, 'en')} instead of ${eur(SPORT, 'en')}, wellness massage ${januar(WELLNESS, 'en')} instead of ${eur(WELLNESS, 'en')}, cupping massage ${januar(CUPPING, 'en')} instead of ${eur(CUPPING, 'en')}, 60 minutes each.`,
+  },
+  short: { de: 'Jede Massage bei Mykola, im Januar', en: 'Every massage with Mykola, in January' },
+  value: FORTY,
+  figure: FORTY,
+  image: '/assets/images/treatment/massage-back.webp',
+  imageAlt: { de: 'Zwei Hände massieren einen Nacken', en: 'Two hands massaging a neck' },
+  imagePos: '50% 46%',
+  withCode: true,
+  code: JANUAR_MASSAGE.code,
+  codeNote: {
+    de: `Gilt für Termine ${JANUAR_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
+    en: `Valid for appointments ${JANUAR_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
+  },
+  bookingUrl: 'https://salonkee.de/checkout/farewell?serviceID=238612',
+  from: JANUAR_MASSAGE.startsAt,
+  until: JANUAR_MASSAGE.endsAt,
+  get paused() {
+    return JANUAR_MASSAGE.paused;
+  },
+  fact: {
+    de: 'Mykola ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren.',
+    en: 'Mykola is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years.',
+  },
+  foot: { de: `Code ${JANUAR_MASSAGE.code}`, en: `Code ${JANUAR_MASSAGE.code}` },
+};
 
 /**
  * Die Dezember-Aktion der Massagen bei Nikolaj (src/app/domain/massage-dezember-promo.ts).
@@ -127,6 +172,7 @@ const MASSAGE_DEZEMBER: PromoOffer = {
 };
 
 export const PROMO_OFFERS: readonly PromoOffer[] = [
+  MASSAGE_JANUAR,
   MASSAGE_DEZEMBER,
   {
     id: 'botox',
@@ -311,5 +357,8 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
 
 /** Die Aktionen, die jetzt laufen: PROMO_OFFERS ohne die abgelaufenen und pausierten. */
 export function currentPromoOffers(now: number = Date.now()): readonly PromoOffer[] {
-  return PROMO_OFFERS.filter((offer) => !offer.paused && (offer.until === undefined || now < offer.until));
+  return PROMO_OFFERS.filter(
+    (offer) =>
+      !offer.paused && (offer.from === undefined || now >= offer.from) && (offer.until === undefined || now < offer.until),
+  );
 }
