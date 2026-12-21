@@ -11,6 +11,7 @@ import {
   dezemberMassagePrice,
   euroAmount,
 } from 'src/app/domain/massage-dezember-promo';
+import { JANUAR_MASSAGE, januarMassageActive, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
 import {
   GUIDE_COMPONENTS,
   GuideLang,
@@ -54,18 +55,20 @@ interface PromoPrice {
   was: number;
 }
 
-/** Die drei Massagen der Dezember-Aktion; null, wenn eine der Zeilen keinen Preis hat. */
-function dezemberPromoOf(
+/** Die drei Massagen einer Aktion (Dezember, Januar); null, wenn eine der Zeilen keinen Preis hat. */
+function massagePromoOf(
   rows: PriceRow[],
+  code: string,
+  reduce: (regular: number) => number,
 ): { code: string; sport: PromoPrice; wellness: PromoPrice; cupping: PromoPrice } | null {
   const single = (de: string): PromoPrice | null => {
     const was = rows.find((row) => row.de === de && !row.sessions)?.price;
-    return was == null ? null : { was, price: dezemberMassagePrice(was) };
+    return was == null ? null : { was, price: reduce(was) };
   };
   const sport = single('Sportmassage (kräftig)');
   const wellness = single('Wellnessmassage (sanft)');
   const cupping = single('Schröpfmassage (Rücken)');
-  return sport && wellness && cupping ? { code: DEZEMBER_MASSAGE.code, sport, wellness, cupping } : null;
+  return sport && wellness && cupping ? { code, sport, wellness, cupping } : null;
 }
 
 /**
@@ -98,7 +101,17 @@ export class PriceComponent implements OnInit, OnDestroy {
    * Die Dezember-Aktion der Massagen bei Nikolaj (Code DEZEMBER50), oder null nach
    * dem 31.12.2026. Die Preise mit dem Code kommen aus denselben Zeilen wie die Tabelle.
    */
-  readonly dezemberPromo = dezemberMassageActive() ? dezemberPromoOf(PRICE_TABLES.massageNikolaj.rows) : null;
+  readonly dezemberPromo = dezemberMassageActive()
+    ? massagePromoOf(PRICE_TABLES.massageNikolaj.rows, DEZEMBER_MASSAGE.code, dezemberMassagePrice)
+    : null;
+
+  /**
+   * Die Januar-Aktion der Massagen bei Mykola (Code JANUAR40, 40 %), vom 21.12.2026 bis
+   * 31.01.2027 (src/app/domain/massage-januar-promo.ts); sonst null.
+   */
+  readonly januarPromo = januarMassageActive()
+    ? massagePromoOf(PRICE_TABLES.massageNikolaj.rows, JANUAR_MASSAGE.code, januarMassagePrice)
+    : null;
 
   /** Laser-Zonen als Akkordeon: Gesicht, Körper, Intim nach Anatomie (Vulva/Penis). */
   readonly laserTables: PriceTable[] = [

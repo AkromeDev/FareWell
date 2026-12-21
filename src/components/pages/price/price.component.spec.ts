@@ -93,7 +93,15 @@ describe('PriceComponent', () => {
       expect(dezember).not.toContain('ERSTEBEHANDLUNG');
     });
 
-    it('zeigt ab dem 01.01.2027 nur noch die regulären Preise', () => {
+    it('nennt ab dem 21.12.2026 auch die Januar-Aktion JANUAR40 mit den Preisen mit 40 %', () => {
+      const text = massageAt(new Date('2026-12-28T12:00:00+01:00'));
+      expect(text).toContain('den Code JANUAR40 ein. Er gilt für Termine bis 31.01.2027.');
+      expect(text).toContain('Die Sportmassage kostet damit 57 € statt 95 €, die Wellnessmassage 51 € statt 85 €, die Schröpfmassage 57 € statt 95 €.');
+      expect(text).toContain('den Code DEZEMBER50 ein');
+      expect(text).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
+    });
+
+    it('zeigt ab dem 01.01.2027 keine Dezember-Aktion mehr, die Tabelle bleibt regulär', () => {
       const januar = massageAt(new Date('2027-01-01T00:00:00+01:00'));
       expect(januar).toMatch(/Schröpfmassage \(Rücken\) \(60 Min\.\) ?95 €/);
       expect(januar).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);

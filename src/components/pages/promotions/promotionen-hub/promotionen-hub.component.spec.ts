@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { PROMO_CODE, currentPromoOffers } from '../promotion-offers';
 import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
+import { JANUAR_MASSAGE } from 'src/app/domain/massage-januar-promo';
 import { PromotionenHubComponent } from './promotionen-hub.component';
 
 describe('PromotionenHubComponent', () => {
@@ -54,15 +55,41 @@ describe('PromotionenHubComponent', () => {
       expect(rest.length).toBe(6);
     });
 
-    it('fällt ab dem 01.01.2027 weg, die anderen Aktionen bleiben', () => {
+    it('fällt ab dem 01.01.2027 weg, die Januar-Aktion und die anderen Aktionen bleiben', () => {
       const offers = currentPromoOffers(januar);
-      expect(offers.map((o) => o.id)).toEqual(['botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
+      expect(offers.map((o) => o.id)).toEqual(['massage-januar', 'botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
     });
 
     it('nennt weder einen geschützten Titel noch ein Heilversprechen noch seine Blindheit', () => {
       const massage = JSON.stringify(currentPromoOffers(dezember)[0]);
       expect(massage).toContain('Massagepraktiker');
       expect(massage).not.toMatch(/Masseur|\bTherapeut|Therapeutische|\bmed\.|heilt|lindert|Schmerz|blind|Blind|sehbehindert/);
+    });
+  });
+  describe('Januar-Aktion der Massagen bei Mykola (JANUAR40)', () => {
+    const schalter = JANUAR_MASSAGE as { paused: boolean };
+    let pausiert: boolean;
+    beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });
+    afterEach(() => { schalter.paused = pausiert; });
+
+    it('fehlt bis 20.12.2026, 23:59 Uhr', () => {
+      const ids = currentPromoOffers(Date.parse('2026-12-20T23:59:00+01:00')).map((o) => o.id);
+      expect(ids).not.toContain('massage-januar');
+    });
+
+    it('steht ab dem 21.12.2026 vorn, vor der Dezember-Aktion, mit eigenem Code und den Preisen mit 40 %', () => {
+      const [first, second] = currentPromoOffers(Date.parse('2026-12-28T12:00:00+01:00'));
+      expect(first.id).toBe('massage-januar');
+      expect(first.code).toBe('JANUAR40');
+      expect(second.id).toBe('massage');
+      expect(first.path + '#' + first.fragment).toBe('/price#massage-nikolaj');
+      expect(first.text.de.replace(/\u00a0/g, ' ')).toContain('Sportmassage 57 € statt 95 €, Wellnessmassage 51 € statt 85 €, Schröpfmassage 57 € statt 95 €');
+      expect(first.codeNote?.de).toBe('Gilt für Termine bis 31.01.2027. Die 5er- und 10er-Karte sind ausgenommen.');
+    });
+
+    it('fällt ab dem 01.02.2027 weg', () => {
+      const offers = currentPromoOffers(Date.parse('2027-02-01T00:00:00+01:00'));
+      expect(offers.map((o) => o.id)).toEqual(['botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
     });
   });
 });

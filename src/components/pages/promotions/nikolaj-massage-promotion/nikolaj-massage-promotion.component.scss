@@ -29,7 +29,7 @@
   }
 }
 
-// Die Dezember-Aktion (DEZEMBER50): steht anstelle der Preiszeile, solange sie läuft.
+// Die Aktion vorn (DEZEMBER50, ab 21.12.2026 JANUAR40): steht anstelle der Preiszeile, solange sie läuft.
 .december {
   max-width: 620px;
   margin: 0;
@@ -97,6 +97,21 @@
   margin-top: 10px;
   font-size: 13px;
   color: rgba($cream, 0.65);
+}
+
+// Eine zweite laufende Aktion (bis 31.12.2026 die Dezember-Aktion unter der Januar-Aktion).
+.december .december-also {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba($cream, 0.14);
+  font-size: 14px;
+  color: rgba($cream, 0.82);
+
+  strong {
+    color: $gold;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
 }
 
 // Mit der Aktion: „Buchen“ direkt unter dem Kasten, der Satz zu Nikolaj danach.

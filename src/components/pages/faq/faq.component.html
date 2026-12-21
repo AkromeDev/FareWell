@@ -293,6 +293,35 @@
       <app-faq-item
         [question]="
           t(
+            'Wie trage ich Betäubungscreme vor der Behandlung richtig auf?',
+            'How do I apply numbing cream before my treatment?'
+          )
+        "
+      >
+        <p class="lang de">
+          Creme aus der Apotheke dick auftragen, nicht einmassieren, mit Frischhaltefolie abdecken
+          und etwa eine Stunde einwirken lassen, bevor du zu uns kommst. Im Gesicht kommt keine Creme auf die Lippen,
+          und Mund und Nase bleiben frei von Folie. Oder du buchst die Betäubung zu deinem Termin dazu, dann tragen wir sie
+          im Salon für dich auf.
+        </p>
+        <p class="lang en">
+          Apply cream from the pharmacy thickly, do not rub it in, cover it with cling film and let it
+          work for about an hour before you come to us. On the face, no cream goes on the lips, and mouth and nose stay free of film.
+          Or add the numbing to your booking and we apply it for you in the salon.
+        </p>
+        <p class="lang de">
+          Wie das rund um den Mund geht, zeigt unser
+          <a [routerLink]="p('/ratgeber/betaeubungscreme')">Video mit allen Fragen zur Betäubungscreme</a>.
+        </p>
+        <p class="lang en">
+          Our <a [routerLink]="p('/ratgeber/betaeubungscreme')">video with all questions on numbing cream</a>
+          shows how it works around the mouth.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="
+          t(
             'Nach der Laserbehandlung fallen Haare aus und es wirken kurz mehr, ist das normal?',
             'After laser, hairs shed and there briefly seem to be more, is that normal?'
           )

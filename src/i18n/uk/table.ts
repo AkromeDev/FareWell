@@ -19,6 +19,7 @@ export const DICTS: DictTable = {
   'ratgeber-hub': () => import('./dict/ratgeber-hub.json'),
   'elektrolyse-laser': () => import('./dict/elektrolyse-laser.json'),
   koerperbehandlungen: () => import('./dict/koerperbehandlungen.json'),
+  betaeubungscreme: () => import('./dict/betaeubungscreme.json'),
   'krankenkasse-epilation': () => import('./dict/krankenkasse-epilation.json'),
   'krankenkasse-hormonell': () => import('./dict/krankenkasse-hormonell.json'),
   kostenvoranschlag: () => import('./dict/kostenvoranschlag.json'),

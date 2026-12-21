@@ -70,6 +70,22 @@
             <a [routerLink]="p('/ratgeber/kavitation-ultraschall-fettreduktion')" aria-label="Read the guide: Cavitation & ultrasound fat reduction">Read the guide</a>
           </span>
         </app-guide-card>
+        <app-guide-card
+          icon="🎬"
+          [heading]="t('Betäubungscreme richtig auftragen', 'Applying numbing cream the right way')"
+          [revealDelay]="120"
+        >
+          <span class="lang de">
+            Im Video in 30 Sekunden erklärt: Creme, Folie, eine Stunde vorher, dazu die häufigsten
+            Fragen.
+            <a [routerLink]="p('/ratgeber/betaeubungscreme')" aria-label="Zum Ratgeber: Betäubungscreme richtig auftragen">Zum Ratgeber</a>
+          </span>
+          <span class="lang en">
+            Explained in a 30-second video: cream, film, one hour before, plus the most common
+            questions.
+            <a [routerLink]="p('/ratgeber/betaeubungscreme')" aria-label="Read the guide: Applying numbing cream the right way">Read the guide</a>
+          </span>
+        </app-guide-card>
       </div>
     </app-guide-section>
 

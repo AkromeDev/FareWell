@@ -108,6 +108,22 @@ function localizedRoutes(lang: PageLang): Routes {
       )
     },
     {
+      path: 'betaeubungscreme',
+      loadComponent: () =>
+        import('../components/pages/ratgeber/betaeubungscreme/betaeubungscreme.component')
+          .then(m => m.BetaeubungscremeComponent),
+      data: d(
+        {
+          title: 'Betäubungscreme richtig auftragen: Video & FAQ | FareWell Nürnberg',
+          description: 'Betäubungscreme vor Nadelepilation oder Microneedling: im Video rund um den Mund erklärt, mit Folie, 1 Stunde vorher, dazu die häufigsten Fragen.'
+        },
+        {
+          title: 'How to Apply Numbing Cream: Video & FAQ | FareWell Nuremberg',
+          description: 'Numbing cream before electrolysis or microneedling: a video on applying it around the mouth, with film, one hour before, plus the most common questions.'
+        }
+      )
+    },
+    {
       path: 'kavitation-ultraschall-fettreduktion',
       loadComponent: () =>
         import('../components/pages/ratgeber/koerperbehandlungen/koerperbehandlungen.component')
