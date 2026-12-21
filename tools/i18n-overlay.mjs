@@ -76,6 +76,7 @@ const GROUP_RULES = [
   ['src/components/pages/ratgeber/ratgeber-hub/', 'ratgeber-hub'],
   ['src/components/pages/ratgeber/elektrolyse-laser/', 'elektrolyse-laser'],
   ['src/components/pages/ratgeber/koerperbehandlungen/', 'koerperbehandlungen'],
+  ['src/components/pages/ratgeber/betaeubungscreme/', 'betaeubungscreme'],
   ['src/components/pages/ratgeber/krankenkasse-epilation/', 'krankenkasse-epilation'],
   ['src/components/pages/ratgeber/krankenkasse-hormonell/', 'krankenkasse-hormonell'],
   ['src/components/molecules/kostenvoranschlag-unterlagen/', 'kostenvoranschlag'],

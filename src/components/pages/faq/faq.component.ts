@@ -47,7 +47,7 @@ export class FaqComponent implements OnInit, OnDestroy {
       { value: '2', label: this.t('Methoden der Haarentfernung', 'Hair removal methods') },
       { value: this.t('gratis', 'free'), label: this.t('Erstberatung', 'Initial consultation') },
       { value: '6', label: this.t('Tage pro Woche geöffnet', 'Days open per week') },
-      { value: '7', label: this.t('Ratgeber zum Nachlesen', 'Guides to read') },
+      { value: '8', label: this.t('Ratgeber zum Nachlesen', 'Guides to read') },
     ];
   }
 
@@ -384,6 +384,16 @@ export class FaqComponent implements OnInit, OnDestroy {
         answer: this.t(
           'Rasiere das Areal am besten etwa zwei Tage vor dem Termin, denn die Haarwurzel muss in der Haut bleiben, also bitte nicht zupfen oder wachsen. Mindestens sechs Wochen vorher solltest du nicht epilieren, und Sonne oder Solarium meidest du vor und nach der Behandlung; je heller die Haut, desto besser wirkt der Laser. Am Behandlungstag kommst du ohne Deo, Creme oder Parfum im Bereich. Alle Details stehen im Abschnitt „Vorbereitung & Nachsorge“ auf der Diodenlaser-Seite.',
           'Shave the area ideally about two days before, because the hair root has to stay in the skin, so please don\'t pluck or wax. Don\'t epilate for at least six weeks beforehand, and avoid sun or tanning beds before and after; the lighter the skin, the better the laser works. On the day, come without deodorant, cream or perfume on the area. Every detail is in the preparation & aftercare section of the diode laser page.'
+        ),
+      },
+      {
+        question: this.t(
+          'Wie trage ich Betäubungscreme vor der Behandlung richtig auf?',
+          'How do I apply numbing cream before my treatment?'
+        ),
+        answer: this.t(
+          'Creme aus der Apotheke dick auftragen, nicht einmassieren, mit Frischhaltefolie abdecken und etwa eine Stunde einwirken lassen, bevor du zu uns kommst. Im Gesicht kommt keine Creme auf die Lippen, und Mund und Nase bleiben frei von Folie. Oder du buchst die Betäubung zu deinem Termin dazu, dann tragen wir sie im Salon für dich auf. Wie das rund um den Mund geht, zeigt unser Video mit allen Fragen zur Betäubungscreme.',
+          'Apply cream from the pharmacy thickly, do not rub it in, cover it with cling film and let it work for about an hour before you come to us. On the face, no cream goes on the lips, and mouth and nose stay free of film. Or add the numbing to your booking and we apply it for you in the salon. Our video with all questions on numbing cream shows how it works around the mouth.'
         ),
       },
       {

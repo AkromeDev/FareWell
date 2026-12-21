@@ -1,0 +1,323 @@
+<div class="gd" [attr.data-lang]="lang" [attr.lang]="lang">
+  <app-guide-hero
+    [kicker]="t('Ratgeber · Vorbereitung · Video', 'Guide · Preparation · Video')"
+    [heading]="t('Betäubungscreme richtig auftragen', 'Applying numbing cream the right way')"
+    [tagline]="t('Sanft vorbereitet.', 'Gently prepared.')"
+    [lead]="
+      t(
+        'Mit Betäubungscreme wird deine Behandlung deutlich angenehmer. Im Video zeigen wir in 30 Sekunden, wie du sie rund um den Mund aufträgst, darunter beantworten wir die häufigsten Fragen.',
+        'Numbing cream makes your treatment much more comfortable. The video shows in 30 seconds how to apply it around the mouth, and below we answer the questions we hear most.'
+      )
+    "
+  />
+
+  <app-guide-stats [stats]="stats" />
+
+  <div class="gd-wrap">
+    <div class="gd-intro">
+      <div class="gd-read">
+        <p class="gd-kick" appReveal>{{ t('Kurz gesagt', 'In short') }}</p>
+        <p class="gd-lede" appReveal [revealDelay]="60">
+          <span class="lang de">
+            Creme dick auftragen, mit Frischhaltefolie abdecken und etwa eine Stunde einwirken lassen,
+            bevor du zu uns kommst. Oder du buchst die Betäubung einfach zu deinem Termin dazu, dann
+            tragen wir sie im Salon für dich auf.
+          </span>
+          <span class="lang en">
+            Apply the cream thickly, cover it with cling film and let it work for about an hour before
+            you come to us. Or simply add the numbing to your booking and we apply it for you in the
+            salon.
+          </span>
+        </p>
+      </div>
+      <app-guide-toc [items]="toc" [label]="t('Inhalt', 'Contents')" />
+    </div>
+
+    <app-guide-section
+      index="01"
+      [heading]="t('Das Video: rund um den Mund', 'The video: around the mouth')"
+      sectionId="video"
+    >
+      <div class="bc-video" appReveal>
+        <figure class="bc-video__fig">
+          <video
+            controls
+            playsinline
+            preload="none"
+            width="720"
+            height="1280"
+            poster="/assets/images/treatment/betaeubungscreme-video-poster.webp"
+            [attr.aria-label]="t('Video: Betäubungscreme rund um den Mund auftragen', 'Video: applying numbing cream around the mouth')"
+          >
+            <source src="/assets/videos/betaeubungscreme-gesicht-anleitung.mp4" type="video/mp4" />
+            <track
+              kind="captions"
+              srclang="de"
+              label="Deutsch"
+              src="/assets/videos/betaeubungscreme-gesicht-anleitung.de.vtt"
+              [attr.default]="lang === 'de' ? '' : null"
+            />
+            <track
+              kind="captions"
+              srclang="en"
+              label="English"
+              src="/assets/videos/betaeubungscreme-gesicht-anleitung.en.vtt"
+              [attr.default]="lang === 'de' ? null : ''"
+            />
+          </video>
+          <figcaption class="gd-figure__cap">
+            <span class="lang de">Animiertes Erklärvideo, mit KI erstellt. Gesprochen auf Deutsch, mit Untertiteln.</span>
+            <span class="lang en">Animated explainer video, made with AI. Spoken in German, with English captions.</span>
+          </figcaption>
+        </figure>
+
+        <div class="bc-video__steps">
+          <h3 class="bc-video__head">{{ t('Die vier Schritte zu Hause', 'The four steps at home') }}</h3>
+          <app-guide-steps>
+            <li>
+              <span class="lang de"><strong>Folie zuschneiden.</strong> Ein Stück Frischhaltefolie, so breit wie dein Gesicht, mit einer Öffnung für den Mund.</span>
+              <span class="lang en"><strong>Cut the film.</strong> A piece of cling film as wide as your face, with an opening for your mouth.</span>
+            </li>
+            <li>
+              <span class="lang de"><strong>Creme dick auftragen.</strong> Rund um den Mund, aber nicht auf die Lippen. Nicht einmassieren, die Creme soll als dicke Schicht liegen bleiben.</span>
+              <span class="lang en"><strong>Apply the cream thickly.</strong> Around the mouth, but not on the lips. Do not rub it in; it should stay on as a thick layer.</span>
+            </li>
+            <li>
+              <span class="lang de"><strong>Folie auflegen.</strong> Leicht andrücken, Mund und Nase bleiben frei.</span>
+              <span class="lang en"><strong>Put the film on.</strong> Press it on lightly; mouth and nose stay free.</span>
+            </li>
+            <li>
+              <span class="lang de"><strong>Eine Stunde einwirken lassen.</strong> Am besten so, dass die Stunde um ist, wenn dein Termin beginnt.</span>
+              <span class="lang en"><strong>Let it work for one hour.</strong> Ideally timed so the hour is up when your appointment starts.</span>
+            </li>
+          </app-guide-steps>
+          <app-guide-note variant="tip" [label]="t('Wichtig', 'Important')">
+            <span class="lang de">
+              Die Creme bekommst du in der Apotheke. Bitte beachte die Packungsbeilage und bring die
+              Creme nicht in die Nähe der Augen.
+            </span>
+            <span class="lang en">
+              You can get the cream at the pharmacy. Please follow the package leaflet and keep the
+              cream away from your eyes.
+            </span>
+          </app-guide-note>
+        </div>
+      </div>
+    </app-guide-section>
+
+    <app-guide-section
+      index="02"
+      [heading]="t('Fragen & Antworten', 'Questions & answers')"
+      sectionId="fragen"
+    >
+      <app-faq-item
+        [open]="true"
+        [question]="t('Wofür ist die Betäubungscreme gut?', 'What is the numbing cream for?')"
+      >
+        <p class="lang de">
+          Sie betäubt die Haut an der Stelle für eine Weile oberflächlich, so wird die Behandlung
+          deutlich angenehmer. Ganz schmerzfrei versprechen wir ehrlich gesagt nicht: Ein leichtes
+          Pieksen oder Wärme spürst du meist trotzdem, aber viel weniger.
+        </p>
+        <p class="lang en">
+          It numbs the surface of the skin in that area for a while, which makes the treatment much
+          more comfortable. To be honest, we do not promise it will be completely painless: you will
+          usually still feel a light prick or warmth, just much less.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Bei welchen Behandlungen lohnt sie sich?', 'Which treatments is it worth it for?')"
+      >
+        <p class="lang de">
+          Vor allem bei der
+          <a [routerLink]="p('/behandlungen/nadelepilation')">Nadelepilation</a>, beim
+          <a [routerLink]="p('/behandlungen/microneedling-radiofrequenz')">Radiofrequenz Microneedling</a>
+          und bei der
+          <a [routerLink]="p('/behandlungen/narbenbehandlung')">Narbenbehandlung</a>. Am häufigsten
+          wird sie im Gesicht gebraucht, besonders rund um den Mund, deshalb zeigt das Video genau
+          diese Stelle.
+        </p>
+        <p class="lang en">
+          Above all for
+          <a [routerLink]="p('/behandlungen/nadelepilation')">electrolysis (Nadelepilation)</a>,
+          <a [routerLink]="p('/behandlungen/microneedling-radiofrequenz')">radio-frequency microneedling</a>
+          and the
+          <a [routerLink]="p('/behandlungen/narbenbehandlung')">scar treatment</a>. It is needed most
+          often on the face, especially around the mouth, which is why the video shows exactly that
+          area.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Kann ich die Creme auch im Salon auftragen lassen?', 'Can you apply the cream for me in the salon?')"
+      >
+        <p class="lang de">
+          Ja. Buche die <strong>Behandlungsvorbereitung mit Betäubungscreme</strong> (20 €) einfach
+          online zu deinem Termin dazu. Wir tragen die Creme dick auf, decken sie mit Folie ab und
+          lassen sie 15 bis 60 Minuten einwirken, plane diese Zeit vor deiner Behandlung mit ein. Alle
+          Preise stehen in der <a [routerLink]="p('/price')">Preisliste</a>.
+        </p>
+        <p class="lang en">
+          Yes. Simply add <strong>preparation with numbing cream</strong> (€20) to your appointment
+          when you book online. We apply the cream thickly, cover it with film and let it work for 15
+          to 60 minutes, so plan that time before your treatment. All prices are in the
+          <a [routerLink]="p('/price')">price list</a>.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Wo bekomme ich die Creme, und brauche ich ein Rezept?', 'Where do I get the cream, and do I need a prescription?')"
+      >
+        <p class="lang de">
+          In der Apotheke. Betäubungscremes für die Haut enthalten meist Lidocain, oft zusammen mit
+          Prilocain, und viele davon gibt es dort ohne Rezept. Lass dich in der Apotheke beraten und
+          lies die Packungsbeilage. Eine bestimmte Marke empfehlen wir nicht.
+        </p>
+        <p class="lang en">
+          At the pharmacy. Numbing creams for the skin usually contain lidocaine, often together with
+          prilocaine, and many of them are available there without a prescription. Ask the pharmacist
+          for advice and read the package leaflet. We do not recommend a particular brand.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Warum kommt Frischhaltefolie darüber?', 'Why does cling film go over it?')"
+      >
+        <p class="lang de">
+          Unter der Folie trocknet die Creme nicht aus und kann in Ruhe in die Haut einziehen. Ohne
+          Abdeckung wirkt sie deutlich schwächer. Am Mund schneidest du eine Öffnung hinein, damit du
+          frei atmen und sprechen kannst.
+        </p>
+        <p class="lang en">
+          Under the film the cream does not dry out and can soak into the skin properly. Without a
+          cover it works much less well. Around the mouth you cut an opening so you can breathe and
+          talk freely.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Wie lange vorher trage ich sie auf?', 'How long before do I apply it?')"
+      >
+        <p class="lang de">
+          Zu Hause etwa eine Stunde vor deinem Termin. Rechne den Weg zu uns mit ein, damit die
+          Stunde ungefähr um ist, wenn die Behandlung beginnt. Lass die Creme nicht länger drauf, als
+          die Packungsbeilage erlaubt.
+        </p>
+        <p class="lang en">
+          At home, about one hour before your appointment. Include the journey to us, so the hour is
+          roughly up when the treatment starts. Do not leave the cream on longer than the package
+          leaflet allows.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Wische ich die Creme vor dem Termin ab?', 'Do I wipe the cream off before my appointment?')"
+      >
+        <p class="lang de">
+          Nein, komm mit Creme und Folie zu uns. Wir nehmen beides direkt vor der Behandlung ab und
+          reinigen die Haut, so wirkt die Creme bis zur letzten Minute.
+        </p>
+        <p class="lang en">
+          No, come to us with the cream and film still on. We remove both right before the treatment
+          and clean the skin, so the cream keeps working until the last minute.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Wie lange hält die Betäubung an?', 'How long does the numbness last?')"
+      >
+        <p class="lang de">
+          Nach dem Abnehmen hält sie meist noch eine Weile an, laut vielen Packungsbeilagen etwa ein
+          bis zwei Stunden. Das reicht für die Behandlung. Danach kommt das Gefühl in der Haut von
+          selbst zurück.
+        </p>
+        <p class="lang en">
+          After removal it usually lasts a while longer, according to many package leaflets about one
+          to two hours. That is enough for the treatment. Afterwards the feeling in your skin comes
+          back by itself.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Worauf muss ich achten?', 'What should I watch out for?')"
+      >
+        <p class="lang de">
+          Nicht auf die Lippen, nicht auf Schleimhäute und nicht in die Nähe der Augen. Nicht auf
+          offene, verletzte oder entzündete Haut. Bei einer Allergie gegen örtliche Betäubungsmittel
+          verwendest du die Creme nicht. In Schwangerschaft und Stillzeit, bei Vorerkrankungen oder
+          wenn du Medikamente nimmst, frag bitte vorher in der Apotheke oder bei deiner Ärztin oder
+          deinem Arzt nach.
+        </p>
+        <p class="lang en">
+          Not on the lips, not on mucous membranes and not near the eyes. Not on open, injured or
+          inflamed skin. If you are allergic to local anaesthetics, do not use the cream. If you are
+          pregnant or breastfeeding, have a medical condition or take medication, please ask your
+          pharmacist or doctor first.
+        </p>
+      </app-faq-item>
+
+      <app-faq-item
+        [question]="t('Muss ich euch Bescheid sagen?', 'Do I need to tell you?')"
+      >
+        <p class="lang de">
+          Ja, bitte. Sag uns beim Termin, dass du Betäubungscreme aufgetragen hast und welche. Und
+          wenn du Allergien hast, sag es uns bitte schon vorher.
+        </p>
+        <p class="lang en">
+          Yes, please. Tell us at your appointment that you applied numbing cream and which one. And if
+          you have allergies, please let us know beforehand.
+        </p>
+      </app-faq-item>
+    </app-guide-section>
+
+    <app-guide-section
+      index="03"
+      [heading]="t('Weiterlesen', 'Further reading')"
+      sectionId="weiterlesen"
+    >
+      <div class="gd-cards gd-cards--2">
+        <app-guide-card
+          icon="🪡"
+          [heading]="t('Nadelepilation', 'Electrolysis')"
+        >
+          <span class="lang de">
+            Permanente Haarentfernung, Haar für Haar, im Gesicht am häufigsten.
+            <a [routerLink]="p('/behandlungen/nadelepilation')" aria-label="Zur Behandlung: Nadelepilation">Zur Behandlung</a>
+          </span>
+          <span class="lang en">
+            Permanent hair removal, hair by hair, most often on the face.
+            <a [routerLink]="p('/behandlungen/nadelepilation')" aria-label="See the treatment: Electrolysis">See the treatment</a>
+          </span>
+        </app-guide-card>
+        <app-guide-card
+          icon="❓"
+          [heading]="t('Häufige Fragen', 'Frequently asked questions')"
+          [revealDelay]="60"
+        >
+          <span class="lang de">
+            Vorbereitung, Nachsorge, Termine und Preise auf einen Blick.
+            <a [routerLink]="p('/faq')" aria-label="Zu den häufigen Fragen">Zu den Fragen</a>
+          </span>
+          <span class="lang en">
+            Preparation, aftercare, appointments and prices at a glance.
+            <a [routerLink]="p('/faq')" aria-label="Go to the frequently asked questions">Go to the questions</a>
+          </span>
+        </app-guide-card>
+      </div>
+    </app-guide-section>
+
+    <app-guide-cta
+      [heading]="t('Bereit für deinen Termin?', 'Ready for your appointment?')"
+    >
+      <span class="lang de">
+        Buche deinen Termin direkt online und nimm die Betäubung gleich mit dazu, oder trag die Creme
+        zu Hause auf, wie im Video.
+      </span>
+      <span class="lang en">
+        Book your appointment directly online and add the numbing right away, or apply the cream at
+        home, as shown in the video.
+      </span>
+    </app-guide-cta>
+  </div>
+</div>
