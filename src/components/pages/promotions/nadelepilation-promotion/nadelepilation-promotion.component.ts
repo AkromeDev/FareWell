@@ -14,9 +14,9 @@ const PAGE_PATH = '/nadelepilation-angebot-nuernberg';
 const PAGE_TITLE_DE = 'Nadelepilation Angebot Nürnberg: permanente Haarentfernung';
 const PAGE_TITLE_EN = 'Needle Epilation Offer Nuremberg: Permanent Hair Removal';
 const PAGE_DESCRIPTION_DE =
-  'Permanente Haarentfernung mit Nadelepilation (Elektrolyse) in Nürnberg. 50% Rabatt auf die erste Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.';
+  'Permanente Haarentfernung mit Nadelepilation (Elektrolyse) in Nürnberg. 50% Rabatt auf die erste Stunde der ersten Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.';
 const PAGE_DESCRIPTION_EN =
-  'Permanent hair removal with needle epilation (electrolysis) in Nuremberg. 50% off your first treatment for new clients with the code ERSTEBEHANDLUNG.';
+  'Permanent hair removal with needle epilation (electrolysis) in Nuremberg. 50% off the first hour of your first treatment for new clients with the code ERSTEBEHANDLUNG.';
 const HERO_IMAGE = 'assets/images/treatment/nadel.jpg';
 const HERO_IMAGE_URL = `https://farewell.salon/${HERO_IMAGE}`;
 const HERO_IMAGE_ALT_DE =
@@ -66,7 +66,7 @@ export class NadelepilationPromotionComponent implements OnInit, OnDestroy {
       },
       {
         value: '50%',
-        label: this.t('Rabatt auf deine erste Behandlung', 'off your first treatment'),
+        label: this.t('Rabatt auf deine erste Stunde', 'off your first hour'),
       },
       {
         value: this.t('alle', 'all'),
@@ -159,8 +159,8 @@ export class NadelepilationPromotionComponent implements OnInit, OnDestroy {
             'Needle epilation: permanent hair removal in Nuremberg'
           ),
           description: this.t(
-            'Permanente Haarentfernung mit Nadelepilation (Elektrolyse) bei FareWell in Nürnberg, jedes Haar einzeln an der Wurzel verödet. 50% Rabatt auf die erste Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.',
-            'Permanent hair removal with needle epilation (electrolysis) at FareWell in Nuremberg, every hair deactivated individually at the root. 50% off the first treatment for new clients with the code ERSTEBEHANDLUNG.'
+            'Permanente Haarentfernung mit Nadelepilation (Elektrolyse) bei FareWell in Nürnberg, jedes Haar einzeln an der Wurzel verödet. 50% Rabatt auf die erste Stunde der ersten Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.',
+            'Permanent hair removal with needle epilation (electrolysis) at FareWell in Nuremberg, every hair deactivated individually at the root. 50% off the first hour of the first treatment for new clients with the code ERSTEBEHANDLUNG.'
           ),
           serviceType: this.t('Nadelepilation Haarentfernung', 'Needle epilation hair removal'),
           areaServed: { '@type': 'City', name: this.t('Nürnberg', 'Nuremberg') },
@@ -168,12 +168,12 @@ export class NadelepilationPromotionComponent implements OnInit, OnDestroy {
           offers: {
             '@type': 'Offer',
             name: this.t(
-              '50% Rabatt auf die erste Nadelepilation',
-              '50% off your first needle epilation'
+              '50% Rabatt auf die erste Stunde Nadelepilation',
+              '50% off your first hour of needle epilation'
             ),
             description: this.t(
-              'Neukundenangebot für die erste Behandlung zur permanenten Haarentfernung mit Nadelepilation bei FareWell in Nürnberg. Code: ERSTEBEHANDLUNG.',
-              'New-client offer for the first permanent needle epilation hair removal treatment at FareWell in Nuremberg. Code: ERSTEBEHANDLUNG.'
+              'Neukundenangebot für die erste Stunde der ersten Behandlung zur permanenten Haarentfernung mit Nadelepilation bei FareWell in Nürnberg (Sitzung bis 60 Minuten). Code: ERSTEBEHANDLUNG.',
+              'New-client offer for the first hour of the first permanent needle epilation hair removal treatment at FareWell in Nuremberg (session up to 60 minutes). Code: ERSTEBEHANDLUNG.'
             ),
             url: pageUrl,
             priceCurrency: 'EUR',

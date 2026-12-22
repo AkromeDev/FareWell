@@ -206,5 +206,8 @@
   "ab 179 €": "179 €’dan itibaren",
   "ab 229 €": "229 €’dan itibaren",
   "Der endgültige Preis hängt von Befund, Umfang und Produktmenge ab und wird dir vor der Behandlung genannt.": "Nihai fiyat, hekimin değerlendirmesine, kapsama ve ürün miktarına bağlıdır ve uygulamadan önce size bildirilir.",
-  "Lips Special": "Lips Special"
+  "Lips Special": "Lips Special",
+  "Gilt für Neukund:innen und nur für die erste Stunde (Sitzung bis 60 Minuten), Rabatte nicht kombinierbar.": "Yeni müşteriler için ve yalnızca ilk saat için geçerlidir (60 dakikaya kadar seans), indirimler birleştirilemez.",
+  "50 % auf die erste Stunde deiner ersten Elektrolyse Behandlung, für Neukund:innen.": "Yeni müşteriler için ilk elektroliz uygulamasının ilk saatinde %50 indirim.",
+  "50 % auf die erste Stunde der ersten Behandlung für Neukund:innen.": "Yeni müşteriler için ilk uygulamanın ilk saatinde %50 indirim."
 }

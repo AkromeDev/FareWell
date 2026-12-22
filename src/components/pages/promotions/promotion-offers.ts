@@ -75,6 +75,16 @@ export const NEW_CLIENT_NOTE: Bi = {
   en: 'Valid for new clients, discounts not combinable.',
 };
 
+/**
+ * Bei Nadelepilation (Elektrolyse) gilt ERSTEBEHANDLUNG nur für die erste Stunde
+ * (JC, 22.12.2026). In Salonkee hängt der Code deshalb nur an den Sitzungen bis
+ * 60 Minuten, nicht an „Sitzung 120 Minuten“.
+ */
+export const NADEL_FIRST_HOUR_NOTE: Bi = {
+  de: 'Gilt für Neukund:innen und nur für die erste Stunde (Sitzung bis 60 Minuten), Rabatte nicht kombinierbar.',
+  en: 'Valid for new clients and only for the first hour (session up to 60 minutes), discounts not combinable.',
+};
+
 /** Preis einer einzelnen Massage von Nikolaj (60 Min.) aus der Preisliste. */
 function massagePrice(de: string): number {
   const price = PRICE_TABLES.massageNikolaj.rows.find((row) => row.de === de && !row.sessions)?.price;
@@ -287,8 +297,8 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
     tag: { de: 'Elektrolyse', en: 'Electrolysis' },
     title: { de: 'Permanente Haarentfernung', en: 'Permanent hair removal' },
     text: {
-      de: '50 % auf die erste Elektrolyse Behandlung für Neukund:innen.',
-      en: '50% off your first electrolysis treatment for new clients.',
+      de: '50 % auf die erste Stunde deiner ersten Elektrolyse Behandlung, für Neukund:innen.',
+      en: '50% off the first hour of your first electrolysis treatment, for new clients.',
     },
     short: { de: 'Erste Elektrolyse', en: 'First electrolysis' },
     value: FIFTY,
@@ -300,6 +310,7 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
     },
     imagePos: '42% 62%',
     withCode: true,
+    codeNote: NADEL_FIRST_HOUR_NOTE,
     fact: {
       de: 'Die einzige in Deutschland rechtlich als permanent anerkannte Methode.',
       en: 'The only method legally recognised as permanent in Germany.',
@@ -312,8 +323,8 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
     tag: { de: 'Nadelepilation', en: 'Needle epilation' },
     title: { de: 'Das Angebot zur Nadelepilation', en: 'The needle epilation offer' },
     text: {
-      de: '50 % auf die erste Behandlung für Neukund:innen.',
-      en: '50% off your first treatment for new clients.',
+      de: '50 % auf die erste Stunde der ersten Behandlung für Neukund:innen.',
+      en: '50% off the first hour of your first treatment for new clients.',
     },
     short: { de: 'Erste Nadelepilation', en: 'First needle epilation' },
     value: FIFTY,
@@ -322,6 +333,7 @@ export const PROMO_OFFERS: readonly PromoOffer[] = [
     imageAlt: { de: 'Nadelepilation an der Augenbraue bei FareWell', en: 'Needle epilation at the eyebrow at FareWell' },
     imagePos: '60% 48%',
     withCode: true,
+    codeNote: NADEL_FIRST_HOUR_NOTE,
     fact: {
       de: 'Jedes Haar einzeln an der Wurzel verödet, permanent und unabhängig von der Haarfarbe.',
       en: 'Each hair deactivated individually at the root, permanently and independently of hair colour.',

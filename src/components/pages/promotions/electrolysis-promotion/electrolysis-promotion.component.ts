@@ -14,9 +14,9 @@ const PAGE_PATH = '/elektrolyse-permanente-haarentfernung-aktion-nuernberg';
 const PAGE_TITLE_DE = 'Elektrolyse Aktion Nürnberg: permanente Haarentfernung';
 const PAGE_TITLE_EN = 'Electrolysis Offer Nuremberg: Permanent Hair Removal';
 const PAGE_DESCRIPTION_DE =
-  'Permanente Haarentfernung mit Elektrolyse in Nürnberg. 50% Rabatt auf die erste Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.';
+  'Permanente Haarentfernung mit Elektrolyse in Nürnberg. 50% Rabatt auf die erste Stunde der ersten Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.';
 const PAGE_DESCRIPTION_EN =
-  'Permanent hair removal with electrolysis in Nuremberg. 50% off your first treatment for new clients with the code ERSTEBEHANDLUNG.';
+  'Permanent hair removal with electrolysis in Nuremberg. 50% off the first hour of your first treatment for new clients with the code ERSTEBEHANDLUNG.';
 const HERO_IMAGE = 'assets/images/treatment/nadel.jpg';
 const HERO_IMAGE_URL = `https://farewell.salon/${HERO_IMAGE}`;
 const HERO_IMAGE_ALT_DE =
@@ -66,7 +66,7 @@ export class ElectrolysisPromotionComponent implements OnInit, OnDestroy {
       },
       {
         value: '50%',
-        label: this.t('Rabatt auf deine erste Behandlung', 'off your first treatment'),
+        label: this.t('Rabatt auf deine erste Stunde', 'off your first hour'),
       },
       {
         value: this.t('alle', 'all'),
@@ -156,8 +156,8 @@ export class ElectrolysisPromotionComponent implements OnInit, OnDestroy {
             'Electrolysis: permanent hair removal in Nuremberg'
           ),
           description: this.t(
-            'Permanente Haarentfernung mit Elektrolyse bei FareWell in Nürnberg, die einzige wirklich permanente Methode. 50% Rabatt auf die erste Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.',
-            'Permanent hair removal with electrolysis at FareWell in Nuremberg, the only truly permanent method. 50% off the first treatment for new clients with the code ERSTEBEHANDLUNG.'
+            'Permanente Haarentfernung mit Elektrolyse bei FareWell in Nürnberg, die einzige wirklich permanente Methode. 50% Rabatt auf die erste Stunde der ersten Behandlung für Neukund:innen mit dem Code ERSTEBEHANDLUNG.',
+            'Permanent hair removal with electrolysis at FareWell in Nuremberg, the only truly permanent method. 50% off the first hour of the first treatment for new clients with the code ERSTEBEHANDLUNG.'
           ),
           serviceType: this.t('Elektrolyse Haarentfernung', 'Electrolysis hair removal'),
           areaServed: { '@type': 'City', name: this.t('Nürnberg', 'Nuremberg') },
@@ -165,12 +165,12 @@ export class ElectrolysisPromotionComponent implements OnInit, OnDestroy {
           offers: {
             '@type': 'Offer',
             name: this.t(
-              '50% Rabatt auf die erste Elektrolyse-Behandlung',
-              '50% off your first electrolysis treatment'
+              '50% Rabatt auf die erste Stunde Elektrolyse',
+              '50% off your first hour of electrolysis'
             ),
             description: this.t(
-              'Neukundenangebot für die erste Behandlung zur permanenten Haarentfernung bei FareWell in Nürnberg. Code: ERSTEBEHANDLUNG.',
-              'New-client offer for the first permanent hair removal treatment at FareWell in Nuremberg. Code: ERSTEBEHANDLUNG.'
+              'Neukundenangebot für die erste Stunde der ersten Behandlung zur permanenten Haarentfernung bei FareWell in Nürnberg (Sitzung bis 60 Minuten). Code: ERSTEBEHANDLUNG.',
+              'New-client offer for the first hour of the first permanent hair removal treatment at FareWell in Nuremberg (session up to 60 minutes). Code: ERSTEBEHANDLUNG.'
             ),
             url: pageUrl,
             priceCurrency: 'EUR',

@@ -18,8 +18,8 @@
     [tagline]="t('Für immer glatt.', 'Smooth for good.')"
     [lead]="
       t(
-        'Elektrolyse ist die einzige in Deutschland rechtlich als permanent anerkannte Methode: Jede Haarwurzel wird einzeln und endgültig verödet. Neugierig? Teste die Behandlung zum kleinen Preis: 50% Rabatt auf deine erste Behandlung mit dem Code ERSTEBEHANDLUNG.',
-        'Electrolysis is the only method legally recognised as permanent in Germany: every hair root is deactivated individually and for good. Curious? Try the treatment at a small price: 50% off your first treatment with the code ERSTEBEHANDLUNG.'
+        'Elektrolyse ist die einzige in Deutschland rechtlich als permanent anerkannte Methode: Jede Haarwurzel wird einzeln und endgültig verödet. Neugierig? Teste die Behandlung zum kleinen Preis: 50% Rabatt auf die erste Stunde deiner ersten Behandlung mit dem Code ERSTEBEHANDLUNG.',
+        'Electrolysis is the only method legally recognised as permanent in Germany: every hair root is deactivated individually and for good. Curious? Try the treatment at a small price: 50% off the first hour of your first treatment with the code ERSTEBEHANDLUNG.'
       )
     "
     [image]="heroImage"
@@ -72,12 +72,12 @@
       <app-guide-offer
         [eyebrow]="t('Neukunden-Aktion', 'New-client offer')"
         [headline]="
-          t('50% auf deine erste Elektrolyse-Behandlung', '50% off your first electrolysis treatment')
+          t('50% auf deine erste Stunde Elektrolyse', '50% off your first hour of electrolysis')
         "
         [sub]="
           t(
-            'Neugierig? Teste die permanente Haarentfernung zum kleinen Preis. Online buchen und den Code bei der Buchung angeben. Gilt für Neukund:innen, Rabatte nicht kombinierbar.',
-            'Curious? Try permanent hair removal at a small price. Book online and enter the code when booking. Valid for new clients, discounts not combinable.'
+            'Neugierig? Teste die permanente Haarentfernung zum kleinen Preis. Online buchen und den Code bei der Buchung angeben. Der Rabatt gilt für die erste Stunde (Sitzung bis 60 Minuten). Gilt für Neukund:innen, Rabatte nicht kombinierbar.',
+            'Curious? Try permanent hair removal at a small price. Book online and enter the code when booking. The discount covers the first hour (session up to 60 minutes). Valid for new clients, discounts not combinable.'
           )
         "
         [badgeLabel]="t('Promo-Code', 'Promo code')"
@@ -362,17 +362,19 @@
       [tagline]="t('Für immer glatt.', 'Smooth for good.')"
       [heading]="
         t(
-          'Sichere dir deine erste Behandlung zum kleinen Preis',
-          'Get your first treatment at a small price'
+          'Sichere dir deine erste Stunde zum halben Preis',
+          'Get your first hour at half price'
         )
       "
     >
       <span class="lang de">
-        Buche online über Salonkee und gib den Code <strong>ERSTEBEHANDLUNG</strong> an, oder
+        Buche online über Salonkee eine Sitzung bis 60 Minuten und gib den Code
+        <strong>ERSTEBEHANDLUNG</strong> an, oder
         starte mit der kostenlosen Erstberatung, wenn du erst Fragen klären möchtest.
       </span>
       <span class="lang en">
-        Book online via Salonkee and enter the code <strong>ERSTEBEHANDLUNG</strong>, or start with
+        Book a session of up to 60 minutes online via Salonkee and enter the code
+        <strong>ERSTEBEHANDLUNG</strong>, or start with
         the free initial consultation if you'd like to clear up some questions first.
       </span>
     </app-guide-cta>
