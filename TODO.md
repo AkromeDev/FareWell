@@ -21,6 +21,14 @@ Started on 24.12.2026 with the move to Angular 22; how that move was made and pr
       inside the pinned ranges clears those that have a fix: package updates, so a yes and
       seven days of age.
 
+- [ ] **Joé.** Which browsers the site is built for. `.browserslistrc` pins the list the site had
+      under Angular 20: Chrome and Edge from 107, Firefox from 104, Safari and iOS from 16.
+      Angular 22 alone builds for Chrome, Edge and Firefox from 119 and Safari and iOS from 17,
+      and says on every build that the older ones are outside its support: the scripts are still
+      compiled for them, but Angular no longer tests there. Deleting the file lets them go; then
+      Safari and iOS 16.0 to 16.3 cannot start the app (the prerendered page still shows, its
+      menu and buttons do nothing).
+
 ## When beasties is fixed
 
 - [ ] **Assistant.** Take the guard out: remove the import from `src/main.server.ts`, move

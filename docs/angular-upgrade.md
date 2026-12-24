@@ -23,7 +23,7 @@ ignore, and nothing else may be ignored.
 ```bash
 npm run check:release -- --baseline <baseline> --details      # the files, all pages, under a minute
 npm run check:browser -- --baseline <baseline> --pages main   # a real browser, 21 pages, 5 min
-npm run check:browser -- --baseline <baseline> --pages all    # every page, 40 min
+npm run check:browser -- --baseline <baseline> --pages all --walk   # every page, and a click through the menu, 50 min
 ```
 
 `tools/check-release.mjs` compares the prerendered files: text, head, JSON-LD, markup, inline
@@ -69,6 +69,7 @@ What each migration did here, and which were left out, is in the two step commit
 | 21 | zone.js change detection is no longer on by itself | `provideZoneChangeDetection()` in `src/main.ts` and `src/app/app.config.server.ts`; the migration misses `src/test.ts`, where it is added by hand |
 | 22 | components are OnPush by default | the migration writes `ChangeDetectionStrategy.Eager` into every component that named none (114) |
 | 22 | the router's `paramsInheritanceStrategy` becomes `'always'` | pinned to `'emptyOnly'` in `app-routing.module.ts` |
+| 22 | the build compiles for newer browsers only (Safari and iOS from 17, the others from 119) | `.browserslistrc` with the list of Angular 20; without it the scripts hold class static blocks, which Safari 16.0 to 16.3 cannot read |
 | 22 | TypeScript 6 refuses `baseUrl` | `"paths": { "src/*": ["./src/*"] }` in `tsconfig.json` |
 | 22 | TypeScript 6 and the types of `@supabase/auth-js` clash | `"skipLibCheck": true` |
 
@@ -105,8 +106,10 @@ says how it leaves. The report for the authors (Joé sends it):
 
 - `npx ng test --watch=false --browsers=ChromeHeadlessNoKeychain` (set `CHROME_BIN` to a Chrome
   for Testing so no window opens and the keychain is never asked);
-- `--pages all` of the browser check, and a look at a few of its pictures in German and English,
-  at desktop and at phone width;
+- `--pages all --walk` of the browser check, and a look at a few of its pictures in German and
+  English, at desktop and at phone width;
+- what the scripts are compiled for: count a few newer constructs in the bundles of both builds
+  (`static{` was 0 before and 292 after, until the browser list was pinned);
 - Cloudflare's preview of the branch is green: it builds with the Node version of `.nvmrc`.
 - What the new version deprecates and the site still uses goes into `TODO.md` with what it takes.
 
