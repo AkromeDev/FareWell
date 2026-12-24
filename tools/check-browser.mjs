@@ -38,6 +38,10 @@
  *   --widths 1280,390        the widths in CSS pixels
  *   --out <folder>           where screenshots go (default: tmp/check-browser)
  *   --shots                  keep a screenshot of every page, not only of those that differ
+ *   --walk [n]               also click from / and /en to each of the first n pages they link to
+ *                            (default 12) and compare where the click lands: address, head,
+ *                            text, layout, console, requests. The router draws that page
+ *                            without a page load, which no fresh load above exercises.
  *   --details [n|all]        list what differs
  *   --json <file>            the result as JSON
  *
@@ -84,6 +88,8 @@ const outDir = opt('out', join(BASE, 'tmp', 'check-browser'));
 const detailsOpt = opt('details');
 const DETAILS = detailsOpt === null ? 0 : detailsOpt === true ? 12 : detailsOpt === 'all' ? Infinity : Number(detailsOpt);
 const jsonOut = opt('json');
+const walkOpt = opt('walk');
+const WALK = walkOpt === null ? 0 : walkOpt === true ? 12 : Number(walkOpt) || 0;
 
 for (const [label, dir] of [['candidate', candidateDir], ['baseline', baselineDir]]) {
   if (dir === null) continue;
@@ -267,10 +273,14 @@ const READ_PAGE = `(() => {
     sideways: document.documentElement.scrollWidth > window.innerWidth,
     banner: !!document.querySelector('[data-consent="accept"]'),
     ngVersion: document.querySelector('[ng-version]')?.getAttribute('ng-version') ?? '',
+    path: location.pathname,
+    links: [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'))
+      .filter((h) => h && h.startsWith('/') && !h.startsWith('//') && !h.includes('#') && !/\\.[a-z0-9]{2,5}$/i.test(h)))],
   };
 })()`;
 
-async function openPage(browser, origin, route, width) {
+/** Opens a page and reads it. With `click`, a click on the link with that href comes first, as a visitor moves on inside the app. */
+async function openPage(browser, origin, route, width, click = null) {
   const { browserContextId } = await browser.send('Target.createBrowserContext', { disposeOnDetach: true });
   const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await browser.send('Target.attachToTarget', { targetId, flatten: true });
@@ -358,6 +368,19 @@ async function openPage(browser, origin, route, width) {
   await evaluate('Promise.all([...document.images].map((img) => { img.loading = "eager"; return img.decode().catch(() => {}); })).then(() => true)').catch(() => {});
   await settle(300, 8000);
   await evaluate(FINISH).catch(() => {});
+  let clicked = null;
+  if (click) {
+    // The router takes the click, fetches the scripts of the next page and draws it: no new page load.
+    clicked = await evaluate(`(() => { const a = [...document.querySelectorAll('a[href]')].find((x) => x.getAttribute('href') === ${JSON.stringify(click)}); if (!a) return false; a.click(); return true; })()`).catch(() => false);
+    state.lastActivity = Date.now();
+    await sleep(300);
+    await settle(700, 20000);
+    await evaluate('document.fonts.ready.then(() => true)').catch(() => {});
+    await evaluate(FINISH).catch(() => {});
+    await evaluate('Promise.all([...document.images].map((img) => { img.loading = "eager"; return img.decode().catch(() => {}); })).then(() => true)').catch(() => {});
+    await settle(300, 8000);
+    await evaluate(FINISH).catch(() => {});
+  }
   const seen = await evaluate(READ_PAGE);
   const beforeConsent = [...state.external].sort();
   const scripts = [...state.scripts].sort(); // the site's own script files asked for up to here, preloads included
@@ -385,6 +408,7 @@ async function openPage(browser, origin, route, width) {
     beforeConsent,
     afterConsent,
     scripts,
+    clicked,
     picture,
     pixels: createHash('sha256').update(picture).digest('hex'),
     shot: (file) => {
@@ -529,7 +553,9 @@ const checks = {
   sideways: { label: 'Pages that scroll sideways', items: [] },
   unsettled: { label: 'Pages that never came to rest', items: [] },
   scripts: { label: 'JavaScript a page fetches before any click, compressed', items: [] },
+  walk: { label: 'A click from the home page to each page it links to first', items: [] },
 };
+let walked = 0;
 // What the site's own script files weigh, gzip at level 9 as check-release counts them.
 const weights = new Map();
 const weigh = (dir, paths) => paths.reduce((sum, path) => {
@@ -626,6 +652,49 @@ try {
       }
     }
   }
+  // The walk: every page above was loaded afresh. A visitor also moves on by a click, and
+  // then the router fetches the next page's scripts and draws it without a page load.
+  if (WALK) {
+    for (const start of ['/', '/en'].filter((r) => every.includes(r))) {
+      const probe = await openPage(browser, candidate.origin, start, widths[0]);
+      const links = probe.links.filter((h) => h !== start).slice(0, WALK);
+      await probe.close();
+      for (const href of links) {
+        for (const width of widths) {
+          const where = `${start} -> ${href} @${width}`;
+          const is = await openPage(browser, candidate.origin, start, width, href);
+          const was = baseline ? await openPage(browser, baseline.origin, start, width, href) : null;
+          totals.loads += was ? 2 : 1;
+          walked++;
+          const found = [];
+          if (!is.clicked) found.push('the link is not on the page');
+          if (was) {
+            if (was.path !== is.path) found.push(`lands on ${is.path}, was ${was.path}`);
+            if ([was.title, ...was.head].join('\n') !== [is.title, ...is.head].join('\n')) found.push(`head: ${firstDiff([was.title, ...was.head], [is.title, ...is.head])}`);
+            if (was.text !== is.text) found.push(`text: ${firstDiff(was.text.split('\n'), is.text.split('\n'))}`);
+            if (was.boxes.join('\n') !== is.boxes.join('\n')) found.push(`layout: ${was.boxes.length} elements were, ${is.boxes.length} are; ${boxDiff(was.boxes, is.boxes)}`);
+            const freshConsole = is.console.filter((l) => !was.console.includes(l));
+            if (freshConsole.length) found.push(`console, new: ${freshConsole.join(' || ').slice(0, 400)}`);
+            const freshFailed = is.failed.filter((l) => !was.failed.includes(l));
+            if (freshFailed.length) found.push(`requests that fail, new: ${freshFailed.join(', ')}`);
+          } else {
+            if (is.path === start) found.push('the click led nowhere');
+            if (is.failed.length) found.push(`requests that fail: ${is.failed.join(', ')}`);
+            const errors = is.console.filter((l) => !l.startsWith('warning'));
+            if (errors.length) found.push(`console: ${errors.join(' || ').slice(0, 400)}`);
+          }
+          if (found.length) {
+            checks.walk.items.push(`${where}  ${found.join('; ')}`);
+            is.shot(join(outDir, fileName(`${start}_to_${href}`, width, 'candidate')));
+            if (was) was.shot(join(outDir, fileName(`${start}_to_${href}`, width, 'baseline')));
+            totals.shots += was ? 2 : 1;
+          }
+          await is.close();
+          if (was) await was.close();
+        }
+      }
+    }
+  }
 } finally {
   await browser.close();
   candidate.server.close();
@@ -664,6 +733,10 @@ if (baseline) {
   const change = scriptWeight.before.length ? `average ${(((mean(scriptWeight.now) - mean(scriptWeight.before)) / mean(scriptWeight.before)) * 100).toFixed(1).replace(/^(?=\d)/, '+')} %` : 'counted';
   add('scripts', cell(scriptWeight.before, scriptWeight.homeBefore), cell(scriptWeight.now, scriptWeight.homeNow), checks.scripts.items.length ? 'note' : 'ok',
     checks.scripts.items.length ? `${change}; ${checks.scripts.items.length} views grew by over 10 %` : change);
+}
+if (WALK) {
+  add('walk', baseline ? `${walked} clicks` : '', baseline ? `${walked - checks.walk.items.length} the same` : `${walked} clicks`, checks.walk.items.length ? 'fail' : 'ok',
+    checks.walk.items.length ? `${checks.walk.items.length} ${baseline ? 'differ' : 'with a finding'}` : baseline ? 'the same' : 'no finding');
 }
 if (checks.unsettled.items.length) add('unsettled', '', checks.unsettled.items.length, 'note', 'read with care: still loading after 25 s');
 
