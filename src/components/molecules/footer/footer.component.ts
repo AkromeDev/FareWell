@@ -28,8 +28,9 @@ export class FooterComponent {
   private readonly router = inject(Router);
 
   /**
-   * Die wirkstofffreien Seiten: die Anzeigenseiten (Google: aesthetik-promotion,
-   * Instagram: lippen-promotion) und die Seiten, auf die eine eigenständige
+   * Die wirkstofffreien Seiten: die Anzeigenseiten (Google: aesthetik-promotion und
+   * die Massagen bei Nikolaj; die Instagram-Seite lippen-promotion endete am
+   * 24.12.2026) und die Seiten, auf die eine eigenständige
    * Anzeigenseite verlinkt (src/app/domain/ad-pages.ts).
    */
   get isAdLandingPage(): boolean {

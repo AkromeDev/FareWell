@@ -721,22 +721,9 @@ function localizedRoutes(lang: PageLang): Routes {
         }
       )
     },
-    {
-      path: 'promotionen/lippen-nuernberg',
-      loadComponent: () =>
-        import('../components/pages/promotions/lippen-promotion/lippen-promotion.component')
-          .then(m => m.LippenPromotionComponent),
-      data: d(
-        {
-          title: 'Lips Special: Lippen 1 ml für 180 € beim Arzt in Nürnberg | FareWell',
-          description: 'Hyaluron Lippen 1 ml für 180 € statt 249 €, ärztlich durch Dr. med. Andrea Leo. FareWell, Frauentorgraben 5, Nürnberg.'
-        },
-        {
-          title: 'Lips Special: lips 1 ml for €180 with a physician in Nuremberg | FareWell',
-          description: 'Hyaluronic acid lips 1 ml for €180 instead of €249, by Dr. med. Andrea Leo. FareWell, Frauentorgraben 5, Nuremberg.'
-        }
-      )
-    },
+    // Lips Special beendet am 24.12.2026 (JC): die frühere Anzeigenseite führt zu den
+    // Hyaluron-Preisen von Dr. Leo, im Server schon per 301 in src/_redirects.
+    { path: 'promotionen/lippen-nuernberg', redirectTo: `${prefix}/behandlungen/aesthetische-medizin#leistung-filler`, pathMatch: 'full' },
     // Ziel der Google-Anzeigen „DE - Massage Nikolaj“ (ab 01.12.2026). Nur für die Anzeige: noindex, in keinem Menü.
     {
       path: 'promotionen/massage-nikolaj-nuernberg',

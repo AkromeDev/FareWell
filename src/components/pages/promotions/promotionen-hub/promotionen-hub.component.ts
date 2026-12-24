@@ -19,10 +19,10 @@ const PAGE_PATH = '/promotionen';
  * die schlichte Kartenübersicht, so lesen Suchmaschinen und KI-Dienste ohne
  * JavaScript alle Aktionen.
  *
- * Die Anzeigenseiten /promotionen/aesthetische-medizin-nuernberg,
- * /promotionen/lippen-nuernberg und /promotionen/massage-nikolaj-nuernberg
- * stehen bewusst nicht hier: sie sind nur das Ziel der Google- bzw.
- * Instagram-Anzeigen. Die Dezember-Aktion der Massagen (DEZEMBER50) steht
+ * Die Anzeigenseiten /promotionen/aesthetische-medizin-nuernberg und
+ * /promotionen/massage-nikolaj-nuernberg stehen bewusst nicht hier: sie sind
+ * nur das Ziel der Google-Anzeigen (die Instagram-Seite
+ * /promotionen/lippen-nuernberg endete mit dem Lips Special am 24.12.2026). Die Dezember-Aktion der Massagen (DEZEMBER50) steht
  * deshalb mit dem Link zur Preisliste hier, bis 31.12.2026.
  */
 @Component({

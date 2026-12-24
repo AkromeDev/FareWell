@@ -46,9 +46,10 @@ describe('AesthetischeMedizinComponent', () => {
       expect(item.price.en).toMatch(item.fixed ? /^€\d+/ : /^from €\d+/);
     }
     const lips = items.find((item) => item.name.de === 'Lippen, 1 ml');
-    expect(lips?.price.de).toBe('180\u00a0€');
-    expect(lips?.wasPrice?.amount.de).toBe('249\u00a0€');
-    expect(lips?.detail?.de).toBe('Lips Special');
+    // Das Lips Special (180 € statt 249 €) ist am 24.12.2026 beendet (JC).
+    expect(lips?.price.de).toBe('249\u00a0€');
+    expect(lips?.wasPrice).toBeFalsy();
+    expect(lips?.detail).toBeFalsy();
     const rows = fixture.nativeElement.querySelectorAll('.menu-row .menu-price > .lang.de');
     expect(rows.length).toBe(items.length);
   });
