@@ -46,8 +46,9 @@ Thumbs.db
 .env.*
 !.env.example
 
-# Remove old GitHub Pages build folder
-/docs/
+# The old GitHub Pages build folder stays out; the notes in docs/ (*.md) are kept
+/docs/*
+!/docs/*.md
 
 # Claude Code personal settings (permission approvals etc.)
 .claude/settings.local.json

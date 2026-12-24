@@ -1,6 +1,6 @@
 # Architecture
 
-farewell.salon is the marketing website of FareWell, a beauty and laser salon in Nürnberg: Angular 20
+farewell.salon is the marketing website of FareWell, a beauty and laser salon in Nürnberg: Angular 22
 with standalone components, prerendered to static files, served by Cloudflare Pages, with Supabase
 behind a few internal staff pages.
 
