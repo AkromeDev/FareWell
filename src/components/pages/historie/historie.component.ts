@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
@@ -29,6 +29,7 @@ const HERO_ALT_EN =
   selector: 'app-historie',
   standalone: true,
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './historie.component.html',
 })
 export class HistorieComponent implements OnInit, OnDestroy {

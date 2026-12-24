@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { ScrollToDirective } from 'src/directives/scroll-to.directive';
@@ -404,6 +404,7 @@ const PRICED_GROUPS: PricedGroup[] = TREATMENT_GROUPS.map((group) => ({
   standalone: true,
   imports: [RevealOnScrollDirective, ScrollToDirective],
   templateUrl: './massage-ruslana-ivanova.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./massage-ruslana-ivanova.component.scss'],
 })
 export class MassageRuslanaIvanovaComponent implements OnInit, OnDestroy {

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ShadowOptions, DesignTokens } from 'src/models';
 import { sizeOf } from 'src/services/responsive-images';
 
@@ -8,6 +8,7 @@ import { sizeOf } from 'src/services/responsive-images';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './image-section.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./image-section.component.scss'],
 })
 export class ImageSectionComponent {

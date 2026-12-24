@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from 'src/services/language.service';
 
 declare global {
@@ -11,6 +11,7 @@ declare global {
   selector: 'app-booking-cta',
   standalone: true,
   templateUrl: './booking-cta.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./booking-cta.scss']
 })
 export class BookingCtaComponent {

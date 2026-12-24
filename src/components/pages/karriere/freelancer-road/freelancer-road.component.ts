@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import {
@@ -29,6 +29,7 @@ const ORIGIN = 'https://farewell.salon';
   selector: 'app-freelancer-road',
   imports: [...GUIDE_COMPONENTS, ...KARRIERE_COMPONENTS, RevealOnScrollDirective, RouterLink],
   templateUrl: './freelancer-road.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./freelancer-road.shared.scss'],
 })
 export class FreelancerRoadComponent implements OnInit, OnDestroy {

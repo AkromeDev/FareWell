@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AnalyticsService } from 'src/services/analytics.service';
 import { LanguageService } from 'src/services/language.service';
@@ -30,6 +30,7 @@ const PAGE_PATH = '/promotionen';
   standalone: true,
   imports: [RouterLink, PromoBuehneComponent],
   templateUrl: './promotionen-hub.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../promotion-page.scss'],
 })
 export class PromotionenHubComponent implements OnInit, OnDestroy {

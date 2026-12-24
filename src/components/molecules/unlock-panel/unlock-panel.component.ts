@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, input, output, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, input, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { QsIconComponent } from 'src/components/atoms/qs-icon/qs-icon.component';
 
 export type UnlockLang = 'de' | 'uk';
@@ -53,6 +53,7 @@ const WORDS: Record<UnlockLang, LockWords> = {
   selector: 'app-unlock-panel',
   imports: [QsIconComponent],
   templateUrl: './unlock-panel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './unlock-panel.component.scss',
 })
 export class UnlockPanelComponent {

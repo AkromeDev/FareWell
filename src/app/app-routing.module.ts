@@ -983,7 +983,11 @@ const routes: Routes = [
       // an den Seitenanfang. Offset entspricht dem festen Header (vgl.
       // scroll-padding-top/-margin-top im CSS).
       anchorScrolling: 'enabled',
-      scrollOffset: [0, 96]
+      scrollOffset: [0, 96],
+      // Angular 22 dreht den Standard auf 'always' (jede Route erbt alle
+      // Parameter und Daten ihrer Eltern). 'emptyOnly' ist das Verhalten bis
+      // Angular 21 und bleibt, bis jemand das bewusst ändert.
+      paramsInheritanceStrategy: 'emptyOnly'
     })
   ],
   exports: [RouterModule]

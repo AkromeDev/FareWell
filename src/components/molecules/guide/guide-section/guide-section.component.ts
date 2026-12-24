@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 
 /**
@@ -10,6 +10,7 @@ import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
   selector: 'app-guide-section',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section class="gd-section" [attr.id]="sectionId || null">
       <div class="gd-sec-head" appReveal>

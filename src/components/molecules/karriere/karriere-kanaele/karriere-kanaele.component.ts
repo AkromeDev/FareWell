@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import {
   GuideNoteComponent,
@@ -152,6 +152,7 @@ import {
       </div>
     </app-guide-section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       /* Fünf Spalten, davon eine mit Fließtext: Unter ~640px zerfällt der Satz

@@ -1,5 +1,5 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, OnInit, HostListener, ElementRef, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, HostListener, ElementRef, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { GuideLangToggleComponent } from 'src/components/molecules/guide/guide-lang-toggle/guide-lang-toggle.component';
@@ -24,6 +24,7 @@ type TreatmentCard = {
   standalone: true,
   imports: [CommonModule, RouterModule, GuideLangToggleComponent],
   templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {

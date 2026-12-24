@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 
 /**
@@ -14,6 +14,7 @@ import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
   selector: 'app-guide-steps',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ol class="gd-steps" appReveal>
       <ng-content />

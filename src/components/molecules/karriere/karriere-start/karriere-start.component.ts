@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { GuideSectionComponent } from 'src/components/molecules/guide';
 import { LanguageService } from 'src/services/language.service';
@@ -17,6 +17,7 @@ interface StartStep {
   selector: 'app-karriere-start',
   standalone: true,
   imports: [GuideSectionComponent, RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-guide-section [index]="index" [heading]="heading" [sectionId]="sectionId">
       <p class="gd-lead-p gd-read" appReveal>{{ lead }}</p>

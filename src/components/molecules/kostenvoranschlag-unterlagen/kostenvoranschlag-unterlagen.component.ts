@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
 import {
@@ -44,6 +44,7 @@ export type UnterlagenTrack = 'trans' | 'hormonell';
     GuideNoteComponent,
     RevealOnScrollDirective,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './kostenvoranschlag-unterlagen.component.html',
 })
 export class KostenvoranschlagUnterlagenComponent {

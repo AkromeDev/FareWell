@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TitleComponent } from '../title/title.component';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -8,6 +8,7 @@ import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
     standalone: true,
     imports: [CommonModule, TitleComponent, RevealOnScrollDirective],
     templateUrl: './parallax.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./parallax.component.scss']
 })
 export class ParallaxComponent implements OnInit {

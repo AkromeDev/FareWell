@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -34,6 +34,7 @@ const ORIGIN = 'https://farewell.salon';
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink, RoadChecklistComponent],
   providers: [{ provide: ROAD, useValue: FREELANCER_ROAD }, RoadStateService],
   templateUrl: './freelancer-road-schritte.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./freelancer-road.shared.scss'],
 })
 export class FreelancerRoadSchritteComponent implements OnInit, OnDestroy {

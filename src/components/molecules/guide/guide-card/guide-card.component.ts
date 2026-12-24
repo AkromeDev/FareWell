@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 
 /**
@@ -13,6 +13,7 @@ import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
   selector: 'app-guide-card',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <article class="gd-card" appReveal [revealDelay]="revealDelay">
       <h3>

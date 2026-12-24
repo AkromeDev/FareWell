@@ -5,7 +5,7 @@ import {
   drLeoPracticeNode,
 } from 'src/app/domain/entities';
 import { DR_LEO_SITE } from 'src/app/domain/partner-sites';
-import { Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -324,6 +324,7 @@ function fmt(ym: YearMonth): string {
   standalone: true,
   imports: [RevealOnScrollDirective, ScrollToDirective, RouterLink],
   templateUrl: './aesthetische-medizin.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./aesthetische-medizin.component.scss'],
 })
 export class AesthetischeMedizinComponent implements OnInit, OnDestroy {

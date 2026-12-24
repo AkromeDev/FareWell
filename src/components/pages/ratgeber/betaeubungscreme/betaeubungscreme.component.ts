@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { SeoService } from 'src/services/seo.service';
@@ -39,6 +39,7 @@ interface FaqJsonLdEntry {
   selector: 'app-betaeubungscreme',
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
   templateUrl: './betaeubungscreme.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .bc-video {

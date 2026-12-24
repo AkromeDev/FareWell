@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ParagraphOptions } from 'src/models';
 
@@ -7,6 +7,7 @@ import { ParagraphOptions } from 'src/models';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './paragraph.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./paragraph.component.scss']
 })
 export class ParagraphComponent implements OnInit {

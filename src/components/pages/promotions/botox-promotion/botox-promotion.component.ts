@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LanguageService } from 'src/services/language.service';
 import { SeoService } from 'src/services/seo.service';
@@ -170,6 +170,7 @@ const MAPS_URL = 'https://g.co/kgs/ycCwT2s';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './botox-promotion.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../promotion-page.scss', './botox-page.scss'],
 })
 export class BotoxPromotionComponent implements OnInit, OnDestroy {

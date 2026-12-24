@@ -6,6 +6,7 @@ import {
   ViewChild,
   inject,
   signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -33,6 +34,7 @@ import { RoadStateService } from './road-state.service';
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective],
   templateUrl: './road-checklist.component.html',
   styleUrls: ['./freelancer-road.shared.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [':host { display: block; }'],
 })
 export class RoadChecklistComponent implements OnDestroy {

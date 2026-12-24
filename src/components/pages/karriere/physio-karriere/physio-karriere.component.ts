@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import {
@@ -50,6 +50,7 @@ const PAGE_PATH = '/karriere/physiotherapeut-nuernberg';
     RevealOnScrollDirective,
     RouterLink,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './physio-karriere.component.html',
 })
 export class PhysioKarriereComponent extends KarriereDetailPage {

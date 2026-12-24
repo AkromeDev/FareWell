@@ -22,7 +22,7 @@ import {
   sessionWhen,
   upcomingSessions,
 } from 'src/app/domain/level44';
-import { Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -547,6 +547,7 @@ const FAQ: FaqEntry[] = [
   standalone: true,
   imports: [RevealOnScrollDirective, ScrollToDirective, RouterLink],
   templateUrl: './level-44.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./level-44.component.scss'],
 })
 export class Level44Component implements OnInit, OnDestroy {

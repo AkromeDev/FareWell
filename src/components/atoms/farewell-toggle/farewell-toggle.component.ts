@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 
 export type FarewellToggleOption = {
   label: string;
@@ -11,6 +11,7 @@ export type FarewellToggleOption = {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './farewell-toggle.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./farewell-toggle.component.scss'],
 })
 export class FarewellToggleComponent {

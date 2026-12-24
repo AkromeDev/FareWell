@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, inject } from '@angular/core';
+import { Component, Input, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 
@@ -15,6 +15,7 @@ import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
   selector: 'app-guide-offer',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       class="gd-offer"

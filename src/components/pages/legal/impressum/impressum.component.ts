@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { SeoService } from 'src/services/seo.service';
 
 @Component({
@@ -6,6 +6,7 @@ import { SeoService } from 'src/services/seo.service';
   selector: 'app-impressum',
   imports: [],
   templateUrl: './impressum.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './impressum.component.scss'
 })
 export class ImpressumComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { sizeOf } from 'src/services/responsive-images';
 
@@ -18,6 +18,7 @@ export interface GuideGalleryItem {
   selector: 'app-guide-gallery',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="gd-gallery" [style.--gd-gallery-min]="minWidth" appReveal>
       @for (item of items; track item.src) {

@@ -6,6 +6,7 @@ import {
   OnDestroy,
   PLATFORM_ID,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -17,6 +18,7 @@ import { isPlatformBrowser } from '@angular/common';
 @Component({
   selector: 'app-guide-top-button',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <button
       type="button"

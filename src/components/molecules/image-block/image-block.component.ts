@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, HostListener, ElementRef } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener, ElementRef, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { DesignTokens } from 'src/models';
@@ -9,6 +9,7 @@ import { sizeOf } from 'src/services/responsive-images';
   standalone: true,
   imports: [CommonModule, RevealOnScrollDirective],
   templateUrl: './image-block.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./image-block.component.scss']
 })
 export class ImageBlockComponent {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
@@ -34,6 +34,7 @@ interface FaqEntry {
   selector: 'app-microneedling',
   standalone: true,
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './microneedling.html',
 })
 export class MicroneedlingComponent implements OnInit, OnDestroy {

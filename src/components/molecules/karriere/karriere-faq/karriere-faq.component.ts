@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { FaqItemComponent, GuideSectionComponent } from 'src/components/molecules/guide';
 import { LanguageService } from 'src/services/language.service';
@@ -16,6 +16,7 @@ import { KarriereFaqEntry } from 'src/components/pages/karriere/shared/karriere-
   selector: 'app-karriere-faq',
   standalone: true,
   imports: [GuideSectionComponent, FaqItemComponent, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-guide-section [index]="index" [heading]="heading" [sectionId]="sectionId">
       @for (entry of entries; track entry.question; let first = $first) {

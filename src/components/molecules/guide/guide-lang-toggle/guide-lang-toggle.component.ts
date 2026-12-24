@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, HostListener, Input, Output, inject } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Lang, LanguageService } from 'src/services/language.service';
 
@@ -23,6 +23,7 @@ interface MoreLang {
 @Component({
   selector: 'app-guide-lang-toggle',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="lang-switch">
       <div class="gd-lang-switch" role="group" aria-label="Sprache / Language / Мова / Dil">

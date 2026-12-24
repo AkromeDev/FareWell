@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { DesignTokens } from 'src/models';
@@ -14,6 +14,7 @@ declare global {
   standalone: true,
   imports: [CommonModule, RouterModule],
   templateUrl: './button.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./button.component.scss']
 })
 export class ButtonComponent implements OnInit {
