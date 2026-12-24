@@ -38,6 +38,15 @@ module.exports = function (config) {
     logLevel: config.LOG_INFO,
     autoWatch: true,
     browsers: ['Chrome'],
+    // For a run without a window, by a person or an assistant:
+    //   CHROME_BIN="<a Chrome for Testing>" npx ng test --watch=false --browsers=ChromeHeadlessNoKeychain
+    // The two keychain flags keep macOS from asking for the login keychain.
+    customLaunchers: {
+      ChromeHeadlessNoKeychain: {
+        base: 'ChromeHeadless',
+        flags: ['--use-mock-keychain', '--password-store=basic', '--no-first-run']
+      }
+    },
     singleRun: false,
     restartOnFileChange: true
   });
