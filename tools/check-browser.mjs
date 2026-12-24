@@ -525,6 +525,7 @@ const checks = {
 const totals = { loads: 0, pixelNoise: 0, pixelNoiseLargest: 0, consoleBefore: 0, consoleNow: 0, failedBefore: 0, failedNow: 0, sidewaysBefore: 0, sidewaysNow: 0, shots: 0 };
 const seenExternal = { before: new Set(), now: new Set(), consentBefore: new Set(), consentNow: new Set() };
 let version = { baseline: '', candidate: '' };
+let done = 0;
 
 try {
   for (const route of routes) {
@@ -594,6 +595,11 @@ try {
       }
       await is.close();
       if (was) await was.close();
+      // A long run says where it is, on stderr, so the table on stdout stays clean.
+      done++;
+      if (routes.length * widths.length > 60 && done % 20 === 0) {
+        process.stderr.write(`check-browser: ${done} of ${routes.length * widths.length} views, ${Math.round((Date.now() - started) / 1000)} s\n`);
+      }
     }
   }
 } finally {
