@@ -31,8 +31,13 @@
  *   - the inline scripts (consent, Google tag, Tag Manager, Meta Pixel) and every
  *     address of another host the page names;
  *   - every internal link, fragment and asset: it leads to a built file or a redirect;
- *   - the compressed size of the JavaScript, the CSS and the HTML it loads,
- *     against the budgets (200 KB JavaScript, 40 KB HTML).
+ *   - the compressed size of the JavaScript it names (its scripts and preloads;
+ *     Angular lists ten preloads at most, so what a browser really fetches is
+ *     counted by check-browser), of its CSS files and of its HTML, against the
+ *     budgets (200 KB JavaScript, 40 KB HTML);
+ *   - the critical CSS the build copied into it: no rule or value may change on a
+ *     page whose markup did not, and a page in English, Ukrainian or Turkish gets
+ *     as much of it as the same page in German.
  * And once per build:
  *   - sitemap.xml, robots.txt, llms.txt, _headers, _redirects, security.txt and
  *     every other file that is not a hashed bundle: byte for byte;
@@ -50,11 +55,19 @@
  *   - the order of attributes in a tag, the order of class names, spaces inside
  *     a style attribute, and white space between tags;
  *   - comments (Angular's empty <!----> anchors and the notes of index.html);
- *     text that such a comment splits in two is read as one text.
+ *     text that such a comment splits in two is read as one text;
+ *   - two ways to write one tree: inside an svg "<path/>" and "<path></path>",
+ *     and a paragraph that holds a block ("<p><section>…</section></p>"), which
+ *     a browser reads as "<p></p><section>…</section><p></p>".
  * Text is never normalised beyond white space: a changed letter always shows.
- * Inline CSS (the critical CSS the build copies into each page) is compared
- * as its own row, because which rules are copied belongs to the build tool.
- * The row is a note, and it says whether more than white space changed.
+ * The plumbing of the build is kept out of the markup row and has rows of its
+ * own, each with what changed:
+ *   - inline CSS (the critical CSS the build copies into each page): white
+ *     space, an @charset line and the seam between neighbouring media queries
+ *     are a note, a rule or a value that changed on an unchanged page fails;
+ *   - how a page switches its full stylesheet on (an onload attribute up to
+ *     Angular 21, a data attribute and one fixed script from Angular 22);
+ *   - which script files a page preloads (link rel="modulepreload").
  *
  * Exit code 1 when a row fails. Node standard library only.
  */
@@ -136,13 +149,19 @@ const squash = (s) => s.replace(/[ \t\n\r\f\v]+/g, ' ').trim();
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const RAW = new Set(['script', 'style']);
+const FOREIGN = new Set(['svg', 'math']);
 const isSpace = (c) => c === 32 || c === 10 || c === 9 || c === 13 || c === 12;
 
-/** A small tokenizer for the HTML Angular writes: tags with quoted attributes, comments, raw script and style. */
+/**
+ * A small tokenizer for the HTML Angular writes: tags with quoted attributes, comments, raw script and style.
+ * Inside an svg or math element "<path/>" and "<path></path>" are the same element (Angular 22 writes the
+ * second form where Angular 20 wrote the first), so both come out as an opening and a closing tag.
+ */
 function tokenize(html) {
   const out = [];
   const n = html.length;
   let i = 0;
+  let foreign = 0; // depth inside svg or math
   while (i < n) {
     const lt = html.indexOf('<', i);
     if (lt === -1) {
@@ -174,6 +193,7 @@ function tokenize(html) {
       continue;
     }
     const attrs = [];
+    let selfClosing = false;
     for (;;) {
       while (j < n && isSpace(html.charCodeAt(j))) j++;
       if (j >= n) break;
@@ -182,6 +202,7 @@ function tokenize(html) {
         break;
       }
       if (html[j] === '/') {
+        selfClosing = html[j + 1] === '>';
         j++;
         continue;
       }
@@ -207,12 +228,18 @@ function tokenize(html) {
       if (attrName) attrs.push([attrName, decode(value)]);
     }
     if (closing) {
+      if (FOREIGN.has(name) && foreign > 0) foreign--;
       out.push({ t: 'close', name });
       i = j;
       continue;
     }
     out.push({ t: 'open', name, attrs });
     i = j;
+    if (selfClosing && (foreign > 0 || FOREIGN.has(name))) {
+      out.push({ t: 'close', name });
+      continue;
+    }
+    if (FOREIGN.has(name)) foreign++;
     if (RAW.has(name)) {
       const re = new RegExp(`</${name}\\s*>`, 'gi');
       re.lastIndex = i;
@@ -225,11 +252,107 @@ function tokenize(html) {
   return out;
 }
 
+/**
+ * A paragraph cannot hold a block. A browser reading "<p><section>…</section></p>" ends the
+ * paragraph where the section starts, and the "</p>" left over makes an empty paragraph: the
+ * same tree as "<p></p><section>…</section><p></p>". Angular 20 wrote the second form (its
+ * build read the page and wrote it again), Angular 22 writes the first, as the template has
+ * it. Both are brought to the form the browser builds, for a paragraph that is the direct
+ * parent; any other nesting is left alone and compared as written.
+ */
+const ENDS_PARAGRAPH = new Set(['address', 'article', 'aside', 'blockquote', 'center', 'details', 'dialog', 'dir', 'div', 'dl', 'fieldset', 'figcaption',
+  'figure', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hgroup', 'hr', 'main', 'menu', 'nav', 'ol', 'p', 'pre', 'search', 'section',
+  'summary', 'table', 'ul']);
+function asTheBrowserNests(tokens) {
+  const out = [];
+  const open = [];
+  for (const token of tokens) {
+    if (token.t === 'open') {
+      if (ENDS_PARAGRAPH.has(token.name) && open[open.length - 1] === 'p') {
+        out.push({ t: 'close', name: 'p' });
+        open.pop();
+      }
+      if (!VOID.has(token.name)) open.push(token.name);
+    } else if (token.t === 'close') {
+      const at = open.lastIndexOf(token.name);
+      if (at >= 0) open.splice(at);
+      else if (token.name === 'p') out.push({ t: 'open', name: 'p', attrs: [] });
+    }
+    out.push(token);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------- noise
 
 const NOISE_ATTR = [/^_ngcontent-/, /^_nghost-/, /^ng-version$/, /^ng-server-context$/, /^ngh$/, /^ng-reflect-/, /^data-beasties-container$/];
-const HASHED = /\b(main|polyfills|chunk|styles|scripts)-[A-Z0-9]{8}\.(js|css)\b/g;
-const isHashedBundle = (rel) => /^(main|polyfills|chunk|styles|scripts)-[A-Z0-9]{8}\.(js|css)$/.test(rel);
+// Angular 20 and 21 write the hash in capitals and digits, Angular 22 in base64url (a to z, A to Z, digits, - and _).
+const HASHED = /\b(main|polyfills|chunk|styles|scripts)-[A-Za-z0-9_-]{8}\.(js|css)\b/g;
+const isHashedBundle = (rel) => /^(main|polyfills|chunk|styles|scripts)-[A-Za-z0-9_-]{8}\.(js|css)$/.test(rel);
+
+// The plumbing of the build: how a page switches its full stylesheet on. Up to Angular 21 an
+// onload attribute on the link, from Angular 22 a data attribute and this one script at the end
+// of the page. Only these exact texts are recognised; anything else stays an inline script.
+const STYLE_SWITCH_ONLOAD = "this.media='all'";
+const STYLE_SWITCH_SCRIPT = "document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})";
+
+/**
+ * A style sheet text with everything taken out that changes no rule: white space, an @charset
+ * line (it means nothing inside a style element) and the seam between two neighbouring blocks
+ * of the same at-rule (@media (x){a}@media (x){b} is @media (x){a b}).
+ */
+function cssCore(css) {
+  const text = css.replace(/\s+/g, '');
+  const parse = (from, depth) => {
+    const out = [];
+    let i = from;
+    let start = from;
+    while (i < text.length) {
+      const c = text[i];
+      if (c === '"' || c === "'") {
+        i++;
+        while (i < text.length && text[i] !== c) i += text[i] === '\\' ? 2 : 1;
+        i++;
+      } else if (c === ';' && text[start] === '@') {
+        const statement = text.slice(start, i + 1);
+        if (!/^@charset/i.test(statement)) out.push({ prelude: statement, body: null });
+        i++;
+        start = i;
+      } else if (c === '{') {
+        const prelude = text.slice(start, i);
+        if (/^@(media|supports|layer|container|document)/i.test(prelude)) {
+          const inner = parse(i + 1, depth + 1);
+          out.push({ prelude, body: inner.out });
+          i = inner.end + 1;
+        } else {
+          let level = 1;
+          let j = i + 1;
+          while (j < text.length && level > 0) {
+            if (text[j] === '{') level++;
+            else if (text[j] === '}') level--;
+            j++;
+          }
+          out.push({ prelude, body: text.slice(i + 1, j - 1) });
+          i = j;
+        }
+        start = i;
+      } else if (c === '}' && depth > 0) {
+        return { out, end: i };
+      } else i++;
+    }
+    return { out, end: i };
+  };
+  const write = (rules) => {
+    const merged = [];
+    for (const rule of rules) {
+      const before = merged[merged.length - 1];
+      if (before && Array.isArray(rule.body) && Array.isArray(before.body) && before.prelude === rule.prelude) before.body = [...before.body, ...rule.body];
+      else merged.push({ ...rule });
+    }
+    return merged.map((r) => (r.body === null ? r.prelude : `${r.prelude}{${Array.isArray(r.body) ? write(r.body) : r.body.replace(/;$/, '')}}`)).join('');
+  };
+  return write(parse(0, 0).out);
+}
 
 function normaliseValue(name, value) {
   let v = value.replace(HASHED, '$1-HASH.$2');
@@ -282,7 +405,7 @@ const languageOf = (route) => {
 
 function readPage(root, file) {
   const html = readFileSync(file, 'utf8');
-  const tokens = tokenize(html);
+  const tokens = asTheBrowserNests(tokenize(html));
   const page = {
     route: routeOf(root, file),
     htmlGz: gzipSync(html, { level: 9 }).length,
@@ -296,6 +419,7 @@ function readPage(root, file) {
     jsonldErrors: [],
     inlineScripts: [],
     inlineCss: [],
+    criticalCss: 0, // characters of the build tool's critical CSS (the style blocks that are not a component's)
     refs: [],
     ids: new Set(),
     text: '',
@@ -303,6 +427,8 @@ function readPage(root, file) {
     sig: [],
     scripts: new Set(),
     styles: new Set(),
+    preloads: 0,
+    styleSwitch: 'none',
     external: new Set(),
     redirect: false,
   };
@@ -328,6 +454,7 @@ function readPage(root, file) {
   };
 
   // Text that a comment splits in two (Angular's <!----> anchors) is one text for a reader.
+  let skipClose = null; // the end tag of a plumbing element that is left out of the markup
   let pendingText = '';
   const flushText = () => {
     const squashed = squash(pendingText);
@@ -351,6 +478,7 @@ function readPage(root, file) {
       const type = last && last.name === 'script' ? get(last.attrs, 'type') : null;
       if (token.name === 'style') {
         page.inlineCss.push(normaliseCss(token.v));
+        if (last && last.name === 'style' && get(last.attrs, 'ng-app-id') === null) page.criticalCss += token.v.replace(/\s+/g, '').length;
         page.sig.push('#style');
         for (const m of token.v.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)) addRef('css url', m[1], 'style');
       } else if (type === 'application/ld+json') {
@@ -362,6 +490,10 @@ function readPage(root, file) {
           page.jsonldErrors.push(error.message);
           page.sig.push('#json-ld that does not parse');
         }
+      } else if (token.v.trim() === STYLE_SWITCH_SCRIPT && page.sig[page.sig.length - 1] === '<script>') {
+        page.sig.pop();
+        skipClose = 'script';
+        page.styleSwitch = 'a data attribute and one script at the end of the page';
       } else if (squash(token.v)) {
         const body = squash(token.v).replace(HASHED, '$1-HASH.$2');
         page.inlineScripts.push(body);
@@ -372,6 +504,10 @@ function readPage(root, file) {
     }
 
     if (token.t === 'close') {
+      if (skipClose === token.name) {
+        skipClose = null;
+        continue;
+      }
       if (token.name === 'head') inHead = false;
       if (token.name === 'title') inTitle = false;
       page.sig.push(`</${token.name}>`);
@@ -392,11 +528,22 @@ function readPage(root, file) {
     if (name === 'title') inTitle = true;
     if (BLOCK.has(name)) buffer += BREAK;
 
+    const linkRel = name === 'link' ? (a('rel') ?? '').toLowerCase() : '';
+    const plumbing = [];
+    if (linkRel === 'stylesheet') {
+      if (a('onload') === STYLE_SWITCH_ONLOAD) {
+        plumbing.push('onload');
+        page.styleSwitch = 'an onload attribute on the link';
+      }
+      if (a('data-beasties-media') !== null) plumbing.push('data-beasties-media');
+    }
     const kept = attrs
-      .filter(([n]) => !NOISE_ATTR.some((re) => re.test(n)))
+      .filter(([n]) => !NOISE_ATTR.some((re) => re.test(n)) && !plumbing.includes(n))
       .map(([n, v]) => [n, normaliseValue(n, v)])
       .sort((x, y) => (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0));
-    page.sig.push(`<${name}${kept.map(([n, v]) => (v === '' ? ` ${n}` : ` ${n}="${v}"`)).join('')}>`);
+    // Which script files a page preloads is the build's cut of the bundles: counted in its own row.
+    if (linkRel === 'modulepreload') page.preloads++;
+    else page.sig.push(`<${name}${kept.map(([n, v]) => (v === '' ? ` ${n}` : ` ${n}="${v}"`)).join('')}>`);
 
     const id = a('id');
     if (id) page.ids.add(id);
@@ -693,22 +840,45 @@ if (baseline) {
   comparePages('inline-scripts', 'Inline scripts (consent, Google tag, Tag Manager, Pixel)', (p) => p.inlineScripts);
   comparePages('third-parties', 'Other hosts a page names', (p) => [...p.external].sort());
   {
-    // Which rules the build copies into a page, and how tightly it writes them, belongs to the
-    // build tool: a note, never a failure. The note says whether more than white space changed.
+    // How tightly the build writes the rules it copies into a page belongs to the build tool: a
+    // note. A rule or a value that differs on a page whose markup did not change is a finding:
+    // the page asks for the same rules as before and got others.
     const tight = (blocks) => blocks.join('').replace(/\s+/g, '');
+    const core = (blocks) => blocks.map(cssCore).join('\n');
     const details = [];
-    let beyond = 0;
+    const count = { space: 0, seams: 0, rules: 0, unasked: 0 };
     for (const route of shared) {
       const a = baseline.pages.get(route).inlineCss;
       const b = candidate.pages.get(route).inlineCss;
       if (a.length === b.length && a.every((x, i) => x === b[i])) continue;
-      const spaceOnly = tight(a) === tight(b);
-      if (!spaceOnly) beyond++;
-      details.push(`${route}  was ${a.join('').length} characters in ${a.length} blocks, is ${b.join('').length} in ${b.length}${spaceOnly ? ', white space only' : ', rules or values differ'}`);
+      const kind = tight(a) === tight(b) ? 'space' : a.length === b.length && core(a) === core(b) ? 'seams' : 'rules';
+      count[kind]++;
+      const sameMarkup = baseline.pages.get(route).sig.join('\n') === candidate.pages.get(route).sig.join('\n');
+      if (kind === 'rules' && sameMarkup) count.unasked++;
+      const words = { space: 'white space only', seams: 'white space, an @charset line or merged neighbouring media queries, no rule or value',
+        rules: `RULES OR VALUES DIFFER${sameMarkup ? ', and the markup is the same' : ' (so does the markup)'}` }[kind];
+      details.push(`${route}  was ${a.join('').length} characters in ${a.length} blocks, is ${b.join('').length} in ${b.length}: ${words}`);
     }
-    details.sort((x, y) => Number(y.endsWith('rules or values differ')) - Number(x.endsWith('rules or values differ')));
-    row('inline-css', 'Inline CSS (critical CSS of the build tool)', `${shared.length} pages`, `${shared.length - details.length} the same`, details.length ? 'note' : 'ok',
-      !details.length ? 'the same' : beyond ? `${details.length} differ, ${beyond} beyond white space` : `${details.length} differ, in white space only`, details);
+    details.sort((x, y) => Number(y.includes('DIFFER')) - Number(x.includes('DIFFER')));
+    row('inline-css', 'Inline CSS (critical CSS of the build tool)', `${shared.length} pages`, `${shared.length - details.length} the same`,
+      count.unasked ? 'fail' : details.length ? 'note' : 'ok',
+      !details.length ? 'the same' : count.rules ? `${details.length} differ, ${count.rules} in rules or values` : `${details.length} differ, none in a rule or value`, details);
+  }
+  {
+    // The plumbing of the build, each in its own row so that the markup row speaks of content only.
+    const kinds = (build) => {
+      const tally = new Map();
+      for (const route of shared) tally.set(build.pages.get(route).styleSwitch, (tally.get(build.pages.get(route).styleSwitch) ?? 0) + 1);
+      return [...tally].sort((x, y) => y[1] - x[1]).map(([k, n]) => `${n}: ${k}`).join('; ');
+    };
+    const changed = shared.filter((r) => baseline.pages.get(r).styleSwitch !== candidate.pages.get(r).styleSwitch);
+    row('style-switch', 'How a page switches its full stylesheet on', `${shared.length} pages`, `${shared.length - changed.length} the same`, changed.length ? 'note' : 'ok',
+      changed.length ? `${changed.length} changed` : 'the same', changed.length ? [`was  ${kinds(baseline)}`, `is   ${kinds(candidate)}`] : []);
+    const total = (build) => shared.reduce((sum, r) => sum + build.pages.get(r).preloads, 0);
+    const differ = shared.filter((r) => baseline.pages.get(r).preloads !== candidate.pages.get(r).preloads);
+    row('preloads', 'Script files the pages preload (modulepreload)', total(baseline), total(candidate), differ.length ? 'note' : 'ok',
+      differ.length ? `${differ.length} pages differ, the weight is in the JavaScript row` : 'the same',
+      differ.map((r) => `${r}  was ${baseline.pages.get(r).preloads}, is ${candidate.pages.get(r).preloads}`));
   }
 }
 
@@ -732,6 +902,27 @@ if (baseline) {
     : total(now) ? `${total(now)} lead nowhere` : 'none';
   row('links', 'Links, assets and fragments that lead nowhere', before ? total(before) : '', total(now), level, result,
     baseline ? [...fresh.map((x) => `new: ${x}`), ...old.map((x) => `before too: ${x}`)] : [...now].flatMap(([r, l]) => l.map((x) => `${r}  ${x}`)));
+}
+
+// The critical CSS of a page next to the same page in German. The pages of one route share
+// their markup, so the build copies nearly the same rules into each (within 2 % on this site).
+// A language whose pages get far less has lost its rules: on Angular 22.3 that was Turkish,
+// because the build tool's page scanner miscounts behind a capital "İ" (docs/angular-upgrade.md).
+{
+  const details = [];
+  let compared = 0;
+  for (const page of candidate.pages.values()) {
+    const m = /^\/(en|uk|tr)(\/.*)?$/.exec(page.route);
+    if (!m || page.redirect) continue;
+    const german = candidate.pages.get(m[2] ?? '/');
+    if (!german || german.redirect || !german.criticalCss) continue;
+    compared++;
+    if (page.criticalCss < german.criticalCss * 0.9) {
+      details.push(`${page.route}  ${page.criticalCss} characters, ${german.route} has ${german.criticalCss} (${Math.round((page.criticalCss / german.criticalCss) * 100)} %)`);
+    }
+  }
+  row('critical-css', 'Critical CSS of a page next to its German version', '', `${compared} pages`, details.length ? 'fail' : 'ok',
+    details.length ? `${details.length} pages got under 90 % of it` : 'all within 10 %', details.sort());
 }
 
 // Files, byte for byte.
@@ -865,7 +1056,7 @@ if (baseline) {
     const result = budget
       ? newlyOver.length ? `${newlyOver.length} pages ${before ? 'newly ' : ''}over ${kb(budget)}` : overNow.length ? `${overNow.length} pages over ${kb(budget)}, as before` : `all under ${kb(budget)}`
       : grew.length ? `${grew.length} pages grew by over 10 %` : 'no budget';
-    row(`size-${key}`, `${label} a page loads, compressed`, before ? cell(before) : '', cell(now), level, result + (budget && grew.length ? `; ${grew.length} grew by over 10 %` : ''),
+    row(`size-${key}`, key === 'js' ? 'JavaScript a page names (scripts and preloads), compressed' : `${label} a page loads, compressed`, before ? cell(before) : '', cell(now), level, result + (budget && grew.length ? `; ${grew.length} grew by over 10 %` : ''),
       [...newlyOver.map((l) => `${before ? 'newly ' : ''}over the budget: ${l}`), ...overNow.filter((l) => !newlyOver.includes(l)).map((l) => `over the budget before too: ${l}`),
         ...grew.map(([route, s]) => `grew: ${route}  ${kb(before.get(route)[key])} to ${kb(s[key])}`), `largest: ${max(now, key).route}  ${kb(max(now, key).value)}`]);
   }

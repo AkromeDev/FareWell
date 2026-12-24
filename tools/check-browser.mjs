@@ -23,7 +23,10 @@
  *   - requests to this site that fail (a missing image, a script that is gone);
  *   - which addresses of other hosts the page asks for before any consent, and
  *     after "accept all" on the pages that show the cookie banner;
- *   - whether the page scrolls sideways at phone width.
+ *   - whether the page scrolls sideways at phone width;
+ *   - what the site's own script files weigh that the page fetched before any
+ *     click (compressed as check-release counts them): the true weight of a
+ *     page, since a file names only some of its scripts.
  *
  * Requests to other hosts are recorded and then blocked, so no statistics are
  * sent and Google, Meta and Cloudflare see nothing of a test run.
@@ -52,7 +55,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, statSync
 import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { extname, join, relative } from 'node:path';
-import { inflateSync } from 'node:zlib';
+import { gzipSync, inflateSync } from 'node:zlib';
 
 const BASE = join(import.meta.dirname, '..');
 
@@ -272,7 +275,7 @@ async function openPage(browser, origin, route, width) {
   const { targetId } = await browser.send('Target.createTarget', { url: 'about:blank', browserContextId });
   const { sessionId } = await browser.send('Target.attachToTarget', { targetId, flatten: true });
   const send = (method, params) => browser.send(method, params, sessionId);
-  const state = { consoleLines: [], failed: [], external: new Set(), inFlight: new Set(), lastActivity: Date.now(), loaded: false, blocked: 0 };
+  const state = { consoleLines: [], failed: [], external: new Set(), scripts: new Set(), inFlight: new Set(), lastActivity: Date.now(), loaded: false, blocked: 0 };
   const tidy = (text) => String(text).split(origin).join('SITE').replace(/\b(main|polyfills|chunk|styles|scripts)-[A-Z0-9]{8}\.(js|css)\b/g, '$1-HASH.$2');
 
   browser.listeners.set(sessionId, (method, params) => {
@@ -293,6 +296,8 @@ async function openPage(browser, origin, route, width) {
       }
     } else if (method === 'Network.requestWillBeSent') {
       state.inFlight.add(params.requestId);
+      const url = params.request.url;
+      if (url.startsWith(origin) && /\.m?js$/.test(url.split(/[?#]/)[0])) state.scripts.add(decodeURIComponent(new URL(url).pathname));
     } else if (method === 'Network.loadingFinished') {
       state.inFlight.delete(params.requestId);
     } else if (method === 'Network.loadingFailed') {
@@ -355,6 +360,7 @@ async function openPage(browser, origin, route, width) {
   await evaluate(FINISH).catch(() => {});
   const seen = await evaluate(READ_PAGE);
   const beforeConsent = [...state.external].sort();
+  const scripts = [...state.scripts].sort(); // the site's own script files asked for up to here, preloads included
   // The picture is taken before the banner is answered, so it shows what a first visit shows.
   const shotHeight = Math.min(seen.height, 12000);
   const picture = Buffer.from(
@@ -378,6 +384,7 @@ async function openPage(browser, origin, route, width) {
     failed: [...new Set(state.failed)].sort(),
     beforeConsent,
     afterConsent,
+    scripts,
     picture,
     pixels: createHash('sha256').update(picture).digest('hex'),
     shot: (file) => {
@@ -521,7 +528,17 @@ const checks = {
   consent: { label: 'Other hosts asked for after "accept all"', items: [] },
   sideways: { label: 'Pages that scroll sideways', items: [] },
   unsettled: { label: 'Pages that never came to rest', items: [] },
+  scripts: { label: 'JavaScript a page fetches before any click, compressed', items: [] },
 };
+// What the site's own script files weigh, gzip at level 9 as check-release counts them.
+const weights = new Map();
+const weigh = (dir, paths) => paths.reduce((sum, path) => {
+  const file = join(dir, path);
+  if (!weights.has(file)) weights.set(file, existsSync(file) ? gzipSync(readFileSync(file), { level: 9 }).length : 0);
+  return sum + weights.get(file);
+}, 0);
+const kb = (bytes) => `${(bytes / 1024).toFixed(1)} KB`;
+const scriptWeight = { before: [], now: [], homeBefore: null, homeNow: null };
 const totals = { loads: 0, pixelNoise: 0, pixelNoiseLargest: 0, consoleBefore: 0, consoleNow: 0, failedBefore: 0, failedNow: 0, sidewaysBefore: 0, sidewaysNow: 0, shots: 0 };
 const seenExternal = { before: new Set(), now: new Set(), consentBefore: new Set(), consentNow: new Set() };
 let version = { baseline: '', candidate: '' };
@@ -548,6 +565,9 @@ try {
       is.beforeConsent.forEach((x) => seenExternal.now.add(x));
       (is.afterConsent ?? []).forEach((x) => seenExternal.consentNow.add(x));
       if (!is.calm) checks.unsettled.items.push(`${where}  candidate`);
+      const jsNow = weigh(candidateDir, is.scripts);
+      scriptWeight.now.push(jsNow);
+      if (route === '/') scriptWeight.homeNow ??= jsNow;
 
       if (was) {
         totals.consoleBefore += was.console.length;
@@ -556,6 +576,10 @@ try {
         was.beforeConsent.forEach((x) => seenExternal.before.add(x));
         (was.afterConsent ?? []).forEach((x) => seenExternal.consentBefore.add(x));
         if (!was.calm) checks.unsettled.items.push(`${where}  baseline`);
+        const jsWas = weigh(baselineDir, was.scripts);
+        scriptWeight.before.push(jsWas);
+        if (route === '/') scriptWeight.homeBefore ??= jsWas;
+        if (jsNow > jsWas * 1.1 && jsNow - jsWas > 2048) checks.scripts.items.push(`${where}  ${kb(jsWas)} in ${was.scripts.length} files, now ${kb(jsNow)} in ${is.scripts.length}`);
 
         if (was.text !== is.text) note('text', firstDiff(was.text.split('\n'), is.text.split('\n')));
         const headWas = [was.title, ...was.head];
@@ -633,6 +657,13 @@ if (baseline) {
   add('external', '', `${seenExternal.now.size} addresses`, 'ok', [...seenExternal.now].sort().join(', ') || 'none');
   add('consent', '', `${seenExternal.consentNow.size} addresses`, 'ok', [...seenExternal.consentNow].sort().join(', ') || 'none');
   add('sideways', '', totals.sidewaysNow, totals.sidewaysNow ? 'fail' : 'ok', totals.sidewaysNow ? 'pages scroll sideways' : 'none');
+}
+{
+  const mean = (list) => (list.length ? list.reduce((a, b) => a + b, 0) / list.length : 0);
+  const cell = (list, home) => (list.length ? `${home === null ? '' : `home ${kb(home)}, `}average ${kb(mean(list))}, most ${kb(Math.max(...list))}` : '');
+  const change = scriptWeight.before.length ? `average ${(((mean(scriptWeight.now) - mean(scriptWeight.before)) / mean(scriptWeight.before)) * 100).toFixed(1).replace(/^(?=\d)/, '+')} %` : 'counted';
+  add('scripts', cell(scriptWeight.before, scriptWeight.homeBefore), cell(scriptWeight.now, scriptWeight.homeNow), checks.scripts.items.length ? 'note' : 'ok',
+    checks.scripts.items.length ? `${change}; ${checks.scripts.items.length} views grew by over 10 %` : change);
 }
 if (checks.unsettled.items.length) add('unsettled', '', checks.unsettled.items.length, 'note', 'read with care: still loading after 25 s');
 
