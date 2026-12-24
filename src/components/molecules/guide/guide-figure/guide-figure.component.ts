@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { sizeOf } from 'src/services/responsive-images';
 
@@ -13,6 +13,7 @@ import { sizeOf } from 'src/services/responsive-images';
   selector: 'app-guide-figure',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <figure class="gd-figure" [class.gd-figure--wide]="wide" appReveal>
       <img

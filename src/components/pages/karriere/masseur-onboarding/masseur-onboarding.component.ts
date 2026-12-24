@@ -1,4 +1,4 @@
-import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -31,6 +31,7 @@ const PAGE_DESCRIPTION_EN =
   standalone: true,
   selector: 'app-masseur-onboarding',
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './masseur-onboarding.component.html',
 })
 export class MasseurOnboardingComponent implements OnInit {

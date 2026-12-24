@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DEZEMBER_MASSAGE, dezemberMassageActive, dezemberMassagePrice } from 'src/app/domain/massage-dezember-promo';
 import { JANUAR_MASSAGE, januarMassageActive, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
 import { LanguageService } from 'src/services/language.service';
@@ -205,6 +205,7 @@ const HIGHLIGHTS: Highlight[] = [
   standalone: true,
   imports: [NgTemplateOutlet],
   templateUrl: './nikolaj-massage-promotion.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../promotion-page.scss', './nikolaj-massage-promotion.component.scss'],
 })
 export class NikolajMassagePromotionComponent implements OnInit {

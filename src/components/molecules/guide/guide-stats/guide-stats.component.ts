@@ -7,6 +7,7 @@ import {
   OnDestroy,
   PLATFORM_ID,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -32,6 +33,7 @@ export interface GuideStat {
 @Component({
   selector: 'app-guide-stats',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="gd-stats" [style.--gd-stats-cols]="stats.length">
       <div class="gd-stats__in">

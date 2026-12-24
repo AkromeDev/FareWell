@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { GuideNoteComponent, GuideSectionComponent } from 'src/components/molecules/guide';
 import { LanguageService } from 'src/services/language.service';
@@ -170,6 +170,7 @@ interface ZeitTableRow {
       </div>
     </app-guide-section>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       .kz {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from 'src/services/language.service';
 import { SeoService } from 'src/services/seo.service';
 import { AdClick, trackAdClick } from '../ad-tracking';
@@ -109,6 +109,7 @@ const FAQ: FaqEntry[] = [
   selector: 'app-aesthetik-promotion',
   standalone: true,
   templateUrl: './aesthetik-promotion.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../promotion-page.scss'],
 })
 export class AesthetikPromotionComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import {
@@ -33,6 +33,7 @@ import {
     RevealOnScrollDirective,
     RouterLink,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <app-guide-section [index]="index" [heading]="heading" [sectionId]="sectionId">
       <p class="gd-lead-p gd-read" appReveal>{{ lead }}</p>

@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, booleanAttribute } from '@angular/core';
+import { Component, OnInit, Input, booleanAttribute, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ImageSectionComponent } from 'src/components/atoms/image-section/image-section.component';
 import { TitleComponent } from 'src/components/atoms/title/title.component';
@@ -28,6 +28,7 @@ import { GoogleReviewsComponent } from '../google-reviews/google-reviews';
     RevealOnScrollDirective,
   ],
   templateUrl: './image-hero.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./image-hero.component.scss']
 })
 export class ImageHeroComponent implements OnInit {

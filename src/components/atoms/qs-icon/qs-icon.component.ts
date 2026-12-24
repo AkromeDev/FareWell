@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * Die Strichsymbole der internen Seiten (24er Raster, Strichstärke 1,75,
@@ -57,6 +57,7 @@ export type QsIconName = keyof typeof PATHS;
   >
     <path [attr.d]="d()" />
   </svg>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [':host { display: inline-flex; flex: none; line-height: 0; }'],
 })
 export class QsIconComponent {

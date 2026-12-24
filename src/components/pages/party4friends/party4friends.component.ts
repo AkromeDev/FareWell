@@ -1,4 +1,4 @@
-import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import {
@@ -33,6 +33,7 @@ const PAGE_PATH = '/party4friends';
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RoadChecklistComponent],
   providers: [{ provide: ROAD, useValue: PARTY_ROAD }, RoadStateService],
   templateUrl: './party4friends.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../karriere/freelancer-road/freelancer-road.shared.scss'],
 })
 export class Party4FriendsComponent implements OnInit {

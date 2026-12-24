@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from 'src/services/language.service';
 
 /**
@@ -19,6 +19,7 @@ import { LanguageService } from 'src/services/language.service';
 @Component({
   selector: 'app-karriere-pause',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <section class="ka-pause" aria-labelledby="ka-pause-heading">
       <p class="ka-pause__kick">{{ kicker }}</p>

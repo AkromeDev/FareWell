@@ -1,4 +1,4 @@
-import { Component, DestroyRef, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { QsIconComponent } from 'src/components/atoms/qs-icon/qs-icon.component';
 import { QsDonutComponent } from 'src/components/molecules/qs-charts/qs-donut.component';
@@ -174,6 +174,7 @@ function dueKey(due?: string): string {
   selector: 'app-quick-start',
   imports: [QsIconComponent, UnlockPanelComponent, QsDonutComponent, QsStackBarComponent, QsWeekPlanComponent],
   templateUrl: './quick-start.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./quick-start.component.scss', './quick-start-sections.scss'],
 })
 export class QuickStartComponent {

@@ -11,6 +11,7 @@ import {
   ViewChild,
   ViewChildren,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { SeparatorComponent } from 'src/components/atoms/separator/separator.component';
 import { TitleComponent } from 'src/components/atoms/title/title.component';
@@ -66,6 +67,7 @@ const BASE_INTENSITY = 0.6;
   standalone: true,
   imports: [CommonModule, TitleComponent, SeparatorComponent],
   templateUrl: './stats-scroll.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./stats-scroll.component.scss'],
 })
 export class StatsScrollComponent implements AfterViewInit, OnDestroy {

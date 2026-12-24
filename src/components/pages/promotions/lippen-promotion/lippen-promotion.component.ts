@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { LanguageService } from 'src/services/language.service';
 import { SeoService } from 'src/services/seo.service';
 import { AdClick, trackAdClick } from '../ad-tracking';
@@ -45,6 +45,7 @@ const FOR_WHOM: Bi[] = [
   selector: 'app-lippen-promotion',
   standalone: true,
   templateUrl: './lippen-promotion.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['../promotion-page.scss', './lippen-promotion.component.scss'],
 })
 export class LippenPromotionComponent implements OnInit {

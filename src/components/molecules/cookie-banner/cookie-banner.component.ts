@@ -1,4 +1,4 @@
-import { Component, PLATFORM_ID, computed, effect, inject, input, signal } from '@angular/core';
+import { Component, PLATFORM_ID, computed, effect, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ConsentService } from 'src/services/consent.service';
@@ -22,6 +22,7 @@ import { LanguageService } from 'src/services/language.service';
   standalone: true,
   imports: [RouterLink],
   templateUrl: './cookie-banner.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './cookie-banner.component.scss',
 })
 export class CookieBannerComponent {
