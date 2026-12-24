@@ -685,8 +685,8 @@ try {
           }
           if (found.length) {
             checks.walk.items.push(`${where}  ${found.join('; ')}`);
-            is.shot(join(outDir, fileName(`${start}_to_${href}`, width, 'candidate')));
-            if (was) was.shot(join(outDir, fileName(`${start}_to_${href}`, width, 'baseline')));
+            is.shot(join(outDir, fileName(`/${start === "/" ? "home" : start.slice(1)}_to_${href}`, width, 'candidate')));
+            if (was) was.shot(join(outDir, fileName(`/${start === "/" ? "home" : start.slice(1)}_to_${href}`, width, 'baseline')));
             totals.shots += was ? 2 : 1;
           }
           await is.close();
