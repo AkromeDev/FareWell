@@ -54,6 +54,7 @@
  * Text is never normalised beyond white space: a changed letter always shows.
  * Inline CSS (the critical CSS the build copies into each page) is compared
  * as its own row, because which rules are copied belongs to the build tool.
+ * The row is a note, and it says whether more than white space changed.
  *
  * Exit code 1 when a row fails. Node standard library only.
  */
@@ -691,10 +692,24 @@ if (baseline) {
   });
   comparePages('inline-scripts', 'Inline scripts (consent, Google tag, Tag Manager, Pixel)', (p) => p.inlineScripts);
   comparePages('third-parties', 'Other hosts a page names', (p) => [...p.external].sort());
-  comparePages('inline-css', 'Inline CSS (critical CSS of the build tool)', (p) => p.inlineCss, {
-    level: 'note',
-    explain: (a, b) => `was ${a.join('').length} characters in ${a.length} blocks, is ${b.join('').length} in ${b.length}`,
-  });
+  {
+    // Which rules the build copies into a page, and how tightly it writes them, belongs to the
+    // build tool: a note, never a failure. The note says whether more than white space changed.
+    const tight = (blocks) => blocks.join('').replace(/\s+/g, '');
+    const details = [];
+    let beyond = 0;
+    for (const route of shared) {
+      const a = baseline.pages.get(route).inlineCss;
+      const b = candidate.pages.get(route).inlineCss;
+      if (a.length === b.length && a.every((x, i) => x === b[i])) continue;
+      const spaceOnly = tight(a) === tight(b);
+      if (!spaceOnly) beyond++;
+      details.push(`${route}  was ${a.join('').length} characters in ${a.length} blocks, is ${b.join('').length} in ${b.length}${spaceOnly ? ', white space only' : ', rules or values differ'}`);
+    }
+    details.sort((x, y) => Number(y.endsWith('rules or values differ')) - Number(x.endsWith('rules or values differ')));
+    row('inline-css', 'Inline CSS (critical CSS of the build tool)', `${shared.length} pages`, `${shared.length - details.length} the same`, details.length ? 'note' : 'ok',
+      !details.length ? 'the same' : beyond ? `${details.length} differ, ${beyond} beyond white space` : `${details.length} differ, in white space only`, details);
+  }
 }
 
 // Links, assets, fragments.
