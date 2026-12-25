@@ -5,7 +5,7 @@ import { GUIDE_COMPONENTS, type GuideStat } from 'src/components/molecules/guide
 import { KARRIERE_COMPONENTS, type KarriereRole } from 'src/components/molecules/karriere';
 import { KarriereDetailPage } from '../shared/karriere-detail-page';
 import { KarriereJobConfig } from '../shared/karriere-seo';
-import { karriereFaqEntries, zeitStat } from '../shared/karriere-content';
+import { zeitStat } from '../shared/karriere-content';
 
 const PAGE_PATH = '/karriere/botox-nuernberg';
 
@@ -125,63 +125,63 @@ export class BotoxKarriereComponent extends KarriereDetailPage {
           'Ideally an interest in helping develop the aesthetic offering over time'
         ),
       ],
-      faq: karriereFaqEntries(t, {
-        model: {
-          answer: t(
-            'Du zahlst keine feste Miete und kein Fixum. Wir arbeiten mit einer Umsatzbeteiligung auf deine Behandlungen. Verschreibungspflichtige Präparate beziehst und verantwortest du selbst; sie fließen nicht in die Beteiligung ein. Die genaue Aufteilung und den Abrechnungsrhythmus halten wir im Erstgespräch schriftlich fest, bevor du startest.',
-            'You pay no fixed rent and no flat fee. We work with a revenue share on your treatments. You source and take responsibility for prescription-only preparations yourself; they are not part of the share. We put the exact split and the settlement rhythm in writing at the first meeting, before you start.'
-          ),
-        },
-        clients: {
+      deal: t(
+        'Raum, Liege, Hygiene-Infrastruktur, Wäsche und Online-Buchung stellen wir, die ärztliche Seite liegt ganz bei dir: Aufklärung, Dokumentation, Präparate und Nachsorge. Miete zahlst du keine, sondern eine Beteiligung auf deine Behandlungen, in die deine Präparate nicht einfließen. Eine volle Auslastung ab Woche eins können wir dir nicht versprechen.',
+        'We provide the room, the treatment couch, the hygiene infrastructure, the laundry and the online booking. The medical side is entirely yours: informed consent, documentation, preparations and follow-up care. You pay no rent, but a share on your treatments that leaves your preparations out. We cannot promise you a full calendar from week one.'
+      ),
+      channels: t(
+        'Auf den anderen Stellenseiten steht hier Groupon, auf dieser bewusst nicht: Das Heilmittelwerbegesetz regelt Werbung für verschreibungspflichtige Präparate und ärztliche Behandlungen eng, und Rabatte auf Injektionen werden schnell heikel. Patient:innen finden dich über dein eigenes Google-Profil, über Suchanzeigen im erlaubten Rahmen und über Empfehlungen aus dem Haus.',
+        'On the other role pages Groupon sits here; on this one it deliberately does not. German law (Heilmittelwerbegesetz) tightly regulates advertising for prescription-only preparations and medical treatments, and discounts on injections quickly become delicate. Patients find you through your own Google profile, search ads within the permitted frame and referrals from inside the house.'
+      ),
+      faq: [
+        {
           question: t('Wem gehören meine Patient:innen?', 'Who do my patients belong to?'),
           answer: t(
             'Dir. Du behandelst in eigener ärztlicher Verantwortung: deine Patient:innen, deine Preise, deine Dokumentation. Wir empfehlen dir ausdrücklich ein eigenes Google-Business-Profil auf deinen Namen. Bewertungen landen dann bei dir, und wenn du eines Tages weiterziehst, nimmst du Profil und Bewertungen einfach mit.',
             'You. You treat under your own medical responsibility: your patients, your prices, your documentation. We actively encourage you to set up your own Google Business profile in your name. Reviews then land with you, and if you move on one day you simply take the profile and the reviews with you.'
           ),
         },
-        extra: [
-          {
-            question: t(
-              'Welche Qualifikation ist zwingend?',
-              'Which qualification is non-negotiable?'
-            ),
-            answer: t(
-              'Eine deutsche Approbation als Ärztin oder Arzt und nachweisbare Erfahrung mit ästhetischen Injektionen. Botulinumtoxin ist verschreibungspflichtig, und die Injektion ist ärztlichen Behandler:innen vorbehalten. Ohne Approbation geht es bei dieser Stelle nicht, deshalb steht die Voraussetzung ganz vorne.',
-              'A German medical licence (Approbation) and demonstrable experience with aesthetic injections. Botulinum toxin is prescription-only, and injecting it is reserved for physicians. Without a licence this role is not possible, which is why the requirement is stated up front.'
-            ),
-          },
-          {
-            question: t(
-              'Wie ist die Tätigkeit rechtlich eingebettet?',
-              'How is the work embedded legally?'
-            ),
-            answer: t(
-              'Du behandelst in eigener ärztlicher Verantwortung, mit eigener Aufklärung, eigener Dokumentation und eigener Berufshaftpflicht. FareWell stellt Raum, Termine, Buchungssystem und Sichtbarkeit. Mit einem Arzt arbeiten wir bereits zusammen: Ein kooperierender Arzt berät FareWell auf Grundlage eines Beratungsvertrags bei medizinischen Fragen. Dein Angebot ergänzt das.',
-              'You treat under your own medical responsibility, with your own informed consent process, your own documentation and your own liability insurance. FareWell provides the room, the appointments, the booking system and the visibility. We already work with a physician: a cooperating physician advises FareWell under a consulting contract on medical questions. Your offering adds to that.'
-            ),
-          },
-          {
-            question: t(
-              'Wer besorgt Präparate und Material?',
-              'Who sources the preparations and materials?'
-            ),
-            answer: t(
-              'Verschreibungspflichtige Präparate beziehst, lagerst und verantwortest du selbst. Raum, Liege, Hygiene-Infrastruktur, Wäsche und Buchungssystem stellen wir.',
-              'You source, store and take responsibility for prescription-only preparations yourself. We provide the room, the treatment couch, the hygiene infrastructure, the laundry and the booking system.'
-            ),
-          },
-          {
-            question: t(
-              'Kann ich das neben meiner Praxis oder Klinik machen?',
-              'Can I do this alongside my own practice or clinic?'
-            ),
-            answer: t(
-              'Ja. Viele starten mit einem festen Nachmittag oder Abend pro Woche. Anwesenheit ohne gebuchte Termine erwarten wir nicht, und die Zeitfenster legen wir gemeinsam so, dass sie zu deiner Haupttätigkeit passen.',
-              'Yes. Many start with one fixed afternoon or evening per week. We do not expect you to be present without booked appointments, and we set the time slots together so they fit around your main role.'
-            ),
-          },
-        ],
-      }),
+        {
+          question: t(
+            'Welche Qualifikation ist zwingend?',
+            'Which qualification is non-negotiable?'
+          ),
+          answer: t(
+            'Eine deutsche Approbation als Ärztin oder Arzt und nachweisbare Erfahrung mit ästhetischen Injektionen. Botulinumtoxin ist verschreibungspflichtig, und die Injektion ist ärztlichen Behandler:innen vorbehalten. Ohne Approbation geht es bei dieser Stelle nicht, deshalb steht die Voraussetzung ganz vorne.',
+            'A German medical licence (Approbation) and demonstrable experience with aesthetic injections. Botulinum toxin is prescription-only, and injecting it is reserved for physicians. Without a licence this role is not possible, which is why the requirement is stated up front.'
+          ),
+        },
+        {
+          question: t(
+            'Wie ist die Tätigkeit rechtlich eingebettet?',
+            'How is the work embedded legally?'
+          ),
+          answer: t(
+            'Du behandelst in eigener ärztlicher Verantwortung, mit eigener Aufklärung, eigener Dokumentation und eigener Berufshaftpflicht. FareWell stellt Raum, Termine, Buchungssystem und Sichtbarkeit. Mit einem Arzt arbeiten wir bereits zusammen: Ein kooperierender Arzt berät FareWell auf Grundlage eines Beratungsvertrags bei medizinischen Fragen. Dein Angebot ergänzt das.',
+            'You treat under your own medical responsibility, with your own informed consent process, your own documentation and your own liability insurance. FareWell provides the room, the appointments, the booking system and the visibility. We already work with a physician: a cooperating physician advises FareWell under a consulting contract on medical questions. Your offering adds to that.'
+          ),
+        },
+        {
+          question: t(
+            'Wer besorgt Präparate und Material?',
+            'Who sources the preparations and materials?'
+          ),
+          answer: t(
+            'Verschreibungspflichtige Präparate beziehst, lagerst und verantwortest du selbst. Raum, Liege, Hygiene-Infrastruktur, Wäsche und Buchungssystem stellen wir.',
+            'You source, store and take responsibility for prescription-only preparations yourself. We provide the room, the treatment couch, the hygiene infrastructure, the laundry and the booking system.'
+          ),
+        },
+        {
+          question: t(
+            'Kann ich das neben meiner Praxis oder Klinik machen?',
+            'Can I do this alongside my own practice or clinic?'
+          ),
+          answer: t(
+            'Ja. Viele starten mit einem festen Nachmittag oder Abend pro Woche. Anwesenheit ohne gebuchte Termine erwarten wir nicht, und die Zeitfenster legen wir gemeinsam so, dass sie zu deiner Haupttätigkeit passen.',
+            'Yes. Many start with one fixed afternoon or evening per week. We do not expect you to be present without booked appointments, and we set the time slots together so they fit around your main role.'
+          ),
+        },
+      ],
     };
   }
 }

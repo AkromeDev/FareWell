@@ -1,20 +1,13 @@
-import {
-  KarriereDealItem,
-  KarriereFaqEntry,
-  Translate,
-  karriereWeExpect,
-  karriereWeGive,
-} from './karriere-content';
+import { KarriereFaqEntry, Translate } from './karriere-content';
 import type { Lang } from 'src/services/language.service';
 
 /**
  * Baut den JSON-LD-Graph einer Karriere-Detailseite: JobPosting (für Google
  * for Jobs), FAQPage (für die Fragenblöcke), WebPage und BreadcrumbList.
  *
- * Die „Wir bieten“- und „Was wir erwarten“-Listen der Stellenbeschreibung
- * kommen aus karriere-content.ts — genau derselben Quelle, aus der auch
- * <app-karriere-deal> rendert. Sichtbarer Text und strukturierte Daten können
- * so nicht auseinanderlaufen (Googles Anforderung: das Markup muss den
+ * Aufgaben, Profil, Deal und Kanäle der Stellenbeschreibung kommen aus
+ * derselben Konfiguration, die auch die Seite rendert. Sichtbarer Text und
+ * strukturierte Daten können so nicht auseinanderlaufen (Googles Anforderung: das Markup muss den
  * sichtbaren Inhalt der Seite abbilden).
  */
 
@@ -42,6 +35,12 @@ export interface KarriereJobConfig {
   intro: string;
   responsibilities: string[];
   profile: string[];
+  /** Was der Deal für diesen Beruf heißt; der volle Deal steht auf /karriere. */
+  deal: string;
+  /** Wie dieser Beruf seinen Kalender füllt; die Tabelle steht auf /karriere. */
+  channels: string;
+  /** Absatz zum eigenen Zeitfenster, wenn der Text der Rolle nicht passt. */
+  hoursNote?: string;
   faq: KarriereFaqEntry[];
   /** Betreff der Bewerbungs-Mail, unkodiert. */
   applySubject: string;
@@ -72,13 +71,7 @@ function list(items: string[]): string {
   return `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
 }
 
-function dealList(items: KarriereDealItem[]): string {
-  return `<ul>${items
-    .map((item) => `<li><strong>${esc(item.title)}</strong>: ${esc(item.text)}</li>`)
-    .join('')}</ul>`;
-}
-
-/** Stellenbeschreibung als HTML — Aufgaben und Profil je Beruf, Deal geteilt. */
+/** Stellenbeschreibung als HTML: Aufgaben, Profil, Deal und Kanäle je Beruf. */
 function jobDescriptionHtml(t: Translate, cfg: KarriereJobConfig): string {
   return (
     `<p>${esc(cfg.intro)}</p>` +
@@ -86,10 +79,9 @@ function jobDescriptionHtml(t: Translate, cfg: KarriereJobConfig): string {
     list(cfg.responsibilities) +
     `<p><strong>${esc(t('Dein Profil', 'Your profile'))}</strong></p>` +
     list(cfg.profile) +
-    `<p><strong>${esc(t('Was wir geben', 'What we provide'))}</strong></p>` +
-    dealList(karriereWeGive(t)) +
-    `<p><strong>${esc(t('Was wir erwarten', 'What we expect'))}</strong></p>` +
-    dealList(karriereWeExpect(t))
+    `<p><strong>${esc(t('Dein Deal bei FareWell', 'Your deal at FareWell'))}</strong></p>` +
+    `<p>${esc(cfg.deal)}</p>` +
+    `<p>${esc(cfg.channels)}</p>`
   );
 }
 

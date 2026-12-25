@@ -5,6 +5,7 @@ import {
   GuidePillComponent,
   GuideSectionComponent,
 } from 'src/components/molecules/guide';
+import { RouterLink } from '@angular/router';
 import { LanguageService } from 'src/services/language.service';
 import { type KarriereRole } from '../karriere-zeiten/karriere-zeiten.model';
 import {
@@ -25,6 +26,10 @@ import {
  *
  *   <app-karriere-kanaele [role]="'kurs'" index="05" />
  *
+ * Die Tabelle steht auf der Übersicht (/karriere). Die Stellenseiten zeigen mit
+ * `[brief]="config.channels"` nur, was für ihren Beruf zählt, und verlinken
+ * dorthin.
+ *
  * Immer als Property binden: als statisches Attribut geschrieben landet `role`
  * zusätzlich im DOM und ist dort eine ungültige ARIA-Rolle.
  *
@@ -40,116 +45,126 @@ import {
     GuideSectionComponent,
     GuideNoteComponent,
     GuidePillComponent,
+    RouterLink,
     RevealOnScrollDirective,
   ],
   template: `
     <app-guide-section [index]="index" [heading]="heading" [sectionId]="sectionId">
-      <p class="gd-lead-p gd-read" appReveal>{{ lead }}</p>
+      <p class="gd-lead-p gd-read" appReveal>{{ brief || lead }}</p>
 
-      <div
-        class="gd-table-wrap kk-kanaele"
-        appReveal
-        tabindex="0"
-        role="region"
-        [attr.aria-label]="t('Vergleich der Kanäle', 'Channel comparison')"
-      >
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">{{ t('Weg', 'Channel') }}</th>
-              <th scope="col">{{ t('Tempo', 'Speed') }}</th>
-              <th scope="col">{{ t('Kosten für dich', 'Cost to you') }}</th>
-              <th scope="col">{{ t('FareWell-Anteil', 'FareWell’s share') }}</th>
-              <th scope="col">{{ t('Gut für', 'Best for') }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (row of rows; track row.name) {
+      @if (brief) {
+        <p class="gd-read">
+          <a [routerLink]="p('/karriere')" fragment="kanaele">{{
+            t('Alle Wege im Vergleich, mit Kosten und Tempo', 'All channels compared, with cost and speed')
+          }}</a>
+        </p>
+      } @else {
+
+        <div
+          class="gd-table-wrap kk-kanaele"
+          appReveal
+          tabindex="0"
+          role="region"
+          [attr.aria-label]="t('Vergleich der Kanäle', 'Channel comparison')"
+        >
+          <table>
+            <thead>
               <tr>
-                <!-- Erste Spalte ist die Zeilenidentität, nicht irgendeine Zelle:
-                     ohne scope="row" liest ein Screenreader in der Spalte
-                     „FareWell-Anteil" nur „0 %", ohne zu sagen, zu welchem Kanal
-                     das gehört. <strong> allein trägt die Beziehung nur optisch. -->
-                <th scope="row">
-                  <strong>{{ row.name }}</strong><br />
-                  <span class="gd-fine">{{ row.sub }}</span>
-                </th>
-                <td><app-guide-pill [variant]="row.tempo.variant" [label]="row.tempo.label" /></td>
-                <td>
-                  <app-guide-pill [variant]="row.kosten.variant" [label]="row.kosten.label" />
-                </td>
-                <td>
-                  <app-guide-pill [variant]="row.anteil.variant" [label]="row.anteil.label" />
-                </td>
-                <td>{{ row.text }}</td>
+                <th scope="col">{{ t('Weg', 'Channel') }}</th>
+                <th scope="col">{{ t('Tempo', 'Speed') }}</th>
+                <th scope="col">{{ t('Kosten für dich', 'Cost to you') }}</th>
+                <th scope="col">{{ t('FareWell-Anteil', 'FareWell’s share') }}</th>
+                <th scope="col">{{ t('Gut für', 'Best for') }}</th>
               </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-
-      <div class="gd-read">
-        @if (plattformen) {
-          <app-guide-note
-            variant="win"
-            [label]="t('Plattform-Umsätze: 100% für dich', 'Platform revenue: 100% yours')"
-          >
-            {{ nullAnteilText }}
-          </app-guide-note>
-
-          <h3 appReveal>{{ t('Groupon in Zahlen', 'Groupon in numbers') }}</h3>
-          <p appReveal style="color: var(--gd-muted)">{{ grouponIntro }}</p>
-
-          <div
-            class="gd-table-wrap"
-            appReveal
-            tabindex="0"
-            role="region"
-            [attr.aria-label]="t('Groupon-Rechenbeispiele', 'Groupon examples table')"
-          >
-            <table>
-              <thead>
+            </thead>
+            <tbody>
+              @for (row of rows; track row.name) {
                 <tr>
-                  <th scope="col">{{ t('Rabatt', 'Discount') }}</th>
-                  <th scope="col" class="num">{{ payerLabel }}</th>
-                  <th scope="col" class="num">{{ t('Du bekommst', 'You get') }}</th>
-                  <th scope="col" class="num">{{ t('Groupon behält', 'Groupon keeps') }}</th>
+                  <!-- Erste Spalte ist die Zeilenidentität, nicht irgendeine Zelle:
+                       ohne scope="row" liest ein Screenreader in der Spalte
+                       „FareWell-Anteil" nur „0 %", ohne zu sagen, zu welchem Kanal
+                       das gehört. <strong> allein trägt die Beziehung nur optisch. -->
+                  <th scope="row">
+                    <strong>{{ row.name }}</strong><br />
+                    <span class="gd-fine">{{ row.sub }}</span>
+                  </th>
+                  <td><app-guide-pill [variant]="row.tempo.variant" [label]="row.tempo.label" /></td>
+                  <td>
+                    <app-guide-pill [variant]="row.kosten.variant" [label]="row.kosten.label" />
+                  </td>
+                  <td>
+                    <app-guide-pill [variant]="row.anteil.variant" [label]="row.anteil.label" />
+                  </td>
+                  <td>{{ row.text }}</td>
                 </tr>
-              </thead>
-              <tbody>
-                @for (row of beispiele; track row.rabatt) {
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="gd-read">
+          @if (plattformen) {
+            <app-guide-note
+              variant="win"
+              [label]="t('Plattform-Umsätze: 100% für dich', 'Platform revenue: 100% yours')"
+            >
+              {{ nullAnteilText }}
+            </app-guide-note>
+
+            <h3 appReveal>{{ t('Groupon in Zahlen', 'Groupon in numbers') }}</h3>
+            <p appReveal style="color: var(--gd-muted)">{{ grouponIntro }}</p>
+
+            <div
+              class="gd-table-wrap"
+              appReveal
+              tabindex="0"
+              role="region"
+              [attr.aria-label]="t('Groupon-Rechenbeispiele', 'Groupon examples table')"
+            >
+              <table>
+                <thead>
                   <tr>
-                    <th scope="row"><strong>{{ row.rabatt }}</strong></th>
-                    <td class="num">{{ row.zahlt }}</td>
-                    <td
-                      class="num"
-                      [style.color]="row.gut ? 'var(--gd-ok)' : 'var(--gd-danger)'"
-                    >
-                      {{ row.bekommst }}
-                    </td>
-                    <td class="num">{{ row.behaelt }}</td>
+                    <th scope="col">{{ t('Rabatt', 'Discount') }}</th>
+                    <th scope="col" class="num">{{ payerLabel }}</th>
+                    <th scope="col" class="num">{{ t('Du bekommst', 'You get') }}</th>
+                    <th scope="col" class="num">{{ t('Groupon behält', 'Groupon keeps') }}</th>
                   </tr>
-                }
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody>
+                  @for (row of beispiele; track row.rabatt) {
+                    <tr>
+                      <th scope="row"><strong>{{ row.rabatt }}</strong></th>
+                      <td class="num">{{ row.zahlt }}</td>
+                      <td
+                        class="num"
+                        [style.color]="row.gut ? 'var(--gd-ok)' : 'var(--gd-danger)'"
+                      >
+                        {{ row.bekommst }}
+                      </td>
+                      <td class="num">{{ row.behaelt }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
 
-          <p class="gd-fine">{{ grouponFine }}</p>
+            <p class="gd-fine">{{ grouponFine }}</p>
 
-          <app-guide-note variant="rule" [label]="t('Faustregel', 'Rule of thumb')">
-            {{ faustregelText }}
-          </app-guide-note>
-        } @else {
-          <app-guide-note
-            variant="warn"
-            [label]="
-              t('Warum hier keine Rabattplattform steht', 'Why no discount platform is listed here')
-            "
-          >
-            {{ keinePlattformText }}
-          </app-guide-note>
-        }
-      </div>
+            <app-guide-note variant="rule" [label]="t('Faustregel', 'Rule of thumb')">
+              {{ faustregelText }}
+            </app-guide-note>
+          } @else {
+            <app-guide-note
+              variant="warn"
+              [label]="
+                t('Warum hier keine Rabattplattform steht', 'Why no discount platform is listed here')
+              "
+            >
+              {{ keinePlattformText }}
+            </app-guide-note>
+          }
+        </div>
+      }
     </app-guide-section>
   `,
   styles: [
@@ -167,6 +182,8 @@ export class KarriereKanaeleComponent {
   @Input() role: KarriereRole = 'uebersicht';
   @Input() index = '05';
   @Input() sectionId = 'kanaele';
+  /** Kurzfassung für eine Stellenseite; leer = Tabelle und Rechenbeispiele. */
+  @Input() brief = '';
 
   readonly beispiele: GrouponBeispiel[] = GROUPON_BEISPIELE;
 
@@ -174,6 +191,10 @@ export class KarriereKanaeleComponent {
 
   t(de: string, en: string): string {
     return this.language.t(de, en);
+  }
+
+  p(path: string): string {
+    return this.language.localizePath(path);
   }
 
   /**

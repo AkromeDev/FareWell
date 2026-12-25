@@ -120,11 +120,11 @@
       </div>
     </app-guide-section>
 
-    <app-karriere-zeiten [role]="role" index="03" />
+    <app-karriere-zeiten [role]="role" index="03" [note]="config.hoursNote ?? ''" />
 
-    <app-karriere-deal index="04" />
+    <app-karriere-deal index="04" [brief]="config.deal" />
 
-    <app-karriere-kanaele [role]="role" index="05" />
+    <app-karriere-kanaele [role]="role" index="05" [brief]="config.channels" />
 
     <app-karriere-faq index="06" [entries]="faq" />
 

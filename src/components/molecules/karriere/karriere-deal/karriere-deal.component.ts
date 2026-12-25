@@ -15,13 +15,16 @@ import {
 
 /**
  * „Dein Deal bei FareWell“ — Philosophie und Konditionen der freiberuflichen
- * Zusammenarbeit. Der Deal ist für jeden Beruf identisch, deshalb steht dieser
- * Block genau einmal hier und wird von allen Detailseiten eingebunden:
+ * Zusammenarbeit. Vollständig steht der Deal auf der Übersicht (/karriere) und
+ * auf der Freelancer Road:
  *
- *   <app-karriere-deal index="03" />
+ *   <app-karriere-deal index="02" />
  *
- * Die Listen kommen aus karriere-content.ts, aus derselben Quelle wie die
- * „Wir bieten“-Abschnitte der JobPosting-Daten.
+ * Die Stellenseiten zeigen mit `brief` nur, was der Deal für diesen einen Beruf
+ * heißt, und verlinken auf die Übersicht. Vorher stand derselbe lange Block auf
+ * sechs Seiten, und Google sah sechs fast gleiche Seiten:
+ *
+ *   <app-karriere-deal index="04" [brief]="config.deal" />
  */
 @Component({
   selector: 'app-karriere-deal',
@@ -35,70 +38,85 @@ import {
   ],
   template: `
     <app-guide-section [index]="index" [heading]="heading" [sectionId]="sectionId">
-      <p class="gd-lead-p gd-read" appReveal>{{ lead }}</p>
+      <p class="gd-lead-p gd-read" appReveal>{{ brief || lead }}</p>
 
-      <div class="gd-split">
-        <app-guide-panel [heading]="giveHeading" tone="forest">
-          @for (item of give; track item.title) {
-            <li><strong>{{ item.title }}</strong>: {{ item.text }}</li>
-          }
-        </app-guide-panel>
-
-        <app-guide-panel
-          [heading]="expectHeading"
-          tone="sage"
-          dots="sand"
-          [revealDelay]="60"
-        >
-          @for (item of expect; track item.title) {
-            <li><strong>{{ item.title }}</strong>: {{ item.text }}</li>
-          }
-        </app-guide-panel>
-      </div>
-
-      <div class="gd-read">
-        <app-guide-note variant="win" [label]="t('Keine Miete, kein Fixum', 'No rent, no flat fee')">
-          {{
-            t(
-              'Du zahlst keine Raummiete. Wir teilen uns einen Anteil an dem, was du tatsächlich umsetzt: Läuft ein Monat ruhig, zahlst du entsprechend weniger. Die genaue Aufteilung und den Rhythmus legen wir vor deinem Start gemeinsam und schriftlich fest.',
-              'You pay no room rent. We share a percentage of what you actually take in, so if a month is quiet you pay correspondingly less. We agree the exact split and rhythm together, in writing, before you start.'
-            )
-          }}
-        </app-guide-note>
-
-        <app-guide-note variant="tip" [label]="t('Lieber eine feste Miete?', 'Prefer a fixed rent?')">
+      @if (brief) {
+        <p class="gd-read">
           <span class="lang de">
-            Wer schon Stammkundschaft mitbringt und lieber planbar zahlt, kann den Raum auch zu
-            einer festen Miete nutzen: 65 € für einen einzelnen Tag oder 240 € im Monat für einen
-            festen Tag pro Woche, mehr Tage günstiger.
-            <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Raum mieten in Nürnberg</a>
+            <a [routerLink]="p('/karriere')" fragment="deal">Der ganze Deal Punkt für Punkt</a>.
+            Lieber planbar zahlen?
+            <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Raum fest mieten ab 65 € am Tag</a>.
           </span>
           <span class="lang en">
-            If you already bring regular clients and prefer a predictable cost, you can also use
-            the room at a fixed rent: 65 € for a single day or 240 € a month for one fixed day a
-            week, more days for less per day.
-            <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Rent a room in Nuremberg</a>
+            <a [routerLink]="p('/karriere')" fragment="deal">The whole deal, point by point</a>.
+            Prefer a predictable cost?
+            <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Rent the room from 65 € a day</a>.
           </span>
-        </app-guide-note>
+        </p>
+      } @else {
+        <div class="gd-split">
+          <app-guide-panel [heading]="giveHeading" tone="forest">
+            @for (item of give; track item.title) {
+              <li><strong>{{ item.title }}</strong>: {{ item.text }}</li>
+            }
+          </app-guide-panel>
 
-        <app-guide-note variant="tip" [label]="t('Du bleibst selbständig', 'You stay independent')">
-          {{
-            t(
-              'Eigene Kund:innen, eigene Preise, eigene Werkzeuge, eigenes Google-Profil. Das hält deinen freien Status sauber, Stichwort Scheinselbständigkeit, und sorgt dafür, dass du alles mitnimmst, was du dir aufgebaut hast.',
-              'Your own clients, your own prices, your own tools, your own Google profile. That keeps your freelance status clean, the keyword in Germany being Scheinselbständigkeit, and it means you take everything you build with you.'
-            )
-          }}
-        </app-guide-note>
+          <app-guide-panel
+            [heading]="expectHeading"
+            tone="sage"
+            dots="sand"
+            [revealDelay]="60"
+          >
+            @for (item of expect; track item.title) {
+              <li><strong>{{ item.title }}</strong>: {{ item.text }}</li>
+            }
+          </app-guide-panel>
+        </div>
 
-        <app-guide-note variant="warn" [label]="t('Ehrlich gesagt', 'Honestly')">
-          {{
-            t(
-              'Wir versprechen dir kein festes Einkommen und keine volle Auslastung ab Woche eins. Wir geben dir den Ort, die Werkzeuge und die Sichtbarkeit. Was daraus wird, entscheiden dein Konzept und deine Arbeit.',
-              'We do not promise you a fixed income or a full calendar from week one. We give you the place, the tools and the visibility. What grows out of that is decided by your concept and your work.'
-            )
-          }}
-        </app-guide-note>
-      </div>
+        <div class="gd-read">
+          <app-guide-note variant="win" [label]="t('Keine Miete, kein Fixum', 'No rent, no flat fee')">
+            {{
+              t(
+                'Du zahlst keine Raummiete. Wir teilen uns einen Anteil an dem, was du tatsächlich umsetzt: Läuft ein Monat ruhig, zahlst du entsprechend weniger. Die genaue Aufteilung und den Rhythmus legen wir vor deinem Start gemeinsam und schriftlich fest.',
+                'You pay no room rent. We share a percentage of what you actually take in, so if a month is quiet you pay correspondingly less. We agree the exact split and rhythm together, in writing, before you start.'
+              )
+            }}
+          </app-guide-note>
+
+          <app-guide-note variant="tip" [label]="t('Lieber eine feste Miete?', 'Prefer a fixed rent?')">
+            <span class="lang de">
+              Wer schon Stammkundschaft mitbringt und lieber planbar zahlt, kann den Raum auch zu
+              einer festen Miete nutzen: 65 € für einen einzelnen Tag oder 240 € im Monat für einen
+              festen Tag pro Woche, mehr Tage günstiger.
+              <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Raum mieten in Nürnberg</a>
+            </span>
+            <span class="lang en">
+              If you already bring regular clients and prefer a predictable cost, you can also use
+              the room at a fixed rent: 65 € for a single day or 240 € a month for one fixed day a
+              week, more days for less per day.
+              <a [routerLink]="p('/karriere/raum-mieten-nuernberg')">Rent a room in Nuremberg</a>
+            </span>
+          </app-guide-note>
+
+          <app-guide-note variant="tip" [label]="t('Du bleibst selbständig', 'You stay independent')">
+            {{
+              t(
+                'Eigene Kund:innen, eigene Preise, eigene Werkzeuge, eigenes Google-Profil. Das hält deinen freien Status sauber, Stichwort Scheinselbständigkeit, und sorgt dafür, dass du alles mitnimmst, was du dir aufgebaut hast.',
+                'Your own clients, your own prices, your own tools, your own Google profile. That keeps your freelance status clean, the keyword in Germany being Scheinselbständigkeit, and it means you take everything you build with you.'
+              )
+            }}
+          </app-guide-note>
+
+          <app-guide-note variant="warn" [label]="t('Ehrlich gesagt', 'Honestly')">
+            {{
+              t(
+                'Wir versprechen dir kein festes Einkommen und keine volle Auslastung ab Woche eins. Wir geben dir den Ort, die Werkzeuge und die Sichtbarkeit. Was daraus wird, entscheiden dein Konzept und deine Arbeit.',
+                'We do not promise you a fixed income or a full calendar from week one. We give you the place, the tools and the visibility. What grows out of that is decided by your concept and your work.'
+              )
+            }}
+          </app-guide-note>
+        </div>
+      }
     </app-guide-section>
   `,
 })
@@ -106,6 +124,8 @@ export class KarriereDealComponent {
   /** Ordnungsnummer des Abschnitts auf der jeweiligen Seite. */
   @Input() index = '03';
   @Input() sectionId = 'deal';
+  /** Kurzfassung für eine Stellenseite; leer = der vollständige Deal. */
+  @Input() brief = '';
 
   private readonly language = inject(LanguageService);
 

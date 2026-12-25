@@ -93,7 +93,7 @@ export class KoerperbehandlungenComponent implements OnInit, OnDestroy {
           description,
           inLanguage: this.language.lang(),
           datePublished: '2026-07-24',
-          dateModified: '2026-07-24',
+          dateModified: '2026-12-25',
           image: ['https://farewell.salon/assets/images/treatment/kavitation3.webp'],
           author: { '@id': 'https://farewell.salon/#organization' },
           publisher: { '@id': 'https://farewell.salon/#organization' },
