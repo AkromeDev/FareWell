@@ -3,7 +3,7 @@
  * Ästhetische Medizin (/behandlungen/aesthetische-medizin) und für seinen
  * Abschnitt in der Preisliste (/price). Ein Preis wird nur hier geändert.
  */
-import { Bi, LIPS_SPECIAL } from '../promotions/promotion-page.model';
+import { Bi } from '../promotions/promotion-page.model';
 
 /** Eine Zeile der Preisliste: Startpreis („ab“) in Euro, optional mit Zusatz und Einheit. */
 export interface TreatmentItem {
@@ -89,7 +89,7 @@ export const TREATMENT_GROUPS: TreatmentGroup[] = [
     },
     items: [
       { name: { de: 'Lippen, 0,5 ml', en: 'Lips, 0.5 ml' }, priceFrom: 159 },
-      { name: { de: 'Lippen, 1 ml', en: 'Lips, 1 ml' }, detail: LIPS_SPECIAL.label, priceFrom: LIPS_SPECIAL.price, fixed: true, was: LIPS_SPECIAL.was },
+      { name: { de: 'Lippen, 1 ml', en: 'Lips, 1 ml' }, priceFrom: 249, fixed: true }, // Lips Special (180 €) beendet am 24.12.2026 (JC)
       { name: { de: 'Russian Lips, 1 ml', en: 'Russian lips, 1 ml' }, priceFrom: 249, fixed: true },
       { name: { de: 'Kinnaufbau', en: 'Chin augmentation' }, priceFrom: 249, fixed: true },
       { name: { de: 'Jawline Contouring', en: 'Jawline contouring' }, priceFrom: 250 },

@@ -37,3 +37,8 @@
 /tr/behandlungen/massage                    /tr/price#massage-nikolaj    301
 /tr/behandlungen/wellness-massage           /tr/price#massage-nikolaj    301
 /tr/behandlungen/therapeutische-massage     /tr/price#massage-nikolaj    301
+
+# The Lips Special (Dr. Leo, lips 1 ml for 180 € instead of 249 €) ended on
+# 24.12.2026 (JC); its ad page leads to his hyaluronic acid prices.
+/promotionen/lippen-nuernberg       /behandlungen/aesthetische-medizin#leistung-filler       301
+/en/promotionen/lippen-nuernberg    /en/behandlungen/aesthetische-medizin#leistung-filler    301
