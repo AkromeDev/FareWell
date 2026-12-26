@@ -59,8 +59,24 @@ async function fetchReviews() {
   return res.json();
 }
 
+/**
+ * A review that opens with a chatbot's own reply ("Gerne! Hier ist eine ... Rezension:") reads as
+ * invented, so the site does not show it. It stays on Google, and the rating and count stay Google's.
+ */
+const CHATBOT_REPLY =
+  /^\s*(gerne|natürlich|klar|sure|certainly|of course)\b[^\n]{0,80}\b(rezension|bewertung|review)\b[^\n]{0,20}:/i;
+
+const isChatbotReply = (review) =>
+  CHATBOT_REPLY.test(review?.originalText?.text ?? review?.text?.text ?? "");
+
 async function main() {
   const data = await fetchReviews();
+
+  const all = data?.reviews ?? [];
+  data.reviews = all.filter((review) => !isChatbotReply(review));
+  if (data.reviews.length < all.length) {
+    console.log(`ℹ️  Left out ${all.length - data.reviews.length} review(s) that open with a chatbot reply.`);
+  }
 
   // Shape matches what GoogleReviewsComponent expects ({ source, data, fetchedAt }).
   const payload = {
