@@ -5,8 +5,8 @@
     [tagline]="t('Sanft in Form.', 'Softly sculpted.')"
     [lead]="
       t(
-        'Kavitation, Ultraschall-Fettreduktion und Cellulite-Behandlung arbeiten alle mit Ultraschall am Körper, sanft, nicht-invasiv und ohne Ausfallzeit. Hier erfährst du, wie sie wirken, wie oft du kommst und für wen sie nicht geeignet sind.',
-        'Cavitation, ultrasound fat reduction and cellulite treatment all work with ultrasound on the body, gentle, non-invasive and with no downtime. Here you learn how they work, how often you come and who they are not suitable for.'
+        'Bei FareWell in Nürnberg heißt diese Behandlung Body Forming: Ultraschall Kavitation und Radiofrequenz, sanft, nicht-invasiv und ohne Ausfallzeit. Hier erfährst du, wie sie wirkt, wie oft du kommst und für wen sie nicht geeignet ist.',
+        'At FareWell in Nuremberg this treatment is called body forming: ultrasound cavitation and radio frequency, gentle, non-invasive and with no downtime. Here you learn how it works, how often you come and who it is not suitable for.'
       )
     "
   />
@@ -19,14 +19,14 @@
         <p class="gd-kick" appReveal>{{ t('Kurz gesagt', 'In short') }}</p>
         <p class="gd-lede" appReveal [revealDelay]="60">
           <span class="lang de">
-            Diese Behandlungen sind ein kosmetisches Body-Treatment, keine Abnehmbehandlung. Als Kur
-            über mehrere Sitzungen im Abstand von 2–4 Tagen können sie die Kontur unterstützen und das
-            Hautbild glätten, ehrlich gesagt versprechen sie nicht mehr.
+            Body Forming ist eine kosmetische Behandlung, keine Abnehmbehandlung. Als Kur über mehrere
+            Sitzungen im Abstand von 2–4 Tagen kann es die Kontur unterstützen und das Hautbild
+            glätten. Zentimeter oder Kilos versprechen wir dir bei FareWell nicht.
           </span>
           <span class="lang en">
-            These treatments are a cosmetic body treatment, not a weight-loss treatment. As a course
-            over several sessions spaced 2–4 days apart, they can support your contour and smooth the
-            look of your skin, and honestly they promise nothing more.
+            Body forming is a cosmetic treatment, not a weight-loss treatment. As a course over
+            several sessions spaced 2–4 days apart, it can support your contour and smooth the look of
+            your skin. At FareWell we do not promise you centimetres or kilos.
           </span>
         </p>
         <p appReveal [revealDelay]="120" style="color: var(--gd-muted)">
@@ -55,14 +55,18 @@
       <div class="gd-read">
         <p appReveal>
           <span class="lang de">
-            Bei allen drei Anwendungen werden gezielt Ultraschallwellen in das Gewebe abgegeben. Dabei
-            entstehen feine Mikro-Impulse, die den gewünschten Effekt unterstützen. Das Ganze ist
-            nicht-invasiv: ganz ohne Nadeln, OP oder Ausfallzeit.
+            Wir geben Ultraschallwellen gezielt in das Gewebe ab, dabei entstehen feine Mikro-Impulse.
+            Die Radiofrequenz wärmt das Gewebe zusätzlich. Bei FareWell am Frauentorgraben 5 buchst du
+            nach Zeit, 30, 60 oder 90 Minuten, und jede Zone kostet gleich viel, auch die
+            Cellulite-Behandlung. Was genau, steht in der
+            <a [routerLink]="p('/price')" fragment="body-forming">Preisliste</a>.
           </span>
           <span class="lang en">
-            In all three applications, ultrasound waves are directed precisely into the tissue. This
-            creates fine micro-impulses that support the desired effect. The whole thing is
-            non-invasive: entirely without needles, surgery or downtime.
+            We direct ultrasound waves precisely into the tissue, which creates fine micro-impulses.
+            The radio frequency additionally warms the tissue. At FareWell, Frauentorgraben 5, you book
+            by time, 30, 60 or 90 minutes, and every area costs the same, including the cellulite
+            treatment. The amounts are in the
+            <a [routerLink]="p('/price')" fragment="body-forming">price list</a>.
           </span>
         </p>
         <app-guide-note variant="rule" [label]="t('Ehrlich gesagt', 'To be honest')">
@@ -181,6 +185,10 @@
             <span class="lang en">Slight redness, a feeling of warmth or tingling are normal and fade quickly.</span>
           </li>
           <li>
+            <span class="lang de">Manche hören durch den Ultraschall kurz ein leises Piepen im Ohr, das schnell wieder verschwindet.</span>
+            <span class="lang en">Some people hear a soft ringing in the ear from the ultrasound, which quickly fades again.</span>
+          </li>
+          <li>
             <span class="lang de">Weiter viel trinken hilft dem Körper, die Ergebnisse zu unterstützen.</span>
             <span class="lang en">Keep drinking plenty of water to help your body support the results.</span>
           </li>
@@ -204,20 +212,20 @@
         </app-guide-note>
         <ul class="gd-ticks" appReveal>
           <li>
-            <span class="lang de">Während der Schwangerschaft.</span>
-            <span class="lang en">During pregnancy.</span>
+            <span class="lang de">In der Schwangerschaft und Stillzeit.</span>
+            <span class="lang en">During pregnancy or breastfeeding.</span>
           </li>
           <li>
-            <span class="lang de">Bei Herzschrittmacher, schweren Herz-Kreislauf-Erkrankungen oder akuten Entzündungen.</span>
-            <span class="lang en">With a pacemaker, severe cardiovascular conditions or acute inflammation.</span>
+            <span class="lang de">Mit Herzschrittmacher oder Metallimplantaten in der Zone, bei Herz-Kreislauf-Erkrankungen oder akuten Entzündungen.</span>
+            <span class="lang en">With a pacemaker or metal implants in the area, cardiovascular conditions or acute inflammation.</span>
           </li>
           <li>
             <span class="lang de">Bei akuten Infekten, Fieber, offenen Wunden, Hautentzündungen oder frischen Narben im Bereich.</span>
             <span class="lang en">With acute infections, fever, open wounds, skin inflammation or fresh scars in the area.</span>
           </li>
           <li>
-            <span class="lang de">Bei schweren Leber- oder Nierenerkrankungen.</span>
-            <span class="lang en">With severe liver or kidney disease.</span>
+            <span class="lang de">Bei Erkrankungen von Leber oder Nieren und bei Blutgerinnungsstörungen.</span>
+            <span class="lang en">With liver or kidney conditions or blood-clotting disorders.</span>
           </li>
           <li>
             <span class="lang de">Bei einer Krebserkrankung oder in der Nachsorge nur nach ärztlicher Rücksprache.</span>

@@ -7,8 +7,8 @@
     "
     [heading]="
       t(
-        'Physiotherapeut:in in Nürnberg: deine eigene kleine Praxis',
-        'Physiotherapist in Nuremberg: your own little practice'
+        'Physiotherapeut:in in Nürnberg: privat behandeln, ohne Rezept',
+        'Physiotherapist in Nuremberg: private work, no prescriptions'
       )
     "
     tagline="Für immer sanft."
@@ -34,31 +34,32 @@
         <p class="gd-kick" appReveal>{{ t("Kurz gesagt", "In short") }}</p>
         <p class="gd-lede" appReveal [revealDelay]="60">
           <span class="lang de">
-            Du führst deine eigene kleine Praxis mitten in FareWell. Du bringst
-            den Befund und die Hände, wir kümmern uns um alles drumherum: Raum,
-            Website, Buchung und die Werkzeuge fürs Marketing.
+            Du behandelst Menschen, die selbst zahlen, in deinem Tempo und zu
+            deinem Preis. Du bringst den Befund und die Hände mit, von uns
+            kommen der Raum am Frauentorgraben, die Online-Buchung und deine
+            eigene Seite.
           </span>
           <span class="lang en">
-            You run your own little practice right inside FareWell. You bring
-            the assessment and the hands, we take care of everything around it:
-            the room, the website, the booking system and the marketing tools.
+            You treat people who pay for themselves, at your own pace and at
+            your own price. You bring the assessment and the hands; the room on
+            Frauentorgraben, the online booking and a page of your own come from
+            us.
           </span>
         </p>
         <p appReveal [revealDelay]="120" style="color: var(--gd-muted)">
           <span class="lang de">
-            FareWell ist ein Kosmetikstudio am Frauentorgraben mit Fokus auf
-            moderne Behandlungen. Der Massagebereich läuft davon getrennt und
-            gehört den Selbständigen, die ihn machen. Welche Massagen es
-            aktuell bei uns gibt, steht in unserer
+            Den Behandlungsraum teilst du dir mit selbständigen Masseur:innen,
+            jede und jeder arbeitet auf eigene Rechnung. Die Kosmetik läuft
+            davon getrennt. Zu welchen Preisen hier heute massiert wird, siehst
+            du in unserer
             <a [routerLink]="p('/price')" fragment="massage-nikolaj"
               >Preisliste</a
             >.
           </span>
           <span class="lang en">
-            FareWell is a beauty studio on Frauentorgraben with a focus on
-            modern treatments. The massage side runs separately and belongs to
-            the freelancers who do it. The massages we currently offer are in
-            our
+            You share the treatment room with freelance massage therapists, each
+            working on their own account. The cosmetics side runs separately.
+            What a massage costs here today is in our
             <a [routerLink]="p('/price')" fragment="massage-nikolaj"
               >price list</a
             >.
@@ -66,21 +67,18 @@
         </p>
         <p appReveal [revealDelay]="180" style="color: var(--gd-muted)">
           <span class="lang de">
-            Du bist blind oder sehbehindert? Dann gibt es zusätzlich
+            Blinde und sehbehinderte Physiotherapeut:innen finden Antworten auf
+            ihre Fragen auf
             <a [routerLink]="p('/karriere/masseur-bademeister-blind-nuernberg')"
-              >eine eigene Stellenseite für blinde und sehbehinderte
-              Masseur:innen, medizinische Bademeister:innen und
-              Physiotherapeut:innen</a
-            >. Sie beantwortet die praktischen Fragen direkt, und dort ist auch
-            eine Festanstellung möglich.
+              >einer eigenen Stellenseite</a
+            >, dort auch mit der Möglichkeit einer Festanstellung.
           </span>
           <span class="lang en">
-            Are you blind or visually impaired? There is also
+            Blind and visually impaired physiotherapists will find their
+            questions answered on
             <a [routerLink]="p('/karriere/masseur-bademeister-blind-nuernberg')"
-              >a dedicated page for blind and visually impaired massage
-              therapists, medical bath attendants and physiotherapists</a
-            >. It answers the practical questions directly, and permanent
-            employment is possible there too.
+              >a page of their own</a
+            >, where permanent employment is possible too.
           </span>
         </p>
       </div>
@@ -144,45 +142,43 @@
           [label]="t('Alles im Detail nachlesen', 'Read every detail')"
         >
           <span class="lang de">
-            Wie die Zusammenarbeit konkret abläuft — Probe-Session, Abrechnung
-            mit Rechenbeispiel, Kundengewinnung und der geteilte Raum — steht
-            ausführlich in unserem
+            Probe-Session, Abrechnung mit Rechenbeispiel und der geteilte Raum:
+            Das alles steht in unserem
             <a [routerLink]="p('/karriere/masseur-nuernberg/onboarding')"
               >Onboarding-Leitfaden für Masseur:innen</a
-            >. Er gilt für dich genauso und ist öffentlich, damit du vor dem
-            Erstgespräch weißt, worauf du dich einlässt.
+            >, und es gilt für dich genauso. Lies ihn ruhig vor dem
+            Erstgespräch, er ist öffentlich.
           </span>
           <span class="lang en">
-            How the collaboration works in practice — trial session, settlement
-            with a worked example, winning clients and the shared room — is
-            described in detail in our
+            Trial session, settlement with a worked example and the shared room:
+            all of it is in our
             <a [routerLink]="p('/karriere/masseur-nuernberg/onboarding')"
               >onboarding guide for massage therapists</a
-            >. It applies to you in exactly the same way and it is public, so
-            you know what you are signing up for before the first conversation.
+            >, and it applies to you in the same way. Feel free to read it
+            before the first conversation, it is public.
           </span>
         </app-guide-note>
       </div>
     </app-guide-section>
 
-    <app-karriere-zeiten [role]="role" index="03" />
+    <app-karriere-zeiten [role]="role" index="03" [note]="config.hoursNote ?? ''" />
 
-    <app-karriere-deal index="04" />
+    <app-karriere-deal index="04" [brief]="config.deal" />
 
-    <app-karriere-kanaele [role]="role" index="05" />
+    <app-karriere-kanaele [role]="role" index="05" [brief]="config.channels" />
 
     <app-karriere-faq index="06" [entries]="faq" />
 
     <app-karriere-apply [subject]="applySubject" [startDate]="jobStartDate">
       <span class="lang de">
-        Interesse? Dann freuen wir uns über eine kurze Nachricht mit ein paar
-        Worten zu dir und deiner Erfahrung. Wir melden uns und laden dich zum
+        Schreib uns kurz, wo du gelernt hast, womit du am liebsten arbeitest und ob
+        du neben einer Praxis anfangen willst. Wir melden uns und laden dich zum
         Erstgespräch ein.
       </span>
       <span class="lang en">
-        Interested? Then we would be glad to receive a short message with a few
-        words about you and your experience. We will get back to you and invite
-        you for a first conversation.
+        Write us a short note on where you trained, what you like working on most
+        and whether you want to start alongside a practice. We will get back to
+        you and invite you for a first conversation.
       </span>
     </app-karriere-apply>
 

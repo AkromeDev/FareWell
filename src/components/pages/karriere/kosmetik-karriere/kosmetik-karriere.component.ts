@@ -5,7 +5,7 @@ import { GUIDE_COMPONENTS, type GuideStat } from 'src/components/molecules/guide
 import { KARRIERE_COMPONENTS, type KarriereRole } from 'src/components/molecules/karriere';
 import { KarriereDetailPage } from '../shared/karriere-detail-page';
 import { KarriereJobConfig } from '../shared/karriere-seo';
-import { karriereFaqEntries, zeitStat } from '../shared/karriere-content';
+import { zeitStat } from '../shared/karriere-content';
 
 const PAGE_PATH = '/karriere/kosmetik-nuernberg';
 
@@ -116,40 +116,46 @@ export class KosmetikKarriereComponent extends KarriereDetailPage {
           'A genuine liking for honest advice rather than sales pressure'
         ),
       ],
-      faq: karriereFaqEntries(t, {
-        extra: [
-          {
-            question: t(
-              'Kann ich eigene Geräte und Produkte mitbringen?',
-              'Can I bring my own devices and products?'
-            ),
-            answer: t(
-              'Ja. Pflegeprodukte und Verbrauchsmaterial für deine eigenen Behandlungen bringst du selbst mit. Wenn du mit eigenen Geräten arbeiten willst, sprechen wir vorher über Platz, Strom und Lagerung. Die vorhandene Ausstattung des Studios darfst du im Rahmen deiner Qualifikation und der gesetzlichen Vorgaben mitnutzen.',
-              'Yes. You bring your own care products and consumables for your own treatments. If you want to work with your own devices, we talk about space, power and storage beforehand. You may also use the studio’s existing equipment, within the limits of your qualification and the legal requirements.'
-            ),
-          },
-          {
-            question: t(
-              'Mache ich dem bestehenden FareWell-Angebot Konkurrenz?',
-              'Would I be competing with FareWell’s existing services?'
-            ),
-            answer: t(
-              'Nein, und das ist uns wichtig. Bei uns behandelt immer nur eine Kosmetikerin zur gleichen Zeit, der Raum ist auf eine Person ausgelegt. Deine festen Zeitfenster und dein Schwerpunkt werden deshalb im Erstgespräch so abgestimmt, dass sie das bestehende Angebot ergänzen statt es zu doppeln.',
-              'No, and that matters to us. Only one beautician ever treats at a time here; the room is set up for one person. So we align your fixed time slots and your focus at the first meeting, in a way that complements the existing offering rather than duplicating it.'
-            ),
-          },
-          {
-            question: t(
-              'Brauche ich die Fachkunde nach NiSV?',
-              'Do I need the NiSV competence certificate?'
-            ),
-            answer: t(
-              'Das hängt davon ab, was du anbietest. Für Behandlungen mit Laser, IPL, Hochfrequenz oder vergleichbaren Geräten verlangt die NiSV, die Verordnung zum Schutz vor nichtionisierender Strahlung, einen Fachkundenachweis. Für klassische Kosmetik ohne solche Geräte brauchst du ihn nicht. Was für dein Konzept gilt, schauen wir uns im Erstgespräch gemeinsam an.',
-              'That depends on what you offer. For treatments using lasers, IPL, high frequency or comparable devices, the German NiSV regulation on protection against non-ionising radiation requires a competence certificate. For classic cosmetics without such devices you do not need one. We look at what applies to your concept together at the first meeting.'
-            ),
-          },
-        ],
-      }),
+      deal: t(
+        'Bei uns behandelt immer nur eine Kosmetikerin zur gleichen Zeit, in deinen Fenstern gehört der Raum also dir. Die Ausstattung des Studios darfst du im Rahmen deiner Qualifikation mitnutzen, Pflegeprodukte und Verbrauchsmaterial bringst du selbst mit. Statt Miete zahlst du einen Anteil an dem, was du umsetzt, und den legen wir vor deinem Start schriftlich fest. Preise, Marke und Kund:innen sind deine, und du nimmst sie mit, wenn du weiterziehst.',
+        'Only one beautician ever treats at a time here, so during your slots the room is yours. You may use the studio’s equipment within the limits of your qualification, and you bring your own care products and consumables. Instead of rent you pay a share of what you take in, which we agree in writing before you start. The prices, the brand and the clients are yours, and you take them with you if you move on.'
+      ),
+      channels: t(
+        'Dein Schwerpunkt bekommt eine eigene Seite auf farewell.salon und ein Google-Profil auf deinen Namen. Wenn es schneller gehen soll, kommen Google Ads mit deinem Budget oder Groupon dazu. Von einer Behandlung für 90 € bleiben dir über Groupon rund 49 €, und davon nehmen wir nichts. Verdient wird später, wenn jemand zum vollen Preis wiederkommt.',
+        'Your focus gets its own page on farewell.salon and a Google profile in your name. If you want it to go faster, Google Ads on your own budget or Groupon can be added. Out of a €90 treatment sold through Groupon about €49 stays with you, and we take nothing from it. The earning happens later, when somebody comes back at the full price.'
+      ),
+      faq: [
+        {
+          question: t(
+            'Kann ich eigene Geräte und Produkte mitbringen?',
+            'Can I bring my own devices and products?'
+          ),
+          answer: t(
+            'Ja. Pflegeprodukte und Verbrauchsmaterial für deine eigenen Behandlungen bringst du selbst mit. Wenn du mit eigenen Geräten arbeiten willst, sprechen wir vorher über Platz, Strom und Lagerung. Die vorhandene Ausstattung des Studios darfst du im Rahmen deiner Qualifikation und der gesetzlichen Vorgaben mitnutzen.',
+            'Yes. You bring your own care products and consumables for your own treatments. If you want to work with your own devices, we talk about space, power and storage beforehand. You may also use the studio’s existing equipment, within the limits of your qualification and the legal requirements.'
+          ),
+        },
+        {
+          question: t(
+            'Mache ich dem bestehenden FareWell-Angebot Konkurrenz?',
+            'Would I be competing with FareWell’s existing services?'
+          ),
+          answer: t(
+            'Nein, und das ist uns wichtig. Bei uns behandelt immer nur eine Kosmetikerin zur gleichen Zeit, der Raum ist auf eine Person ausgelegt. Deine festen Zeitfenster und dein Schwerpunkt werden deshalb im Erstgespräch so abgestimmt, dass sie das bestehende Angebot ergänzen statt es zu doppeln.',
+            'No, and that matters to us. Only one beautician ever treats at a time here; the room is set up for one person. So we align your fixed time slots and your focus at the first meeting, in a way that complements the existing offering rather than duplicating it.'
+          ),
+        },
+        {
+          question: t(
+            'Brauche ich die Fachkunde nach NiSV?',
+            'Do I need the NiSV competence certificate?'
+          ),
+          answer: t(
+            'Das hängt davon ab, was du anbietest. Für Behandlungen mit Laser, IPL, Hochfrequenz oder vergleichbaren Geräten verlangt die NiSV, die Verordnung zum Schutz vor nichtionisierender Strahlung, einen Fachkundenachweis. Für klassische Kosmetik ohne solche Geräte brauchst du ihn nicht. Was für dein Konzept gilt, schauen wir uns im Erstgespräch gemeinsam an.',
+            'That depends on what you offer. For treatments using lasers, IPL, high frequency or comparable devices, the German NiSV regulation on protection against non-ionising radiation requires a competence certificate. For classic cosmetics without such devices you do not need one. We look at what applies to your concept together at the first meeting.'
+          ),
+        },
+      ],
     };
   }
 }

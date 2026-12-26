@@ -5,7 +5,7 @@ import { GUIDE_COMPONENTS, type GuideStat } from 'src/components/molecules/guide
 import { KARRIERE_COMPONENTS, type KarriereRole } from 'src/components/molecules/karriere';
 import { KarriereDetailPage } from '../shared/karriere-detail-page';
 import { KarriereJobConfig } from '../shared/karriere-seo';
-import { karriereFaqEntries, kursPlattformFaq, kursZeitStat } from '../shared/karriere-content';
+import { kursZeitStat } from '../shared/karriere-content';
 
 const PAGE_PATH = '/karriere/yoga-nuernberg';
 
@@ -120,41 +120,46 @@ export class YogaKarriereComponent extends KarriereDetailPage {
           'Reliability when it comes to agreed times'
         ),
       ],
-      faq: karriereFaqEntries(t, {
-        extra: [
-          {
-            question: t(
-              'Wo finden die Stunden statt, und wie viele Teilnehmende passen hinein?',
-              'Where do the classes take place, and how many participants fit in?'
-            ),
-            answer: t(
-              'Wir haben einen ruhigen Raum im Studio, ausgelegt für kleine Gruppen und Einzelstunden, keinen großen Kursraum. Wie viele Matten realistisch hineinpassen, schauen wir uns beim Probetag gemeinsam an, damit du dein Format danach planen kannst.',
-              'We have a quiet room inside the studio, suited to small groups and one-to-one sessions rather than a large class hall. How many mats realistically fit is something we look at together on the trial day, so you can plan your format around it.'
-            ),
-          },
-          kursPlattformFaq(t),
-          {
-            question: t(
-              'Kann ich Kurse und Einzelstunden mischen?',
-              'Can I mix courses and one-to-one sessions?'
-            ),
-            answer: t(
-              'Ja. Ob feste Kursreihe, offene Stunden oder Einzelsessions: Das Format entwickelst du. Wir bilden es im Buchungssystem Salonkee ab, damit deine Teilnehmenden online buchen können.',
-              'Yes. Whether a fixed course series, drop-in classes or one-to-one sessions: you develop the format. We map it into the Salonkee booking system so your participants can book online.'
-            ),
-          },
-          {
-            question: t(
-              'Muss ich Matten und Material selbst stellen?',
-              'Do I have to provide mats and equipment myself?'
-            ),
-            answer: t(
-              'Am Anfang ja: Matten und Kleinmaterial bringst du mit. Sobald dein Angebot läuft und feste Zeiten hat, sprechen wir darüber, was sich sinnvoll fest im Raum lagern lässt.',
-              'At the start, yes: you bring mats and small equipment. As soon as your offering is running with fixed times, we talk about what makes sense to store permanently in the room.'
-            ),
-          },
-        ],
-      }),
+      deal: t(
+        'Auch wenn am Anfang nur drei Matten liegen, zahlst du keine Miete: FareWell bekommt einen Anteil an dem, was deine Stunden wirklich einbringen, und den legen wir vor der ersten Stunde schriftlich fest. Raum, Online-Buchung und deine eigene Seite stellen wir, Matten und Kleinmaterial bringst du zu Beginn mit. Stil, Preis und Kursformat bestimmst du.',
+        'Even if only three mats are out at the beginning, you pay no rent: FareWell gets a share of what your classes really bring in, and we agree it in writing before the first class. We provide the room, the online booking and your own page; you bring mats and small equipment at the start. Style, price and class format are up to you.'
+      ),
+      channels: t(
+        'Neben Urban Sports Club kannst du auch Groupon nutzen: Von einem Kursplatz für 18 € bleiben dir dort gut 9 €, und wir nehmen davon nichts. Beides ist für die ersten Wochen gedacht. Danach tragen dich Teilnehmende, die deine Stunde regulär über Salonkee buchen, und ein Google-Profil mit Bewertungen auf deinen Namen.',
+        'Alongside Urban Sports Club you can also use Groupon: out of an €18 class spot a little over €9 stays with you, and we take nothing from it. Both are meant for the first weeks. After that you are carried by participants who book your class regularly through Salonkee, and by a Google profile with reviews in your name.'
+      ),
+      faq: [
+        {
+          question: t(
+            'Wo finden die Stunden statt, und wie viele Teilnehmende passen hinein?',
+            'Where do the classes take place, and how many participants fit in?'
+          ),
+          answer: t(
+            'Wir haben einen ruhigen Raum im Studio, ausgelegt für kleine Gruppen und Einzelstunden, keinen großen Kursraum. Wie viele Matten realistisch hineinpassen, schauen wir uns beim Probetag gemeinsam an, damit du dein Format danach planen kannst.',
+            'We have a quiet room inside the studio, suited to small groups and one-to-one sessions rather than a large class hall. How many mats realistically fit is something we look at together on the trial day, so you can plan your format around it.'
+          ),
+        },
+        {
+          question: t(
+            'Kann ich Kurse und Einzelstunden mischen?',
+            'Can I mix courses and one-to-one sessions?'
+          ),
+          answer: t(
+            'Ja. Ob feste Kursreihe, offene Stunden oder Einzelsessions: Das Format entwickelst du. Wir bilden es im Buchungssystem Salonkee ab, damit deine Teilnehmenden online buchen können.',
+            'Yes. Whether a fixed course series, drop-in classes or one-to-one sessions: you develop the format. We map it into the Salonkee booking system so your participants can book online.'
+          ),
+        },
+        {
+          question: t(
+            'Muss ich Matten und Material selbst stellen?',
+            'Do I have to provide mats and equipment myself?'
+          ),
+          answer: t(
+            'Am Anfang ja: Matten und Kleinmaterial bringst du mit. Sobald dein Angebot läuft und feste Zeiten hat, sprechen wir darüber, was sich sinnvoll fest im Raum lagern lässt.',
+            'At the start, yes: you bring mats and small equipment. As soon as your offering is running with fixed times, we talk about what makes sense to store permanently in the room.'
+          ),
+        },
+      ],
     };
   }
 }

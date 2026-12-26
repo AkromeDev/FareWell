@@ -160,13 +160,17 @@ interface ZeitTableRow {
       </div>
 
       <div class="gd-read">
-        <p>{{ rhythmText }}</p>
-        <p>{{ ownText }}</p>
+        @if (role === 'uebersicht') {
+          <p>{{ rhythmText }}</p>
+        }
+        <p>{{ note || ownText }}</p>
         <p>{{ rulesText }}</p>
 
-        <app-guide-note variant="win" [label]="t('Aktuell reserviert', 'Currently reserved')">
-          {{ reservedText }}
-        </app-guide-note>
+        @if (role === 'uebersicht') {
+          <app-guide-note variant="win" [label]="t('Aktuell reserviert', 'Currently reserved')">
+            {{ reservedText }}
+          </app-guide-note>
+        }
       </div>
     </app-guide-section>
   `,
@@ -358,6 +362,8 @@ export class KarriereZeitenComponent {
   @Input() role: KarriereRole = 'kurs';
   @Input() index = '03';
   @Input() sectionId = 'zeiten';
+  /** Eigener Absatz, wenn sich zwei Berufe eine Rolle teilen (Physio, Tanz). */
+  @Input() note = '';
 
   readonly lanes = LANE_ORDER;
 
@@ -509,8 +515,9 @@ export class KarriereZeitenComponent {
   }
 
   /**
-   * Der Rahmen des Hauses — für alle Rollen derselbe Absatz. Formuliert
-   * bewusst als „geöffnet“, nicht als „läuft“: Es sind Fenster, keine Schichten.
+   * Der Rahmen des Hauses, nur auf der Übersicht: Auf den Stellenseiten zählt
+   * das eigene Fenster, die anderen Spuren zeigt das Raster. Formuliert bewusst
+   * als „geöffnet“, nicht als „läuft“: Es sind Fenster, keine Schichten.
    */
   get rhythmText(): string {
     return this.t(
@@ -571,7 +578,7 @@ export class KarriereZeitenComponent {
             'One rule applies in favour of quiet: as soon as a massage or an injection treatment is booked with you, no yoga or dance class can take place at the same time. Treatments come before noise, not the other way round.'
           );
 
-    return shared + noise;
+    return this.role === 'uebersicht' ? shared + noise : noise;
   }
 
   get reservedText(): string {

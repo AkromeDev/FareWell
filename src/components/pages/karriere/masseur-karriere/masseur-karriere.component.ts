@@ -5,7 +5,7 @@ import { GUIDE_COMPONENTS, type GuideStat } from 'src/components/molecules/guide
 import { KARRIERE_COMPONENTS, type KarriereRole } from 'src/components/molecules/karriere';
 import { KarriereDetailPage } from '../shared/karriere-detail-page';
 import { KarriereJobConfig } from '../shared/karriere-seo';
-import { karriereFaqEntries, zeitStat } from '../shared/karriere-content';
+import { zeitStat } from '../shared/karriere-content';
 
 const PAGE_PATH = '/karriere/masseur-nuernberg';
 
@@ -112,45 +112,51 @@ export class MasseurKarriereComponent extends KarriereDetailPage {
         ),
         t('Professioneller Umgang mit Kund:innen', 'A professional approach with clients'),
       ],
-      faq: karriereFaqEntries(t, {
-        extra: [
-          {
-            question: t(
-              'Wo finde ich die konkreten Zahlen zur Abrechnung?',
-              'Where do I find the concrete numbers on settlement?'
-            ),
-            answer: t(
-              'In unserem Onboarding-Leitfaden für Masseur:innen. Dort stehen die Aufteilung mit Rechenbeispiel, die drei Wege zu neuen Kund:innen und alles rund um den geteilten Raum ausführlich beschrieben, auf Deutsch und auf Englisch.',
-              'In our onboarding guide for massage therapists. It describes the split with a worked example, the three ways to win new clients and everything about the shared room in detail, in German and in English.'
-            ),
-            linkPath: '/karriere/masseur-nuernberg/onboarding',
-            linkLabel: t(
-              'Zum Onboarding-Leitfaden für Masseur:innen',
-              'To the onboarding guide for massage therapists'
-            ),
-          },
-          {
-            question: t(
-              'Muss ich Massageöl und Material selbst mitbringen?',
-              'Do I have to bring my own massage oil and supplies?'
-            ),
-            answer: t(
-              'Aromaöle stellen wir. Deine Verbrauchsmaterialien und dein Massageöl bringst du mit; weil sich mehrere den Raum teilen, klärt ihr untereinander, ob ihr eine Flasche teilt oder jede und jeder die eigene mitbringt. Die Wäsche ist geregelt, du stellst am Ende deiner Schicht nur die Maschine an.',
-              'We provide the aroma oils. You bring your own consumables and your massage oil; since several of you share the room, you sort out among yourselves whether to share a bottle or each bring your own. Laundry is taken care of, you just start the machine at the end of your shift.'
-            ),
-          },
-          {
-            question: t(
-              'Wie viele arbeiten im Massageraum?',
-              'How many people work in the massage room?'
-            ),
-            answer: t(
-              'Mehrere Selbständige teilen sich den Massageraum. Deine festen wöchentlichen Zeitfenster legen wir deshalb gemeinsam fest, damit Raum und Buchungskalender für alle sauber bleiben.',
-              'Several freelancers share the massage room. That is why we agree your fixed weekly time slots together, so the room and the booking calendar stay clean for everyone.'
-            ),
-          },
-        ],
-      }),
+      deal: t(
+        'Du zahlst für den Massageraum keine Miete und kein Fixum, sondern einen Anteil an dem, was du tatsächlich einnimmst: Läuft ein Monat ruhig, zahlst du entsprechend weniger. Wie wir teilen, siehst du mit Rechenbeispiel im Onboarding-Leitfaden, und vor deinem Start halten wir es schriftlich fest. Deine Massagen stehen mit deinen Preisen in Salonkee und auf deiner eigenen Seite, die Wäsche ist geregelt. Ein festes Einkommen versprechen wir dir nicht.',
+        'You pay no rent and no flat fee for the massage room, but a share of what you actually take in: if a month is quiet, you pay correspondingly less. The onboarding guide shows how we split it with a worked example, and we put it in writing before you start. Your massages are in Salonkee and on your own page at your prices, and the laundry is taken care of. We do not promise you a fixed income.'
+      ),
+      channels: t(
+        'Groupon füllt einen Massagekalender sehr schnell, manchmal zu schnell: Bei 39% Rabatt bekam unsere erste Masseurin 100 Tickets in weniger als einem Monat, weit mehr als sie bedienen konnte. Deshalb raten wir zu höchstens 30% und deckeln mit dir, wie viele neue Kund:innen du im Monat schaffst. Was Groupon auszahlt, bleibt zu 100% bei dir. Auf Dauer trägt dich dein eigenes Google-Profil, denn die Bewertungen darin gehören dir.',
+        'Groupon fills a massage calendar very fast, sometimes too fast: at 39% off, our first massage therapist received 100 tickets in under a month, far more than she could serve. So we advise 30% at most, and together we cap how many new clients you take on per month. Whatever Groupon pays out stays 100% with you. In the long run your own Google profile carries you, because the reviews in it are yours.'
+      ),
+      faq: [
+        {
+          question: t(
+            'Wo finde ich die konkreten Zahlen zur Abrechnung?',
+            'Where do I find the concrete numbers on settlement?'
+          ),
+          answer: t(
+            'In unserem Onboarding-Leitfaden für Masseur:innen. Dort stehen die Aufteilung mit Rechenbeispiel, die drei Wege zu neuen Kund:innen und alles rund um den geteilten Raum ausführlich beschrieben, auf Deutsch und auf Englisch.',
+            'In our onboarding guide for massage therapists. It describes the split with a worked example, the three ways to win new clients and everything about the shared room in detail, in German and in English.'
+          ),
+          linkPath: '/karriere/masseur-nuernberg/onboarding',
+          linkLabel: t(
+            'Zum Onboarding-Leitfaden für Masseur:innen',
+            'To the onboarding guide for massage therapists'
+          ),
+        },
+        {
+          question: t(
+            'Muss ich Massageöl und Material selbst mitbringen?',
+            'Do I have to bring my own massage oil and supplies?'
+          ),
+          answer: t(
+            'Aromaöle stellen wir. Deine Verbrauchsmaterialien und dein Massageöl bringst du mit; weil sich mehrere den Raum teilen, klärt ihr untereinander, ob ihr eine Flasche teilt oder jede und jeder die eigene mitbringt. Die Wäsche ist geregelt, du stellst am Ende deiner Schicht nur die Maschine an.',
+            'We provide the aroma oils. You bring your own consumables and your massage oil; since several of you share the room, you sort out among yourselves whether to share a bottle or each bring your own. Laundry is taken care of, you just start the machine at the end of your shift.'
+          ),
+        },
+        {
+          question: t(
+            'Wie viele arbeiten im Massageraum?',
+            'How many people work in the massage room?'
+          ),
+          answer: t(
+            'Mehrere Selbständige teilen sich den Massageraum. Deine festen wöchentlichen Zeitfenster legen wir deshalb gemeinsam fest, damit Raum und Buchungskalender für alle sauber bleiben.',
+            'Several freelancers share the massage room. That is why we agree your fixed weekly time slots together, so the room and the booking calendar stay clean for everyone.'
+          ),
+        },
+      ],
     };
   }
 }
