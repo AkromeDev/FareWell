@@ -9,17 +9,24 @@ import {
   GuideStat,
   GuideTocItem,
 } from 'src/components/molecules/guide';
+import { PRICE_TABLES, PriceRow } from 'src/components/pages/price/price-data';
+import { rowName, rowPrice, serviceWithOffers } from 'src/components/pages/price/price-display';
 
 const PAGE_PATH = '/behandlungen/microneedling-radiofrequenz';
 const HERO_IMAGE = 'assets/images/treatment/microneedling2.webp';
 const HERO_IMAGE_URL = `https://farewell.salon/${HERO_IMAGE}`;
 
-const DE_TITLE = 'Radiofrequenz Microneedling Nürnberg | FareWell';
-const EN_TITLE = 'RF Microneedling Nuremberg: Skin Rejuvenation | FareWell';
+/** Radiofrequenz Microneedling, Hautverjüngung bei Salonkee. */
+const BOOKING_HREF = 'https://salonkee.de/checkout/farewell?serviceID=212696';
+/** Tag der letzten Prüfung aller Angaben; steht sichtbar am Ende der Seite. */
+const REVIEWED = '2026-12-27';
+
+const DE_TITLE = 'Radiofrequenz Microneedling Nürnberg ab 180 € | FareWell';
+const EN_TITLE = 'RF Microneedling Nuremberg from €180 | FareWell';
 const DE_DESCRIPTION =
-  'Microneedling mit Radiofrequenz in Nürnberg: Hautverjüngung für Gesicht, Hals, Dekolleté und Brust, ab 180 €. Beratung kostenlos.';
+  'Radiofrequenz Microneedling in Nürnberg: Gesicht 200 €, Hals, Dekolleté oder Brust 180 €. Ablauf, Ausfallzeit, Sitzungen. Beratung kostenlos.';
 const EN_DESCRIPTION =
-  'Radiofrequency microneedling in Nuremberg: skin rejuvenation for face, neck, décolleté and chest, from €180. Book online, free consultation in English.';
+  'RF microneedling in Nuremberg: face €200, neck, décolleté or chest €180. Process, downtime, sessions and prices. Free consultation in English.';
 const HERO_ALT_DE =
   'FareWell Studio in Nürnberg für Microneedling mit Radiofrequenz zur Hautstraffung und Hautbildverbesserung';
 const HERO_ALT_EN =
@@ -42,6 +49,11 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
   private readonly jsonLdId = 'microneedling-schema';
 
   readonly heroImage = HERO_IMAGE;
+  readonly bookingHref = BOOKING_HREF;
+  readonly rows: readonly PriceRow[] = PRICE_TABLES.hautverjuengung.rows;
+
+  /** t als Funktion ohne this, für die Helfer aus price-display.ts. */
+  private readonly translate = (de: string, en: string): string => this.t(de, en);
 
   get lang(): GuideLang {
     return this.language.lang();
@@ -57,6 +69,21 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
 
   p(path: string): string {
     return this.language.localizePath(path);
+  }
+
+  price(row: PriceRow): string {
+    return rowPrice(row, this.lang);
+  }
+
+  label(row: PriceRow): string {
+    return rowName(row, this.translate);
+  }
+
+  get bookingAria(): string {
+    return this.t(
+      'Termin buchen: Online-Buchung bei Salonkee, öffnet in einem neuen Tab',
+      'Book now: online booking at Salonkee, opens in a new tab',
+    );
   }
 
   get stats(): GuideStat[] {
@@ -82,6 +109,8 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
 
   get toc(): GuideTocItem[] {
     return [
+      { id: 'auf-einen-blick', label: this.t('Auf einen Blick', 'At a glance') },
+      { id: 'preise', label: this.t('Preise', 'Prices') },
       { id: 'grundlagen', label: this.t('Was ist RF-Microneedling?', 'What is RF microneedling?') },
       { id: 'wirkung', label: this.t('Wie wirkt es?', 'How it works') },
       { id: 'geeignet', label: this.t('Für wen ist es geeignet?', 'Who it is for') },
@@ -89,30 +118,34 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
       { id: 'sicherheit', label: this.t('Nebenwirkungen & Ausfallzeit', 'Side effects & downtime') },
       { id: 'sitzungen', label: this.t('Wie viele Sitzungen?', 'How many sessions') },
       { id: 'vorbereitung', label: this.t('Wichtige Hinweise', 'Important notes') },
+      { id: 'fragen', label: this.t('Häufige Fragen', 'Common questions') },
     ];
   }
 
   /**
-   * Frage-Antwort-Paare als Klartext für das FAQPage-Schema, inhaltlich
-   * deckungsgleich mit den (als Fragen formulierten) Abschnitten im Template.
+   * Sichtbare Fragen am Seitenende, wortgleich im FAQPage-Schema. Die übrigen
+   * Fragen (Wirkung, Ablauf, Finish) beantworten die Abschnitte darüber.
    */
-  private get faqEntries(): FaqEntry[] {
+  get faqEntries(): FaqEntry[] {
     return [
       {
         question: this.t(
-          'Wie wirkt Microneedling mit Radiofrequenz?',
-          'How does radiofrequency microneedling work?',
+          'Was kostet Microneedling in Nürnberg bei FareWell?',
+          'How much does microneedling cost in Nuremberg at FareWell?',
         ),
         answer: this.t(
-          'Das Prinzip ist zweifach: Mikrokanäle durch feine Nadeln geben einen Impuls zur Regeneration, und Radiofrequenz-Wärme in der Tiefe stimuliert gezielt die Hautstruktur. So wird die Kollagen- und Elastinbildung angeregt. Die Ergebnisse bauen sich schrittweise über Wochen auf.',
-          'The principle is twofold: micro-channels from fine needles trigger regeneration, and radiofrequency warmth deep in the skin targets and stimulates the skin structure. This boosts collagen and elastin formation. Results build up gradually over weeks.',
+          'Radiofrequenz Microneedling kostet bei FareWell in Nürnberg 200 € für das Gesicht, je 180 € für Hals, Dekolleté oder Brust und 450 € für die Komplettbehandlung. Die Betäubungscreme kostet 20 € extra, das kühlende Finish am Ende ist enthalten. Die Beratung ist kostenlos.',
+          'Radio-frequency microneedling at FareWell in Nuremberg costs €200 for the face, €180 each for the neck, décolleté or chest and €450 for the complete treatment. The numbing cream costs €20 extra, the cooling finish at the end is included. The consultation is free.',
         ),
       },
       {
-        question: this.t('Für wen ist RF-Microneedling geeignet?', 'Who is RF microneedling for?'),
+        question: this.t(
+          'Was ist der Unterschied zwischen Microneedling und Radiofrequenz Microneedling?',
+          'What is the difference between microneedling and radio-frequency microneedling?',
+        ),
         answer: this.t(
-          'Besonders geeignet, wenn du die Haut straffen und glätten möchtest oder das Hautbild bei Poren und Texturunruhe verbessern willst. Buchbar für Gesicht, Hals, Dekolleté und Brust sowie als Komplettbehandlung. Geht es dir gezielt um Aknenarben, Narben nach OP und Verletzungen oder Dehnungsstreifen, ist die Narbenbehandlung die passende Leistung. Bei FareWell beraten wir vorab ehrlich, was für deine Haut realistisch ist.',
-          'Especially suitable if you want to firm and smooth the skin or improve the complexion where you have enlarged pores and uneven texture. Bookable for the face, neck, décolleté and chest, or as a complete treatment. If your focus is specifically acne scars, scars after surgery or injury, or stretch marks, our scar treatment is the right service. At FareWell we give honest advice up front on what is realistic for your skin.',
+          'Beim klassischen Microneedling setzen feine Nadeln kleine Kanäle in die Haut, mehr nicht. Beim Radiofrequenz Microneedling geben die Nadeln zusätzlich Wärme in der Tiefe ab. Beide Reize sollen die Kollagenbildung anregen.',
+          'In classic microneedling, fine needles make small channels in the skin and nothing more. In radio-frequency microneedling the needles also release warmth deep in the skin. Both stimuli are meant to encourage collagen formation.',
         ),
       },
       {
@@ -123,16 +156,6 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
         answer: this.t(
           'Die Behandlung ist spürbar, aber gut auszuhalten. Mit Betäubungscreme wird sie deutlich entspannter, deshalb empfehlen wir, sie direkt mitzubuchen. Die Behandlungsvorbereitung mit Betäubungscreme kostet 20 €, braucht rund 15 Minuten Einwirkzeit und wird bei der Buchung als eigene Position ausgewählt. Spontan im Studio lässt sich diese Zeit nicht immer nachschieben.',
           'The treatment is noticeable but manageable. Numbing cream makes it considerably more relaxed, which is why we recommend adding it to your booking. Preparation with numbing cream costs €20, needs about 15 minutes to take effect and is selected as a separate item when you book. Asking for it spontaneously in the studio does not always leave room in your slot.',
-        ),
-      },
-      {
-        question: this.t(
-          'Was ist am Ende der Behandlung inklusive?',
-          'What is included at the end of the treatment?',
-        ),
-        answer: this.t(
-          'Jede Microneedling-Behandlung bei FareWell endet mit einem beruhigenden Finish, ohne Aufpreis: ein Hyaluron-Serum, das über die frisch geöffneten Mikrokanäle besonders tief einzieht, eine kühle Aloe-Vera-Schicht mit Kollagen und Hyaluron, die die Wärme aus der Haut nimmt, und zum Abschluss eine kühlende Gesichtsmaske, unter der Rötung und Wärmegefühl spürbar zurückgehen. Extra dazu buchst du nur die Betäubungscreme am Anfang.',
-          'Every microneedling treatment at FareWell ends with a calming finish, at no extra cost: a hyaluronic acid serum that sinks in especially deeply through the freshly opened micro-channels, a cool aloe vera layer with collagen and hyaluronic acid that takes the warmth out of the skin, and finally a cold face mask under which redness and the feeling of warmth noticeably subside. The only thing you add to your booking is the numbing cream at the start.',
         ),
       },
       {
@@ -150,6 +173,26 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
         answer: this.t(
           'Je nach Ziel (Poren, Narben, Straffung) sind häufig 3 bis 6 Sitzungen im Abstand von etwa 4 bis 6 Wochen sinnvoll. Die Haut braucht Zeit für die Kollagenneubildung; erste Effekte sind schneller sichtbar, die echte Verbesserung entwickelt sich über Wochen. Wir erstellen dir gern einen groben Behandlungsplan.',
           'Depending on your goal (pores, scars, firming), 3 to 6 sessions spaced about 4 to 6 weeks apart are often sensible. The skin needs time to form new collagen; first effects show sooner, but the real improvement develops over weeks. We are happy to put together a rough treatment plan.',
+        ),
+      },
+      {
+        question: this.t(
+          'Wann ist Radiofrequenz Microneedling nicht geeignet?',
+          'When is radio-frequency microneedling not suitable?',
+        ),
+        answer: this.t(
+          'Bei aktiver Akne oder Entzündung in der Zone, bei wulstigen Narben (Keloiden), während einer Therapie mit Isotretinoin, in der Schwangerschaft sowie bei Störungen der Wundheilung oder der Blutgerinnung. Sag uns vorher auch, wenn du Medikamente nimmst oder ein Implantat trägst.',
+          'With active acne or inflammation in the area, with raised scars (keloids), during isotretinoin therapy, during pregnancy, and with wound-healing or blood-clotting disorders. Please also tell us beforehand if you take medication or have an implant.',
+        ),
+      },
+      {
+        question: this.t(
+          'Wo kann ich Radiofrequenz Microneedling in Nürnberg buchen?',
+          'Where can I book radio-frequency microneedling in Nuremberg?',
+        ),
+        answer: this.t(
+          'Bei FareWell, Frauentorgraben 5, 90443 Nürnberg, wenige Gehminuten vom Hauptbahnhof. Nicole und Joé führen die Behandlung durch. Du buchst online über Salonkee, rund um die Uhr und mit sofortiger Bestätigung.',
+          'At FareWell, Frauentorgraben 5, 90443 Nuremberg, a few minutes\' walk from the main station. Nicole and Joé carry out the treatment. You book online via Salonkee, around the clock and with instant confirmation.',
         ),
       },
     ];
@@ -174,21 +217,22 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
     this.seo.setJsonLd(this.jsonLdId, {
       '@context': 'https://schema.org',
       '@graph': [
-        {
-          '@type': 'Service',
-          '@id': `${pageUrl}#service`,
+        serviceWithOffers({
+          id: `${pageUrl}#service`,
+          url: pageUrl,
           name: this.t(
             'Radiofrequenz Microneedling in Nürnberg',
             'Radio-frequency microneedling in Nuremberg',
           ),
+          serviceType: this.t('Hautverjüngung', 'Skin rejuvenation'),
           description: this.t(
             'Radiofrequenz Microneedling bei FareWell in Nürnberg zur Hautverjüngung: Straffung, feinere Poren und ein ebenmäßigeres Hautbild für Gesicht, Hals, Dekolleté und Brust.',
             'Radio-frequency microneedling at FareWell in Nuremberg for skin rejuvenation: firming, refined pores and a more even complexion for the face, neck, décolleté and chest.',
           ),
-          serviceType: this.t('Hautverjüngung', 'Skin rejuvenation'),
-          areaServed: { '@type': 'City', name: this.t('Nürnberg', 'Nuremberg') },
-          provider: { '@id': 'https://farewell.salon/#organization' },
-        },
+          city: this.t('Nürnberg', 'Nuremberg'),
+          rows: this.rows,
+          t: this.translate,
+        }),
         {
           '@type': 'WebPage',
           '@id': `${pageUrl}#webpage`,
@@ -199,6 +243,7 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
           isPartOf: { '@id': 'https://farewell.salon/#website' },
           about: { '@id': `${pageUrl}#service` },
           primaryImageOfPage: { '@type': 'ImageObject', url: HERO_IMAGE_URL },
+          lastReviewed: REVIEWED,
         },
         {
           '@type': 'FAQPage',

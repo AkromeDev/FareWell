@@ -1,0 +1,421 @@
+<div class="gd" [attr.data-lang]="lang" [attr.lang]="lang">
+  <app-guide-progress />
+  <app-guide-top-button [label]="t('Nach oben', 'Back to top')" />
+
+  <app-guide-hero
+    [kicker]="t('FareWell · Nürnberg · Massage', 'FareWell · Nuremberg · Massage')"
+    [heading]="t('Massage in Nürnberg', 'Massage in Nuremberg')"
+    [tagline]="t('Kräftig, sanft oder mit Saugglocken.', 'Firm, gentle or with cups.')"
+    [lead]="
+      t(
+        'Vier Massagen bei Mykola, zwei Minuten vom Hauptbahnhof. Du wählst den Druck, buchst online und kommst an.',
+        'Four massages with Mykola, two minutes from the main station. You choose the pressure, book online and arrive.'
+      )
+    "
+    [image]="heroImage"
+    [imageAlt]="heroImageAlt"
+  />
+
+  <app-guide-stats [stats]="stats" />
+
+  <div class="gd-wrap">
+    <div class="gd-intro">
+      <div class="gd-read">
+        <p class="gd-kick" appReveal>{{ t('Kurz gesagt', 'In short') }}</p>
+        <p class="gd-lede" appReveal [revealDelay]="60">
+          <span class="lang de">
+            Bei FareWell in Nürnberg massiert dich Mykola, Massagepraktiker (PRIMA Akademie
+            Nürnberg). Du wählst zwischen Sportmassage, Wellnessmassage, Schröpfmassage und Aromaöl
+            Massage, 45 bis 60 Minuten, ab 78 €. Termine gibt es Montag bis Freitag von 10 bis 19
+            Uhr am Frauentorgraben 5, gebucht wird online über Salonkee.
+          </span>
+          <span class="lang en">
+            At FareWell in Nuremberg you are massaged by Mykola, massage practitioner (PRIMA Akademie
+            Nuremberg). You choose between sports massage, wellness massage, cupping massage and
+            aroma oil massage, 45 to 60 minutes, from €78. Appointments are Monday to Friday from 10
+            am to 7 pm at Frauentorgraben 5, booked online via Salonkee.
+          </span>
+        </p>
+        <div class="gd-cta__actions" style="justify-content: flex-start" appReveal [revealDelay]="120">
+          <a class="gd-btn" [href]="salonHref" target="_blank" rel="noopener noreferrer" [attr.aria-label]="salonAria">{{
+            t('Termin buchen', 'Book now')
+          }}</a>
+          <a class="gd-btn gd-btn--ghost" [routerLink]="[]" fragment="massagen">{{
+            t('Welche Massage passt?', 'Which massage fits?')
+          }}</a>
+        </div>
+      </div>
+      <app-guide-toc [items]="toc" [label]="t('Inhalt', 'Contents')" />
+    </div>
+
+    <app-guide-section
+      index="01"
+      [heading]="t('Massage bei FareWell auf einen Blick', 'Massage at FareWell at a glance')"
+      sectionId="auf-einen-blick"
+    >
+      <div
+        class="gd-table-wrap gd-table-wrap--price"
+        appReveal
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="t('Die wichtigsten Angaben zur Massage', 'Key facts about the massage')"
+      >
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row">{{ t('Wer', 'Who') }}</th>
+              <td>{{ t('Mykola, Massagepraktiker (PRIMA Akademie Nürnberg)', 'Mykola, massage practitioner (PRIMA Akademie Nuremberg)') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Wo', 'Where') }}</th>
+              <td>
+                {{
+                  t(
+                    'FareWell, Frauentorgraben 5, 90443 Nürnberg, zwischen Hauptbahnhof und U-Bahnhof Opernhaus (U2, U3)',
+                    'FareWell, Frauentorgraben 5, 90443 Nuremberg, between the main station and the underground station Opernhaus (U2, U3)'
+                  )
+                }}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Wann', 'When') }}</th>
+              <td>{{ t('Montag bis Freitag, 10 bis 19 Uhr, nach Termin', 'Monday to Friday, 10 am to 7 pm, by appointment') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Dauer', 'Duration') }}</th>
+              <td>{{ t('60 Minuten, die Aromaöl Massage auch 45 Minuten', '60 minutes, the aroma oil massage also 45 minutes') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Preis', 'Price') }}</th>
+              <td>{{ t('ab 78 €, inklusive Mehrwertsteuer', 'from €78, including VAT') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Öl', 'Oil') }}</th>
+              <td>
+                {{
+                  t(
+                    'neutrales, unparfümiertes Basisöl, auf Wunsch mit ein paar Tropfen Aromaöl',
+                    'neutral, unscented base oil, with a few drops of aroma oil if you like'
+                  )
+                }}
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Buchen', 'Booking') }}</th>
+              <td>
+                <a [href]="salonHref" target="_blank" rel="noopener noreferrer">Salonkee</a>,
+                <a [href]="phoneHref">{{ phoneLabel }}</a>,
+                <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-guide-section>
+
+    <app-guide-section
+      index="02"
+      [heading]="t('Welche Massage passt zu dir?', 'Which massage is right for you?')"
+      sectionId="massagen"
+    >
+      <div
+        class="gd-table-wrap gd-table-wrap--price"
+        appReveal
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="t('Die vier Massagen im Vergleich', 'The four massages compared')"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ t('Massage', 'Massage') }}</th>
+              <th scope="col">{{ t('So fühlt sie sich an', 'How it feels') }}</th>
+              <th scope="col">{{ t('Dauer und Preis', 'Duration and price') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (massage of massages; track massage.id) {
+              <tr>
+                <th scope="row">{{ bi(massage.name) }}</th>
+                <td>{{ bi(massage.feel) }}</td>
+                <td style="white-space: nowrap">
+                  @for (single of singles(massage); track single) {
+                    <div>{{ single }}</div>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gd-read">
+        @for (massage of massages; track massage.id) {
+          <h3 [id]="massage.id">{{ bi(massage.heading) }}</h3>
+          <p>{{ bi(massage.text) }}</p>
+          <p>{{ bi(massage.fits) }}</p>
+          <p>
+            <a
+              class="gd-btn"
+              [href]="bookingHref(massage)"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="bookingAria(massage)"
+              >{{ bookingLabel(massage) }}</a
+            >
+          </p>
+        }
+      </div>
+
+      <app-guide-media
+        image="assets/images/treatment/massage-intro.webp"
+        [imageAlt]="t('Rückenmassage bei Kerzenlicht', 'Back massage by candlelight')"
+        side="right"
+      >
+        <p>
+          <span class="lang de">
+            Unsicher? Nimm die Sportmassage, wenn du es kräftig magst, und die Wellnessmassage, wenn
+            du es sanft magst. Sag Mykola am Anfang, wo du mehr Druck möchtest und wo weniger.
+          </span>
+          <span class="lang en">
+            Not sure? Take the sports massage if you like it firm and the wellness massage if you
+            like it gentle. Tell Mykola at the start where you want more pressure and where less.
+          </span>
+        </p>
+      </app-guide-media>
+    </app-guide-section>
+
+    <app-guide-section
+      index="03"
+      [heading]="t('Was kostet eine Massage bei FareWell?', 'How much does a massage at FareWell cost?')"
+      sectionId="preise"
+    >
+      @if (januarPromo; as promo) {
+        <!-- Januar-Aktion JANUAR40: verschwindet nach dem 31.01.2027 von selbst
+             (src/app/domain/massage-januar-promo.ts). Die Tabelle zeigt die regulären Preise. -->
+        <div class="gd-read">
+          <app-guide-note variant="win" [label]="t('Im Januar: 40 % mit Code', 'In January: 40% off with a code')">
+            <span class="lang de">
+              Gib bei der Onlinebuchung den Code <strong>JANUAR40</strong> ein, er gilt für Termine
+              bis 31.01.2027. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
+              {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }} statt
+              {{ amount(promo.wellness.was) }}, die Schröpfmassage {{ amount(promo.cupping.price) }} statt
+              {{ amount(promo.cupping.was) }}. Die Aromaöl Massage und die 5er- und 10er-Karte sind
+              ausgenommen.
+            </span>
+            <span class="lang en">
+              Enter the code <strong>JANUAR40</strong> when you book online, it is valid for
+              appointments until 31 January 2027. With it the sports massage costs
+              {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness massage
+              {{ amount(promo.wellness.price) }} instead of {{ amount(promo.wellness.was) }}, the cupping massage
+              {{ amount(promo.cupping.price) }} instead of {{ amount(promo.cupping.was) }}. The aroma oil massage and
+              the packs of 5 and 10 are excluded.
+            </span>
+          </app-guide-note>
+        </div>
+      }
+      <div
+        class="gd-table-wrap gd-table-wrap--price"
+        appReveal
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="t('Preise Massage bei Mykola', 'Prices for massage with Mykola')"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ t('Massage', 'Massage') }}</th>
+              <th scope="col" class="num">{{ t('Preis', 'Price') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows; track $index) {
+              <tr>
+                <td>{{ label(row) }}</td>
+                <td class="num">{{ price(row) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="gd-read" appReveal style="color: var(--gd-muted)">
+        <span class="lang de">
+          Alle Preise inklusive Mehrwertsteuer. Die 5er- und 10er-Karte der Sportmassage bekommst du
+          auch telefonisch oder per WhatsApp. Die Preise aller anderen Behandlungen stehen auf der
+          <a [routerLink]="p('/price')">Preisseite</a>.
+        </span>
+        <span class="lang en">
+          All prices include VAT. You can also get the pack of 5 or 10 of the sports massage by phone
+          or WhatsApp. The prices of all other treatments are on the
+          <a [routerLink]="p('/price')">price page</a>.
+        </span>
+      </p>
+    </app-guide-section>
+
+    <app-guide-section
+      index="04"
+      [heading]="t('Wer massiert dich?', 'Who massages you?')"
+      sectionId="mykola"
+    >
+      <div class="gd-read">
+        <p appReveal>
+          <span class="lang de">
+            Mykola massiert seit 2008, mehr als 13 Jahre davon in einem Wellnesshotel, unter anderem
+            für Sportmannschaften. 2023 hat er an der PRIMA Akademie Nürnberg die einjährige
+            Ausbildung zum Massagepraktiker abgeschlossen.
+          </span>
+          <span class="lang en">
+            Mykola has been massaging since 2008, more than 13 years of it in a wellness hotel, among
+            others for sports teams. In 2023 he completed the one-year training as a massage
+            practitioner at PRIMA Akademie in Nuremberg.
+          </span>
+        </p>
+        <p appReveal>
+          <span class="lang de">
+            Alle vier Massagen auf dieser Seite macht er selbst. Seine Empfehlung ist die
+            Sportmassage.
+          </span>
+          <span class="lang en">
+            He gives all four massages on this page himself. His recommendation is the sports
+            massage.
+          </span>
+        </p>
+      </div>
+    </app-guide-section>
+
+    <app-guide-section
+      index="05"
+      [heading]="t('So läuft dein Termin ab', 'How your appointment runs')"
+      sectionId="ablauf"
+    >
+      <app-guide-steps>
+        <li>
+          <span class="lang de">
+            <strong>Buchen.</strong> Wähle oben deine Massage und bei Salonkee eine freie Uhrzeit.
+            Die Bestätigung kommt sofort.
+          </span>
+          <span class="lang en">
+            <strong>Book.</strong> Choose your massage above and a free time at Salonkee. The
+            confirmation arrives right away.
+          </span>
+        </li>
+        <li>
+          <span class="lang de">
+            <strong>Vorher.</strong> Trink genug Wasser, verzichte an dem Tag möglichst auf Alkohol
+            und komm ohne Bodylotion oder Öl auf der Haut.
+          </span>
+          <span class="lang en">
+            <strong>Before.</strong> Drink enough water, avoid alcohol that day if you can and come
+            without body lotion or oil on your skin.
+          </span>
+        </li>
+        <li>
+          <span class="lang de">
+            <strong>Ankommen.</strong> Sag Mykola, wie viel Druck du magst, welche Stellen er
+            auslassen soll und ob du gesundheitlich etwas beachten musst.
+          </span>
+          <span class="lang en">
+            <strong>Arrive.</strong> Tell Mykola how much pressure you like, which areas he should
+            leave out and whether there is anything about your health to keep in mind.
+          </span>
+        </li>
+        <li>
+          <span class="lang de">
+            <strong>Massage.</strong> Die Unterwäsche bleibt an, Intimbereiche bleiben jederzeit
+            bedeckt. Wenn dir etwas zu fest oder zu sanft ist, sag es gleich.
+          </span>
+          <span class="lang en">
+            <strong>Massage.</strong> Your underwear stays on, intimate areas remain covered at all
+            times. If something is too firm or too gentle, say so right away.
+          </span>
+        </li>
+        <li>
+          <span class="lang de">
+            <strong>Danach.</strong> Trink ein Glas Wasser und gönn dir etwas Ruhe. Nach dem Schröpfen
+            können einige Tage rote Flecken zu sehen sein.
+          </span>
+          <span class="lang en">
+            <strong>Afterwards.</strong> Drink a glass of water and give yourself some rest. After
+            cupping, red marks can be visible for a few days.
+          </span>
+        </li>
+      </app-guide-steps>
+    </app-guide-section>
+
+    <app-guide-section
+      index="06"
+      [heading]="t('Wann lieber keine Massage?', 'When is it better not to have a massage?')"
+      sectionId="nicht-geeignet"
+    >
+      <div class="gd-read">
+        <app-guide-note variant="rule" [label]="t('Bitte vorher lesen', 'Please read beforehand')">
+          <span class="lang de">
+            Bei akuten Infekten, Fieber oder starker Erkältung, bei frischen Verletzungen, offenen
+            Wunden oder akuten Schmerzen im Bereich sowie nach frischen Operationen verzichten wir auf
+            die Massage. Bei schweren Herz-Kreislauf-Erkrankungen oder akuten Entzündungen massieren
+            wir nur nach ärztlicher Rücksprache. Bist du schwanger, sag es uns bitte vor der Buchung.
+          </span>
+          <span class="lang en">
+            With acute infections, fever or a heavy cold, with fresh injuries, open wounds or acute
+            pain in the area, or after recent surgery, we don't massage. With severe cardiovascular
+            conditions or acute inflammation we only massage after you have checked with your doctor.
+            If you are pregnant, please tell us before you book.
+          </span>
+        </app-guide-note>
+        <app-guide-note variant="rule" [label]="t('Vor dem Schröpfen', 'Before cupping')">
+          <span class="lang de">
+            Wenn du Blutverdünner nimmst, schwanger bist oder eine Hauterkrankung am Rücken hast,
+            buche bitte eine andere Massage oder frag vorher deine Ärztin oder deinen Arzt.
+          </span>
+          <span class="lang en">
+            If you take blood thinners, are pregnant or have a skin condition on your back, please
+            book another massage or ask your doctor first.
+          </span>
+        </app-guide-note>
+        <app-guide-note variant="warn" [label]="t('Wichtig', 'Please note')">
+          <span class="lang de">
+            Wellness-, Sport- und Schröpfmassage zur Entspannung und Regeneration. Keine Heilbehandlung,
+            ersetzt keine ärztliche oder physiotherapeutische Behandlung.
+          </span>
+          <span class="lang en">
+            Wellness, sports and cupping massage for relaxation and recovery. Not a medical treatment and
+            no substitute for treatment by a doctor or physiotherapist.
+          </span>
+        </app-guide-note>
+      </div>
+    </app-guide-section>
+
+    <app-guide-section
+      index="07"
+      [heading]="t('Häufige Fragen zur Massage', 'Common questions about massage')"
+      sectionId="fragen"
+    >
+      @for (faq of faqs; track $index) {
+        <app-faq-item [question]="bi(faq.q)">
+          <p>{{ bi(faq.a) }}</p>
+        </app-faq-item>
+      }
+    </app-guide-section>
+
+    <app-guide-cta
+      [heading]="t('Bereit für deine Massage?', 'Ready for your massage?')"
+      [bookingLabel]="t('Termin buchen', 'Book now')"
+    >
+      <span class="lang de">
+        Buche online über Salonkee oder ruf uns an:
+        <a [href]="phoneHref">{{ phoneLabel }}</a>. Du findest uns am Frauentorgraben 5, 90443
+        Nürnberg, zwei Minuten vom Hauptbahnhof.
+      </span>
+      <span class="lang en">
+        Book online via Salonkee or give us a call:
+        <a [href]="phoneHref">{{ phoneLabel }}</a>. You find us at Frauentorgraben 5, 90443
+        Nuremberg, two minutes from the main station.
+      </span>
+    </app-guide-cta>
+
+    <p class="gd-read" style="color: var(--gd-muted)">
+      {{ t('Zuletzt geprüft:', 'Last reviewed:') }}
+      <time datetime="2026-12-27">{{ reviewedLabel }}</time>
+    </p>
+  </div>
+</div>

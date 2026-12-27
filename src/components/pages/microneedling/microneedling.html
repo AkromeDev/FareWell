@@ -29,16 +29,26 @@
         <p class="gd-kick" appReveal>{{ t('Kurz gesagt', 'In short') }}</p>
         <p class="gd-lede" appReveal [revealDelay]="60">
           <span class="lang de">
-            Feine Mikro-Nadeln und Radiofrequenz-Wärme in der Tiefe regen deine körpereigene
-            Kollagen- und Elastinbildung an, für straffere Haut und ein feineres Hautbild.
-            Ohne OP, dafür Schritt für Schritt.
+            Radiofrequenz Microneedling bei FareWell in Nürnberg regt mit feinen Nadeln und Wärme die
+            Kollagenbildung an Gesicht, Hals, Dekolleté und Brust an. Nicole und Joé behandeln dich
+            am Frauentorgraben 5, wenige Gehminuten vom Hauptbahnhof. Eine Sitzung dauert 30 bis 90
+            Minuten und kostet ab 180 €, das Gesicht 200 €. Die Beratung ist kostenlos, Termine
+            buchst du online.
           </span>
           <span class="lang en">
-            Fine micro-needles and radiofrequency warmth deep in the skin stimulate your body's own
-            collagen and elastin, for firmer skin and a refined complexion. No surgery, just step by
-            step.
+            Radio-frequency microneedling at FareWell in Nuremberg uses fine needles and warmth to
+            stimulate collagen formation on the face, neck, décolleté and chest. Nicole and Joé treat
+            you at Frauentorgraben 5, a few minutes' walk from the main station. A session takes 30
+            to 90 minutes and costs from €180, the face €200. The consultation is free, and you book
+            online.
           </span>
         </p>
+        <div class="gd-cta__actions" style="justify-content: flex-start" appReveal [revealDelay]="90">
+          <a class="gd-btn" [href]="bookingHref" target="_blank" rel="noopener noreferrer" [attr.aria-label]="bookingAria">{{
+            t('Termin buchen', 'Book now')
+          }}</a>
+          <a class="gd-btn gd-btn--ghost" [routerLink]="[]" fragment="preise">{{ t('Preise ansehen', 'See prices') }}</a>
+        </div>
         <p appReveal [revealDelay]="120" style="color: var(--gd-muted)">
           <span class="lang de">
             Geht es dir gezielt um Narben oder Dehnungsstreifen, ist die
@@ -65,6 +75,104 @@
 
     <app-guide-section
       index="01"
+      [heading]="t('RF-Microneedling auf einen Blick', 'RF microneedling at a glance')"
+      sectionId="auf-einen-blick"
+    >
+      <div
+        class="gd-table-wrap gd-table-wrap--price"
+        appReveal
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="t('Die wichtigsten Angaben zur Behandlung', 'Key facts about the treatment')"
+      >
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row">{{ t('Bereiche', 'Areas') }}</th>
+              <td>{{ t('Gesicht, Hals, Dekolleté, Brust oder alles zusammen', 'Face, neck, décolleté, chest or all together') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Dauer', 'Duration') }}</th>
+              <td>{{ t('30 bis 90 Minuten, dazu die Betäubungscreme', '30 to 90 minutes, plus the numbing cream') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Sitzungen', 'Sessions') }}</th>
+              <td>{{ t('häufig 3 bis 6, im Abstand von 4 bis 6 Wochen', 'often 3 to 6, spaced 4 to 6 weeks apart') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Ausfallzeit', 'Downtime') }}</th>
+              <td>{{ t('Rötung für einige Stunden bis 2 Tage', 'redness for a few hours up to 2 days') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Preis', 'Price') }}</th>
+              <td>{{ t('ab 180 € pro Sitzung, Gesicht 200 €', 'from €180 per session, face €200') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Wer', 'Who') }}</th>
+              <td>{{ t('Nicole und Joé', 'Nicole and Joé') }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ t('Wo', 'Where') }}</th>
+              <td>
+                {{
+                  t(
+                    'FareWell, Frauentorgraben 5, 90443 Nürnberg, zwischen Hauptbahnhof und U-Bahnhof Opernhaus (U2, U3)',
+                    'FareWell, Frauentorgraben 5, 90443 Nuremberg, between the main station and the underground station Opernhaus (U2, U3)'
+                  )
+                }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </app-guide-section>
+
+    <app-guide-section
+      index="02"
+      [heading]="t('Was kostet Microneedling bei FareWell?', 'How much does microneedling at FareWell cost?')"
+      sectionId="preise"
+    >
+      <div
+        class="gd-table-wrap gd-table-wrap--price"
+        appReveal
+        tabindex="0"
+        role="region"
+        [attr.aria-label]="t('Preise Radiofrequenz Microneedling', 'Prices for RF microneedling')"
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">{{ t('Behandlung', 'Treatment') }}</th>
+              <th scope="col" class="num">{{ t('Preis', 'Price') }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows; track $index) {
+              <tr>
+                <td>{{ label(row) }}</td>
+                <td class="num">{{ price(row) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="gd-read" appReveal style="color: var(--gd-muted)">
+        <span class="lang de">
+          Preise pro Sitzung, inklusive Mehrwertsteuer und kühlendem Finish. Narben und
+          Dehnungsstreifen buchst du als
+          <a [routerLink]="p('/behandlungen/narbenbehandlung')">Narbenbehandlung</a> für 250 €. Alle
+          weiteren Preise stehen auf der <a [routerLink]="p('/price')">Preisseite</a>.
+        </span>
+        <span class="lang en">
+          Prices per session, including VAT and the cooling finish. For scars and stretch marks, book
+          the <a [routerLink]="p('/behandlungen/narbenbehandlung')">scar treatment</a> for €250. All
+          other prices are on the <a [routerLink]="p('/price')">price page</a>.
+        </span>
+      </p>
+    </app-guide-section>
+
+    <app-guide-section
+      index="03"
       [heading]="t('Was ist Microneedling mit Radiofrequenz?', 'What is radiofrequency microneedling?')"
       sectionId="grundlagen"
     >
@@ -116,7 +224,7 @@
     </app-guide-section>
 
     <app-guide-section
-      index="02"
+      index="04"
       [heading]="t('Wie wirkt die Behandlung?', 'How does the treatment work?')"
       sectionId="wirkung"
     >
@@ -150,8 +258,8 @@
             <span class="lang en">A reduction in fine lines, for example around the mouth and cheeks</span>
           </li>
           <li>
-            <span class="lang de">Ausgleich von Pigmentierungen und ein gleichmäßigerer Hautton</span>
-            <span class="lang en">More even pigmentation and a more balanced skin tone</span>
+            <span class="lang de">Ein frischeres, gleichmäßigeres Hautbild insgesamt</span>
+            <span class="lang en">A fresher, more even complexion overall</span>
           </li>
         </app-guide-checklist>
       </app-guide-media>
@@ -173,17 +281,19 @@
         <span class="lang de">
           Ergebnisse bauen sich typischerweise <strong>schrittweise</strong> auf, denn
           Kollagen-Remodelling braucht Zeit. Die „echte" Verbesserung entwickelt sich meist über
-          Wochen.
+          Wochen. Wie stark sie ausfällt, ist von Haut zu Haut verschieden, ein bestimmtes Ergebnis
+          versprechen wir deshalb nicht.
         </span>
         <span class="lang en">
           Results typically build up <strong>gradually</strong>, because collagen remodelling takes
-          time. The "real" improvement usually develops over several weeks.
+          time. The "real" improvement usually develops over several weeks. How strong it is differs
+          from skin to skin, so we don't promise a particular result.
         </span>
       </app-guide-note>
     </app-guide-section>
 
     <app-guide-section
-      index="03"
+      index="05"
       [heading]="t('Für wen ist RF-Microneedling geeignet?', 'Who is RF microneedling for?')"
       sectionId="geeignet"
     >
@@ -235,7 +345,7 @@
     </app-guide-section>
 
     <app-guide-section
-      index="04"
+      index="06"
       [heading]="t('Wie läuft dein Termin ab?', 'How does your appointment run?')"
       sectionId="ablauf"
     >
@@ -352,7 +462,7 @@
     </app-guide-section>
 
     <app-guide-section
-      index="05"
+      index="07"
       [heading]="t('Gibt es Nebenwirkungen oder Ausfallzeit?', 'Are there side effects or downtime?')"
       sectionId="sicherheit"
     >
@@ -402,7 +512,7 @@
     </app-guide-section>
 
     <app-guide-section
-      index="06"
+      index="08"
       [heading]="t('Wie viele Sitzungen sind sinnvoll?', 'How many sessions make sense?')"
       sectionId="sitzungen"
     >
@@ -455,7 +565,7 @@
     </app-guide-section>
 
     <app-guide-section
-      index="07"
+      index="09"
       [heading]="t('Wichtige Hinweise vor der Behandlung', 'Important notes before your treatment')"
       sectionId="vorbereitung"
     >
@@ -498,20 +608,38 @@
       </app-guide-media>
       <app-guide-note variant="rule" [label]="t('Sicherheit zuerst', 'Safety first')">
         <span class="lang de">
-          Bei Medikamenten wie <strong>Isotretinoin</strong> oder bei starken Entzündungen / aktiver
-          Akne beraten wir dich individuell, was sicher ist. RF-Microneedling ist eine kosmetische
-          Behandlung und <strong>ersetzt keine ärztliche Diagnose</strong>.
+          Nicht geeignet ist die Behandlung bei aktiver Akne oder Entzündung in der Zone, bei
+          wulstigen Narben (Keloiden), während einer Therapie mit <strong>Isotretinoin</strong>, in
+          der Schwangerschaft sowie bei Störungen der Wundheilung oder der Blutgerinnung. Sag uns
+          vorher auch, wenn du Medikamente nimmst oder ein Implantat trägst. RF-Microneedling ist
+          eine kosmetische Behandlung und <strong>ersetzt keine ärztliche Diagnose</strong>.
         </span>
         <span class="lang en">
-          If you take medication such as <strong>isotretinoin</strong> or have significant
-          inflammation or active acne, we'll advise you individually on what's safe. RF microneedling
-          is a cosmetic treatment and <strong>does not replace a medical diagnosis</strong>.
+          The treatment is not suitable with active acne or inflammation in the area, with raised
+          scars (keloids), during <strong>isotretinoin</strong> therapy, during pregnancy, and with
+          wound-healing or blood-clotting disorders. Please also tell us beforehand if you take
+          medication or have an implant. RF microneedling is a cosmetic treatment and
+          <strong>does not replace a medical diagnosis</strong>.
         </span>
       </app-guide-note>
     </app-guide-section>
 
+    <app-guide-section
+      index="10"
+      [heading]="t('Häufige Fragen zum Microneedling', 'Common questions about microneedling')"
+      sectionId="fragen"
+    >
+      @for (entry of faqEntries; track $index) {
+        <app-faq-item [question]="entry.question">
+          <p>{{ entry.answer }}</p>
+        </app-faq-item>
+      }
+    </app-guide-section>
+
     <app-guide-cta
       [heading]="t('Bereit für straffere, frischere Haut?', 'Ready for firmer, fresher skin?')"
+      [bookingLabel]="t('Termin buchen', 'Book now')"
+      [bookingHref]="bookingHref"
     >
       <span class="lang de">
         Buche deinen Termin ganz einfach online über Salonkee. In der kostenlosen Erstberatung
@@ -524,5 +652,10 @@
         your skin.
       </span>
     </app-guide-cta>
+
+    <p class="gd-read" style="color: var(--gd-muted)">
+      {{ t('Zuletzt geprüft:', 'Last reviewed:') }}
+      <time datetime="2026-12-27">{{ t('27. Dezember 2026', '27 December 2026') }}</time>
+    </p>
   </div>
 </div>

@@ -121,6 +121,15 @@ export class HeaderComponent implements OnInit {
         image: 'assets/images/treatment/kavitation.webp'
       },
       {
+        title: t('Massage', 'Massage'),
+        description: t(
+          'Sportmassage, Wellnessmassage, Schröpfmassage und Aromaöl Massage bei Mykola.',
+          'Sports, wellness, cupping and aroma oil massage with Mykola.'
+        ),
+        route: this.p('/behandlungen/massage'),
+        image: 'assets/images/treatment/massage-back.webp'
+      },
+      {
         title: t('LEVEL 44 Breathwork', 'LEVEL 44 Breathwork'),
         description: t(
           '9D Breathwork und Soul Touch: geführte Atemreisen über Kopfhörer und achtsame Körperarbeit.',
