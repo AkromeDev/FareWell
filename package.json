@@ -13,19 +13,20 @@
     "test": "ng test",
     "update:google-reviews": "node src/assets/scripts/update-google-reviews.mjs",
     "supabase:keepalive": "node tools/supabase-keepalive.mjs",
-    "age": "python3 -I tools/package-age.py package-lock.json"
+    "age": "python3 -I tools/package-age.py package-lock.json",
+    "check:release": "node tools/check-release.mjs",
+    "check:browser": "node tools/check-browser.mjs"
   },
   "dependencies": {
-    "@angular/animations": "20.3.15",
-    "@angular/common": "20.3.15",
-    "@angular/compiler": "20.3.15",
-    "@angular/core": "20.3.15",
-    "@angular/forms": "20.3.15",
-    "@angular/platform-browser": "20.3.15",
-    "@angular/platform-browser-dynamic": "20.3.15",
-    "@angular/platform-server": "20.3.15",
-    "@angular/router": "20.3.15",
-    "@angular/ssr": "20.3.13",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/platform-browser-dynamic": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/ssr": "22.3.2",
     "@supabase/supabase-js": "2.109.0",
     "express": "5.2.1",
     "rxjs": "7.5.7",
@@ -33,10 +34,9 @@
     "zone.js": "0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "20.3.13",
-    "@angular/build": "20.3.13",
-    "@angular/cli": "20.3.13",
-    "@angular/compiler-cli": "20.3.15",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
     "@types/express": "5.0.6",
     "@types/jasmine": "4.0.3",
     "@types/node": "20.19.27",
@@ -46,6 +46,6 @@
     "karma-coverage": "2.2.1",
     "karma-jasmine": "5.1.0",
     "karma-jasmine-html-reporter": "2.0.0",
-    "typescript": "5.8.3"
+    "typescript": "6.0.3"
   }
 }

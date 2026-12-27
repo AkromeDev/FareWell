@@ -1,0 +1,13 @@
+# The browsers the scripts and styles are compiled for: the list the site had under Angular 20
+# (the default of @angular/build 20.3). Angular 22 alone would compile for Chrome, Edge and
+# Firefox from 119 and Safari and iOS from 17 only, and then the scripts hold class static
+# blocks, which Safari and iOS 16.0 to 16.3 cannot read: the app would not start there.
+# The build says on every run that these versions are outside Angular 22's support. That is
+# known and meant. To let them go: delete this file (TODO.md).
+Chrome >= 107
+ChromeAndroid >= 107
+Edge >= 107
+Firefox >= 104
+FirefoxAndroid >= 104
+Safari >= 16
+iOS >= 16

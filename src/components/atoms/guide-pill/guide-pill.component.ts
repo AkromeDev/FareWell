@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * Kleines Status-Label im Guide-Design (z. B. „gratis", „schnell", „hohe Gebühr").
@@ -7,6 +7,7 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-guide-pill',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `<span
     class="gd-pill"
     [class.gd-pill--ok]="variant === 'ok'"

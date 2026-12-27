@@ -1,4 +1,4 @@
-import { Component, OnDestroy, inject } from '@angular/core';
+import { Component, OnDestroy, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
@@ -89,6 +89,7 @@ const CATALOG: ZoneGroupDef[] = [
   selector: 'app-guide-zone-rechner',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     @let vm = viewModel;
     <div class="gd-rechner" appReveal>

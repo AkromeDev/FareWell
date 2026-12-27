@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { ScrollToDirective } from 'src/directives/scroll-to.directive';
@@ -21,6 +21,7 @@ export interface GuideTocItem {
   selector: 'app-guide-toc',
   standalone: true,
   imports: [RevealOnScrollDirective, ScrollToDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <nav class="gd-toc" [attr.aria-label]="label" appReveal="left">
       <div class="gd-toc__label">{{ label }}</div>

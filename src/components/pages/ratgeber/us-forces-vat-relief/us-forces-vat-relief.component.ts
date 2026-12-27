@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
@@ -19,6 +19,7 @@ const PAGE_DESCRIPTION =
   standalone: true,
   selector: 'app-us-forces-vat-relief',
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './us-forces-vat-relief.component.html',
 })
 export class UsForcesVatReliefComponent implements OnInit, OnDestroy {

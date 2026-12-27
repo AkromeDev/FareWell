@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { hidesBlindJobLink, hidesDrugTermLinks } from 'src/app/domain/ad-pages';
 import { DR_LEO_SITE, LEVEL44_SITE } from 'src/app/domain/partner-sites';
@@ -17,6 +17,7 @@ declare global {
   standalone: true,
   imports: [RouterLink, ScrollToDirective],
   templateUrl: './footer.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './footer.component.scss',
 })
 export class FooterComponent {

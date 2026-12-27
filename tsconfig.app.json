@@ -4,12 +4,7 @@
     "outDir": "./out-tsc/app",
     "types": [
       "node"
-    ],
-    "baseUrl": "src",
-    "paths": {
-      "@models": ["src/app/core/models"],
-      "src/*": ["./*"]
-    }
+    ]
   },
   "files": [
     "src/main.ts",
@@ -19,5 +14,13 @@
   ],
   "include": [
     "src/**/*.d.ts"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "extendedDiagnostics": {
+      "checks": {
+        "nullishCoalescingNotNullable": "suppress",
+        "optionalChainNotNullable": "suppress"
+      }
+    }
+  }
 }

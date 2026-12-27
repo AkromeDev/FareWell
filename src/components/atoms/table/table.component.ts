@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, Signal, WritableSignal, computed, signal } from '@angular/core';
+import { Component, Input, Signal, WritableSignal, computed, signal, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { PriceItem } from 'src/models/price-item';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -15,6 +15,7 @@ import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
   standalone: true,
   imports: [CommonModule, RevealOnScrollDirective],
   templateUrl: './table.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./table.component.scss']
 })
 export class TableComponent {

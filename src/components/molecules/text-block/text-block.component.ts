@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ParagraphComponent } from '../../atoms/paragraph/paragraph.component';
 import { TitleComponent } from 'src/components/atoms/title/title.component';
@@ -16,6 +16,7 @@ import {
   standalone: true,
   imports: [CommonModule, ParagraphComponent, TitleComponent, SeparatorComponent, RevealOnScrollDirective],
   templateUrl: './text-block.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./text-block.component.scss']
 })
 export class TextBlockComponent implements OnInit {

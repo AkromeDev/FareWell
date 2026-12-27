@@ -1,4 +1,4 @@
-import { Component, Input, inject } from '@angular/core';
+import { Component, Input, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
 
@@ -10,6 +10,7 @@ import { LanguageService } from 'src/services/language.service';
   selector: 'app-guide-cta',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="gd-cta" appReveal>
       <h2>{{ heading }}</h2>

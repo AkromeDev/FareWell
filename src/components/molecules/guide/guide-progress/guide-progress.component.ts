@@ -7,6 +7,7 @@ import {
   PLATFORM_ID,
   ViewChild,
   inject,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
@@ -18,6 +19,7 @@ import { isPlatformBrowser } from '@angular/common';
 @Component({
   selector: 'app-guide-progress',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div class="gd-progress" aria-hidden="true">
       <div #bar class="gd-progress__bar"></div>

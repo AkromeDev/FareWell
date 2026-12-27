@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { ImageHeroComponent } from '../../molecules/image-hero/image-hero.component';
 import { LanguageService } from 'src/services/language.service';
 import { SeoService } from 'src/services/seo.service';
@@ -9,6 +9,7 @@ import { SeoService } from 'src/services/seo.service';
     standalone: true,
     imports: [ImageHeroComponent],
     templateUrl: './not-found.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./not-found.component.scss'],
 })
 export class NotFoundComponent implements OnInit {

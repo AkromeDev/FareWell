@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import {
@@ -57,6 +57,7 @@ function list(items: string[]): string {
   standalone: true,
   selector: 'app-masseur-bademeister-karriere',
   imports: [...GUIDE_COMPONENTS, KarrierePauseComponent, RevealOnScrollDirective, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './masseur-bademeister-karriere.component.html',
 })
 export class MasseurBademeisterKarriereComponent implements OnInit, OnDestroy {

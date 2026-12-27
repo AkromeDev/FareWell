@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TitleComponent } from 'src/components/atoms/title/title.component';
 import { ParagraphComponent } from 'src/components/atoms/paragraph/paragraph.component';
@@ -11,6 +11,7 @@ import { sizeOf } from 'src/services/responsive-images';
   standalone: true,
   imports: [CommonModule, TitleComponent, ParagraphComponent, RevealOnScrollDirective],
   templateUrl: './image-text-block.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./image-text-block.component.scss']
 })
 export class ImageTextBlockComponent {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { ScrollToDirective } from 'src/directives/scroll-to.directive';
@@ -42,6 +42,7 @@ const PAGE_DESCRIPTION_EN =
     RouterLink,
     KostenvoranschlagUnterlagenComponent,
   ],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './krankenkasse-hormonell.component.html',
 })
 export class KrankenkasseHormonellComponent implements OnInit, OnDestroy {

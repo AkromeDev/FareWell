@@ -1,4 +1,4 @@
-import { ApplicationConfig, importProvidersFrom, inject } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom, inject, provideZoneChangeDetection } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { BEFORE_APP_SERIALIZED } from '@angular/platform-server';
 import { provideServerRendering, withRoutes } from '@angular/ssr';
@@ -18,6 +18,7 @@ import { stripInactiveLanguage } from 'src/i18n/strip-inactive-language';
 // rendering and the language finishing pass (one language per HTML file).
 export const config: ApplicationConfig = {
   providers: [
+    provideZoneChangeDetection(),
     importProvidersFrom(AppRoutingModule),
     provideHttpClient(withFetch(), withInterceptorsFromDi()),
     provideLanguage(),

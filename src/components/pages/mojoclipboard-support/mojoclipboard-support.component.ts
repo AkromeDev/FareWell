@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { ScrollToDirective } from 'src/directives/scroll-to.directive';
 import { StatsScrollComponent, StatsScrollItem } from 'src/components/molecules/stats-scroll/stats-scroll.component';
@@ -42,6 +42,7 @@ interface Faq {
   selector: 'app-mojoclipboard-support',
   imports: [RevealOnScrollDirective, ScrollToDirective, StatsScrollComponent],
   templateUrl: './mojoclipboard-support.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './mojoclipboard-support.component.scss',
 })
 export class MojoClipboardSupportComponent implements OnInit, OnDestroy {

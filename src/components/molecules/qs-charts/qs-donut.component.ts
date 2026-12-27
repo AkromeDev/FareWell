@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { ChartPart, TONE_FILL } from './tones';
 
 const R = 62;
@@ -52,6 +52,7 @@ const C = 2 * Math.PI * R;
       </figcaption>
     </figure>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './qs-charts.scss',
 })
 export class QsDonutComponent {

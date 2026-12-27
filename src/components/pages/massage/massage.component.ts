@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { euroAmount } from 'src/app/domain/massage-dezember-promo';
 import { januarMassageActive, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
@@ -206,6 +206,7 @@ const FAQS: readonly { q: Bi; a: Bi }[] = [
  * mit seiner schriftlichen Einwilligung. Die spec.ts prüft die Wortwahl.
  */
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-massage',
   standalone: true,
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],

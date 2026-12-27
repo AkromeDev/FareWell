@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { pagePath } from 'src/app/domain/ad-pages';
 import { LanguageService } from 'src/services/language.service';
@@ -13,6 +13,7 @@ import { LanguageService } from 'src/services/language.service';
   selector: 'app-ad-header',
   standalone: true,
   templateUrl: './ad-header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ad-header.component.scss',
 })
 export class AdHeaderComponent {

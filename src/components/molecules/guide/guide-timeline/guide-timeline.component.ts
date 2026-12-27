@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 
 export interface GuideTimelineEvent {
@@ -16,6 +16,7 @@ export interface GuideTimelineEvent {
   selector: 'app-guide-timeline',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <ol class="gd-timeline" appReveal>
       @for (event of events; track event.year) {
