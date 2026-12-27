@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { SeoService } from 'src/services/seo.service';
@@ -24,6 +24,7 @@ const PAGE_DESCRIPTION_EN =
   standalone: true,
   selector: 'app-koerperbehandlungen',
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './koerperbehandlungen.component.html',
 })
 export class KoerperbehandlungenComponent implements OnInit, OnDestroy {

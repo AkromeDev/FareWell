@@ -2,7 +2,7 @@
 
 Marketing website for **FareWell**, a beauty & wellness studio in Nürnberg
 (permanent hair removal / electrolysis, diode laser, microneedling, cavitation
-and massage). Built with **Angular 20** (standalone components) with SSR /
+and massage). Built with **Angular 22** (standalone components) with SSR /
 prerendering, deployed as a static site to [farewell.salon](https://farewell.salon).
 
 ## Architecture
@@ -33,6 +33,23 @@ The app reloads automatically on source changes.
   and `tools/standalone-ad-pages.mjs` makes the ad landing pages standalone
   (see *Ad landing pages*).
 - `npm run watch` – development build that rebuilds on change.
+
+Node comes from `.nvmrc` (24). Cloudflare Pages reads the same file, unless a `NODE_VERSION`
+variable in its settings says otherwise.
+
+## Is a new build still the same site?
+
+Two tools compare a new build with the one that is live, page by page. Both are plain Node
+with no package, and each file's first lines say what it compares.
+
+- `npm run check:release -- --baseline <folder>` – the prerendered files: text, head, JSON-LD,
+  markup, inline scripts, links, the hand-kept files byte for byte, the sealed pages, sizes.
+  Without `--baseline` it runs the checks that need none.
+- `npm run check:browser -- --baseline <folder>` – both builds in a headless browser at desktop
+  and phone width: text, layout, pixels, console, requests, hosts asked before and after consent.
+
+How a baseline is built, and how the site moved from Angular 20 to 22 with them:
+[`docs/angular-upgrade.md`](docs/angular-upgrade.md). Open work is in [`TODO.md`](TODO.md).
 
 ## English pages (/en/)
 
@@ -129,7 +146,8 @@ decrypted in the browser with that page's password. Nothing is stored.
 ## Running unit tests
 
 Run `npm test` (`ng test`) to execute the unit tests via
-[Karma](https://karma-runner.github.io).
+[Karma](https://karma-runner.github.io). For one run without a browser window:
+`npx ng test --watch=false --browsers=ChromeHeadlessNoKeychain`.
 
 ## Google reviews
 

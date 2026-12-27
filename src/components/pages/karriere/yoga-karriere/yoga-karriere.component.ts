@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { GUIDE_COMPONENTS, type GuideStat } from 'src/components/molecules/guide';
@@ -22,6 +22,7 @@ const PAGE_PATH = '/karriere/yoga-nuernberg';
   standalone: true,
   selector: 'app-yoga-karriere',
   imports: [...GUIDE_COMPONENTS, ...KARRIERE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './yoga-karriere.component.html',
 })
 export class YogaKarriereComponent extends KarriereDetailPage {

@@ -234,12 +234,12 @@ function localizedRoutes(lang: PageLang): Routes {
               .then(m => m.MicroneedlingComponent),
           data: d(
             {
-              title: 'Radiofrequenz Microneedling Nürnberg: Hautverjüngung | FareWell',
-              description: 'Microneedling mit Radiofrequenz in Nürnberg: Hautverjüngung für Gesicht, Hals, Dekolleté und Brust, ab 180 €. Beratung kostenlos.'
+              title: 'Radiofrequenz Microneedling Nürnberg ab 180 € | FareWell',
+              description: 'Radiofrequenz Microneedling in Nürnberg: Gesicht 200 €, Hals, Dekolleté oder Brust 180 €. Ablauf, Ausfallzeit, Sitzungen. Beratung kostenlos.'
             },
             {
-              title: 'RF Microneedling Nuremberg: Skin Rejuvenation | FareWell',
-              description: 'Radiofrequency microneedling in Nuremberg: skin rejuvenation for face, neck, décolleté and chest, from €180. Book online, free consultation in English.'
+              title: 'RF Microneedling Nuremberg from €180 | FareWell',
+              description: 'RF microneedling in Nuremberg: face €200, neck, décolleté or chest €180. Process, downtime, sessions and prices. Free consultation in English.'
             }
           )
         },
@@ -275,13 +275,28 @@ function localizedRoutes(lang: PageLang): Routes {
             }
           )
         },
+        {
+          path: 'massage',
+          loadComponent: () =>
+            import('../components/pages/massage/massage.component')
+              .then(m => m.MassageComponent),
+          data: d(
+            {
+              title: 'Massage Nürnberg: Sport, Wellness, Schröpfen | FareWell',
+              description: 'Massage in Nürnberg am Hauptbahnhof: Sportmassage, Wellnessmassage, Schröpfmassage und Aromaöl Massage bei Mykola, ab 78 €. Online buchen.'
+            },
+            {
+              title: 'Massage Nuremberg: Sports, Wellness, Cupping | FareWell',
+              description: 'Massage in Nuremberg near the main station: sports, wellness, cupping and aroma oil massage with Mykola, from €78. Book online around the clock.'
+            }
+          )
+        },
         // Die Wellness Massage und die Therapeutische Massage gibt es seit dem
         // 29.11.2026 nicht mehr (die beiden Masseurinnen arbeiten nicht mehr
-        // hier). Ihre Adressen führen auf die Massagen bei Nikolaj in der
-        // Preisliste, im Server schon per 301 in src/_redirects.
-        { path: 'massage', redirectTo: `${prefix}/price#massage-nikolaj`, pathMatch: 'full' },
-        { path: 'wellness-massage', redirectTo: `${prefix}/price#massage-nikolaj`, pathMatch: 'full' },
-        { path: 'therapeutische-massage', redirectTo: `${prefix}/price#massage-nikolaj`, pathMatch: 'full' },
+        // hier). Ihre Adressen führen auf die Massageseite, im Server schon
+        // per 301 in src/_redirects.
+        { path: 'wellness-massage', redirectTo: `${prefix}/behandlungen/massage`, pathMatch: 'full' },
+        { path: 'therapeutische-massage', redirectTo: `${prefix}/behandlungen/massage`, pathMatch: 'full' },
         // Ästhetische Medizin mit Dr. med. Andrea Leo als Kooperationsarzt.
         // Freigeschaltet am 09.11.2026: indexierbar, Sitemap, Menü, llms.txt.
         {
@@ -970,7 +985,11 @@ const routes: Routes = [
       // an den Seitenanfang. Offset entspricht dem festen Header (vgl.
       // scroll-padding-top/-margin-top im CSS).
       anchorScrolling: 'enabled',
-      scrollOffset: [0, 96]
+      scrollOffset: [0, 96],
+      // Angular 22 dreht den Standard auf 'always' (jede Route erbt alle
+      // Parameter und Daten ihrer Eltern). 'emptyOnly' ist das Verhalten bis
+      // Angular 21 und bleibt, bis jemand das bewusst ändert.
+      paramsInheritanceStrategy: 'emptyOnly'
     })
   ],
   exports: [RouterModule]

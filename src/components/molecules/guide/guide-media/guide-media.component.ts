@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { sizeOf } from 'src/services/responsive-images';
 
@@ -17,6 +17,7 @@ import { sizeOf } from 'src/services/responsive-images';
   selector: 'app-guide-media',
   standalone: true,
   imports: [RevealOnScrollDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <div
       class="gd-media"

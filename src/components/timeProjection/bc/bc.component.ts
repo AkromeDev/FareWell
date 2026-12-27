@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, HostListener, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { BodyParts, BodyPart, BodyPartKey } from '../body-selector/body-part.model';
 import { BodySelectorComponent } from '../body-selector/body-selector.component';
@@ -9,6 +9,7 @@ import { TimeCalculatorComponent } from '../time-calculator/time-calculator.comp
   standalone: true,
   imports: [CommonModule, BodySelectorComponent, TimeCalculatorComponent],
   templateUrl: './bc.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './bc.component.scss'
 })
 export class BcComponent implements OnInit {

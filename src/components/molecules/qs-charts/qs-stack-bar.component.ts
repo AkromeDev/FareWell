@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { ChartPart, TONE_FILL } from './tones';
 
 /**
@@ -32,6 +32,7 @@ import { ChartPart, TONE_FILL } from './tones';
       }
     </figure>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './qs-charts.scss',
 })
 export class QsStackBarComponent {

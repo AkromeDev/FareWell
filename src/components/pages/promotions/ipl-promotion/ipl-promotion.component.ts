@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -45,6 +45,7 @@ interface FaqJsonLdEntry {
   standalone: true,
   selector: 'app-ipl-promotion',
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './ipl-promotion.component.html',
 })
 export class IplPromotionComponent implements OnInit, OnDestroy {

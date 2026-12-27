@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SeparatorComponent } from "../../atoms/separator/separator.component";
 import { TitleComponent } from 'src/components/atoms/title/title.component';
@@ -18,6 +18,7 @@ export type TitleType = 'soft' | 'cornered' | 'simple';
     selector: 'app-small-block',
     imports: [CommonModule, SeparatorComponent, TitleComponent, ParagraphComponent, RevealOnScrollDirective],
     templateUrl: './small-block.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./small-block.component.scss']
 })
 export class SmallBlockComponent implements OnInit {

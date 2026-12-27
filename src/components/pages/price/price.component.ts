@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -82,6 +82,7 @@ function massagePromoOf(
   standalone: true,
   selector: 'app-price',
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RouterLink, PromoBuehneComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './price.component.html',
 })
 export class PriceComponent implements OnInit, OnDestroy {

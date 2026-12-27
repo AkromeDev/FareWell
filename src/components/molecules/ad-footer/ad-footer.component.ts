@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { PHONE_HREF, PHONE_LABEL, SALON_MAIL } from 'src/components/pages/promotions/promotion-page.model';
 import { ConsentService } from 'src/services/consent.service';
 import { LanguageService } from 'src/services/language.service';
@@ -16,6 +16,7 @@ import { LanguageService } from 'src/services/language.service';
   selector: 'app-ad-footer',
   standalone: true,
   templateUrl: './ad-footer.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ad-footer.component.scss',
 })
 export class AdFooterComponent {

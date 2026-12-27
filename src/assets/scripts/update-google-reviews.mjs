@@ -59,8 +59,25 @@ async function fetchReviews() {
   return res.json();
 }
 
+/**
+ * A review that opens with a chatbot's own reply ("Gerne! Hier ist eine ... Rezension:") reads as
+ * invented, so the site does not show it. "Hier ist" (or "here is") has to be there: a genuine
+ * "Gerne gebe ich hier eine Bewertung ab: ..." stays. It stays on Google, and the rating and count stay Google's.
+ */
+const CHATBOT_REPLY =
+  /^\s*((gerne|natürlich|selbstverständlich|klar|sure|certainly|of course)(?!\p{L})[^\p{L}\n]*)?(hier (ist|sind|kommt)|here('s| is| are))\b[^\n]{0,80}\b(rezension|bewertung|review)\b[^\n]{0,20}:/iu;
+
+const isChatbotReply = (review) =>
+  CHATBOT_REPLY.test(review?.originalText?.text ?? review?.text?.text ?? "");
+
 async function main() {
   const data = await fetchReviews();
+
+  const all = data?.reviews ?? [];
+  data.reviews = all.filter((review) => !isChatbotReply(review));
+  if (data.reviews.length < all.length) {
+    console.log(`ℹ️  Left out ${all.length - data.reviews.length} review(s) that open with a chatbot reply.`);
+  }
 
   // Shape matches what GoogleReviewsComponent expects ({ source, data, fetchedAt }).
   const payload = {

@@ -1,5 +1,5 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, OnInit, HostListener, ElementRef, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, HostListener, ElementRef, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { GuideLangToggleComponent } from 'src/components/molecules/guide/guide-lang-toggle/guide-lang-toggle.component';
@@ -24,6 +24,7 @@ type TreatmentCard = {
   standalone: true,
   imports: [CommonModule, RouterModule, GuideLangToggleComponent],
   templateUrl: './header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
@@ -119,6 +120,15 @@ export class HeaderComponent implements OnInit {
         ),
         route: this.p('/behandlungen/kavitation'),
         image: 'assets/images/treatment/kavitation.webp'
+      },
+      {
+        title: t('Massage', 'Massage'),
+        description: t(
+          'Sportmassage, Wellnessmassage, Schröpfmassage und Aromaöl Massage bei Mykola.',
+          'Sports, wellness, cupping and aroma oil massage with Mykola.'
+        ),
+        route: this.p('/behandlungen/massage'),
+        image: 'assets/images/treatment/massage-back.webp'
       },
       {
         title: t('LEVEL 44 Breathwork', 'LEVEL 44 Breathwork'),

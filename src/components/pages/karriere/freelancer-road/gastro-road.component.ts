@@ -1,4 +1,4 @@
-import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import {
@@ -34,6 +34,7 @@ const PAGE_PATH = '/karriere/freelancer-road/gastro';
   imports: [...GUIDE_COMPONENTS, RevealOnScrollDirective, RoadChecklistComponent],
   providers: [{ provide: ROAD, useValue: GASTRO_ROAD }, RoadStateService],
   templateUrl: './gastro-road.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./freelancer-road.shared.scss'],
 })
 export class GastroRoadComponent implements OnInit {

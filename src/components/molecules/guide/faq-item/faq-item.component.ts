@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 /**
  * Einzelne FAQ-Frage als natives <details>/<summary>-Akkordeon: barrierefrei,
@@ -8,6 +8,7 @@ import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-faq-item',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: `
     <details class="gd-faq" [open]="open">
       <summary>

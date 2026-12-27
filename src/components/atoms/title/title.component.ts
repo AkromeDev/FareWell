@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TitleOptions } from 'src/models';
 
@@ -7,6 +7,7 @@ import { TitleOptions } from 'src/models';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './title.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./title.component.scss']
 })
 export class TitleComponent {

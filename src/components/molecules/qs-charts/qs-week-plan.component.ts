@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, ChangeDetectionStrategy } from '@angular/core';
 import { ChartTone, TONE_FILL } from './tones';
 
 export interface WeekLegend {
@@ -61,6 +61,7 @@ export interface WeekDay {
       </div>
     </figure>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './qs-charts.scss',
 })
 export class QsWeekPlanComponent {

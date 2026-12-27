@@ -11,6 +11,7 @@ import {
   computed,
   inject,
   signal,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
@@ -58,6 +59,7 @@ type ReviewCard = {
   standalone: true,
   imports: [CommonModule, RouterLink, RevealOnScrollDirective, ScrollToDirective],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./home.component.scss'],
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -194,6 +196,19 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     },
     {
       num: '06',
+      titleDe: 'Massage',
+      titleEn: 'Massage',
+      descDe:
+        'Sportmassage, Wellnessmassage, Schröpfmassage und Aromaöl Massage bei Mykola, ab 78 €.',
+      descEn:
+        'Sports, wellness, cupping and aroma oil massage with Mykola, from €78.',
+      altDe: 'Zwei Hände massieren einen Nacken',
+      altEn: 'Two hands massaging a neck',
+      path: '/behandlungen/massage',
+      image: 'assets/images/treatment/massage-back.webp',
+    },
+    {
+      num: '07',
       titleDe: 'LEVEL 44 Breathwork',
       titleEn: 'LEVEL 44 Breathwork',
       descDe:
@@ -206,7 +221,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       image: 'assets/images/partner/level44-breathwork-gastgeberin.webp',
     },
     {
-      num: '07',
+      num: '08',
       titleDe: 'Ästhetische Medizin',
       titleEn: 'Aesthetic Medicine',
       descDe:
@@ -219,7 +234,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       image: 'assets/images/team/dr-andrea-leo.webp',
     },
     {
-      num: '08',
+      num: '09',
       titleDe: 'Botox in Nürnberg',
       titleEn: 'Botox in Nuremberg',
       descDe:

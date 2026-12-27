@@ -12,7 +12,7 @@
     "priority": "0.9"
   },
   "/behandlungen/microneedling-radiofrequenz": {
-    "lastmod": "2026-07-31",
+    "lastmod": "2026-12-27",
     "priority": "0.8"
   },
   "/behandlungen/narbenbehandlung": {
@@ -22,6 +22,10 @@
   "/behandlungen/kavitation": {
     "lastmod": "2026-07-31",
     "priority": "0.7"
+  },
+  "/behandlungen/massage": {
+    "lastmod": "2026-12-27",
+    "priority": "0.8"
   },
   "/behandlungen/aesthetische-medizin": {
     "lastmod": "2026-11-09",
@@ -188,7 +192,7 @@
     "priority": "0.9"
   },
   "/en/behandlungen/microneedling-radiofrequenz": {
-    "lastmod": "2026-07-31",
+    "lastmod": "2026-12-27",
     "priority": "0.7"
   },
   "/en/behandlungen/narbenbehandlung": {
@@ -198,6 +202,10 @@
   "/en/behandlungen/kavitation": {
     "lastmod": "2026-07-24",
     "priority": "0.6"
+  },
+  "/en/behandlungen/massage": {
+    "lastmod": "2026-12-27",
+    "priority": "0.7"
   },
   "/en/behandlungen/aesthetische-medizin": {
     "lastmod": "2026-11-09",

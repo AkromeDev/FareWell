@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, Output, inject, ChangeDetectionStrategy } from '@angular/core';
 import { BodyPart, BodyParts } from './body-part.model';
 import { LanguageService } from 'src/services/language.service';
 
@@ -6,6 +6,7 @@ import { LanguageService } from 'src/services/language.service';
   selector: 'app-body-selector',
   imports: [],
   templateUrl: './body-selector.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './body-selector.component.scss'
 })
 export class BodySelectorComponent {

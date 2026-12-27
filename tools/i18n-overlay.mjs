@@ -68,6 +68,7 @@ const GROUP_RULES = [
   ['src/components/pages/microneedling/', 'microneedling'],
   ['src/components/pages/narbenbehandlung/', 'narbenbehandlung'],
   ['src/components/pages/kavitation/', 'kavitation'],
+  ['src/components/pages/massage/', 'massage'],
   ['src/components/pages/price/', 'price'],
   ['src/components/pages/zeit/', 'zeit'],
   ['src/components/timeProjection/', 'zeit'],

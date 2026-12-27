@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DesignTokens } from 'src/models';
 
@@ -7,6 +7,7 @@ import { DesignTokens } from 'src/models';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './separator.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./separator.component.scss']
 })
 export class SeparatorComponent implements OnInit {

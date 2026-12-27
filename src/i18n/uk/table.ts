@@ -12,6 +12,7 @@ export const DICTS: DictTable = {
   microneedling: () => import('./dict/microneedling.json'),
   narbenbehandlung: () => import('./dict/narbenbehandlung.json'),
   kavitation: () => import('./dict/kavitation.json'),
+  massage: () => import('./dict/massage.json'),
   price: () => import('./dict/price.json'),
   zeit: () => import('./dict/zeit.json'),
   historie: () => import('./dict/historie.json'),

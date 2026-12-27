@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RevealOnScrollDirective } from 'src/directives/reveal.directive';
 import { LanguageService } from 'src/services/language.service';
 
@@ -8,6 +8,7 @@ import { LanguageService } from 'src/services/language.service';
   standalone: true,
   imports: [CommonModule, RevealOnScrollDirective],
   templateUrl: './opening-hours.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './opening-hours.component.scss'
 })
 export class OpeningHoursComponent {
