@@ -29,9 +29,9 @@ describe('MicroneedlingComponent', () => {
     expect(cells).toEqual(PRICE_TABLES.hautverjuengung.rows.map((row) => `${row.price} €`));
   });
 
-  it('nennt oben Ort, Preis, Behandelnde und den Weg zur Buchung', () => {
+  it('nennt oben Ort, Preis und den Weg zur Buchung', () => {
     const intro: HTMLElement = fixture.nativeElement.querySelector('.gd-intro');
-    expect(flat(intro)).toContain('Nicole und Joé behandeln dich am Frauentorgraben 5');
+    expect(flat(intro)).toContain('Du findest uns am Frauentorgraben 5');
     expect(flat(intro)).toContain('kostet ab 180 €, das Gesicht 200 €');
     expect(intro.querySelector<HTMLAnchorElement>('a.gd-btn')?.href).toBe(
       'https://salonkee.de/checkout/farewell?serviceID=212696',
@@ -50,5 +50,6 @@ describe('MicroneedlingComponent', () => {
     const text = flat(fixture.nativeElement);
     expect(text).toContain('ein bestimmtes Ergebnis versprechen wir deshalb nicht');
     expect(text).not.toMatch(/Pigment/);
+    expect(text).not.toMatch(/Das Ergebnis:|Sichtbar straffere|sichtbare Ergebnisse/);
   });
 });

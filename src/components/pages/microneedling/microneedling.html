@@ -13,8 +13,8 @@
     [tagline]="t('Frischer Glow von innen.', 'A fresh glow from within.')"
     [lead]="
       t(
-        'Microneedling mit Radiofrequenz kombiniert feine, sterile Mikro-Nadeln mit gezielter Radiofrequenz-Wärme in der Tiefe. Das Ergebnis: straffere Haut, ein verfeinertes Hautbild und ein frischer Glow, ganz ohne OP.',
-        'Radiofrequency microneedling combines fine, sterile micro-needles with targeted radiofrequency warmth deep in the skin. The result: firmer skin, a refined complexion and a fresh glow, all without surgery.'
+        'Microneedling mit Radiofrequenz kombiniert feine, sterile Mikro-Nadeln mit gezielter Radiofrequenz-Wärme in der Tiefe. Das Ziel: straffere Haut, ein verfeinertes Hautbild und ein frischer Glow, ganz ohne OP.',
+        'Radiofrequency microneedling combines fine, sterile micro-needles with targeted radiofrequency warmth deep in the skin. The goal: firmer skin, a refined complexion and a fresh glow, all without surgery.'
       )
     "
     [image]="heroImage"
@@ -29,16 +29,16 @@
         <p class="gd-kick" appReveal>{{ t('Kurz gesagt', 'In short') }}</p>
         <p class="gd-lede" appReveal [revealDelay]="60">
           <span class="lang de">
-            Radiofrequenz Microneedling bei FareWell in Nürnberg regt mit feinen Nadeln und Wärme die
-            Kollagenbildung an Gesicht, Hals, Dekolleté und Brust an. Nicole und Joé behandeln dich
-            am Frauentorgraben 5, wenige Gehminuten vom Hauptbahnhof. Eine Sitzung dauert 30 bis 90
+            Radiofrequenz Microneedling bei FareWell in Nürnberg soll mit feinen Nadeln und Wärme die
+            Kollagenbildung an Gesicht, Hals, Dekolleté und Brust anregen. Du findest uns am
+            Frauentorgraben 5, wenige Gehminuten vom Hauptbahnhof. Eine Sitzung dauert 30 bis 90
             Minuten und kostet ab 180 €, das Gesicht 200 €. Die Beratung ist kostenlos, Termine
             buchst du online.
           </span>
           <span class="lang en">
-            Radio-frequency microneedling at FareWell in Nuremberg uses fine needles and warmth to
-            stimulate collagen formation on the face, neck, décolleté and chest. Nicole and Joé treat
-            you at Frauentorgraben 5, a few minutes' walk from the main station. A session takes 30
+            Radio-frequency microneedling at FareWell in Nuremberg uses fine needles and warmth that
+            are meant to stimulate collagen formation on the face, neck, décolleté and chest. You find
+            us at Frauentorgraben 5, a few minutes' walk from the main station. A session takes 30
             to 90 minutes and costs from €180, the face €200. The consultation is free, and you book
             online.
           </span>
@@ -106,10 +106,6 @@
             <tr>
               <th scope="row">{{ t('Preis', 'Price') }}</th>
               <td>{{ t('ab 180 € pro Sitzung, Gesicht 200 €', 'from €180 per session, face €200') }}</td>
-            </tr>
-            <tr>
-              <th scope="row">{{ t('Wer', 'Who') }}</th>
-              <td>{{ t('Nicole und Joé', 'Nicole and Joé') }}</td>
             </tr>
             <tr>
               <th scope="row">{{ t('Wo', 'Where') }}</th>
@@ -198,8 +194,8 @@
         </p>
         <app-guide-checklist>
           <li>
-            <span class="lang de">Regt die körpereigene <strong>Kollagen- und Elastinproduktion</strong> an, für glatteres Hautbild und mehr Spannkraft</span>
-            <span class="lang en">Stimulates your body's own <strong>collagen and elastin production</strong>, for smoother skin and more firmness</span>
+            <span class="lang de">Soll die körpereigene <strong>Kollagen- und Elastinproduktion</strong> anregen, für ein glatteres Hautbild und mehr Spannkraft</span>
+            <span class="lang en">Meant to stimulate your body's own <strong>collagen and elastin production</strong>, for smoother skin and more firmness</span>
           </li>
           <li>
             <span class="lang de">Buchbar für <strong>Gesicht, Hals, Dekolleté und Brust</strong> sowie als Komplettbehandlung</span>
@@ -213,12 +209,12 @@
       </app-guide-media>
       <app-guide-note variant="win" [label]="t('Ohne OP', 'No surgery')">
         <span class="lang de">
-          Die Straffung entsteht durch deinen eigenen <strong>Kollagen-Boost</strong>, nicht durch
-          einen Eingriff. Ein natürlicher Weg zu frischerer, festerer Haut.
+          Die Straffung soll durch dein eigenes <strong>Kollagen</strong> entstehen, nicht durch
+          eine Operation. Das Ziel ist eine frischere, festere Haut.
         </span>
         <span class="lang en">
-          The firming comes from your own <strong>collagen boost</strong>, not from an operation. A
-          natural route to fresher, firmer skin.
+          The firming is meant to come from your own <strong>collagen</strong>, not from an
+          operation. The goal is fresher, firmer skin.
         </span>
       </app-guide-note>
     </app-guide-section>
@@ -230,6 +226,7 @@
     >
       <app-guide-media
         image="assets/images/treatment/microneedling4.webp"
+        [contain]="true"
         [imageAlt]="
           t(
             'Wirkprinzip des RF-Microneedling: Mikrokanäle und Radiofrequenz-Wärme in der Tiefe',
@@ -240,26 +237,26 @@
       >
         <p class="lang de">
           Das Prinzip ist zweifach: Mikrokanäle durch die Nadeln geben einen Impuls zur Regeneration,
-          und die Radiofrequenz-Wärme in der Tiefe stimuliert gezielt die Hautstruktur. Viele
-          Kund:innen berichten nach einigen Wochen von sichtbaren Verbesserungen.
+          und die Radiofrequenz-Wärme in der Tiefe soll gezielt die Hautstruktur anregen.
+          Bis sich etwas verändert, vergehen meist einige Wochen.
         </p>
         <p class="lang en">
           The principle is twofold: micro-channels from the needles trigger regeneration, and the
-          radiofrequency warmth deep in the skin targets and stimulates the skin structure. After a
-          few weeks many clients report visible improvements.
+          radiofrequency warmth deep in the skin is meant to stimulate the skin structure. It
+          usually takes a few weeks before anything changes.
         </p>
         <app-guide-checklist>
           <li>
-            <span class="lang de">Sichtbar <strong>straffere Haut</strong>, verfeinerte Poren und ein ebenmäßigeres Hautbild</span>
-            <span class="lang en">Visibly <strong>firmer skin</strong>, refined pores and a more even complexion</span>
+            <span class="lang de">Ziel: <strong>straffere Haut</strong>, verfeinerte Poren und ein ebenmäßigeres Hautbild</span>
+            <span class="lang en">Goal: <strong>firmer skin</strong>, refined pores and a more even complexion</span>
           </li>
           <li>
-            <span class="lang de">Reduktion feiner Linien, z. B. um Mund und Wangen</span>
-            <span class="lang en">A reduction in fine lines, for example around the mouth and cheeks</span>
+            <span class="lang de">Feine Linien können weicher wirken, z. B. um Mund und Wangen</span>
+            <span class="lang en">Fine lines can look softer, for example around the mouth and cheeks</span>
           </li>
           <li>
-            <span class="lang de">Ein frischeres, gleichmäßigeres Hautbild insgesamt</span>
-            <span class="lang en">A fresher, more even complexion overall</span>
+            <span class="lang de">Das Hautbild kann insgesamt frischer und gleichmäßiger wirken</span>
+            <span class="lang en">The complexion can look fresher and more even overall</span>
           </li>
         </app-guide-checklist>
       </app-guide-media>
@@ -309,13 +306,13 @@
       >
         <p class="lang de">
           Radiofrequenz Microneedling eignet sich besonders, wenn du dir eine Behandlung wünschst,
-          die deine Haut strafft und glättet und das Hautbild bei Poren oder Texturunruhe
-          verbessert.
+          die deine Haut straffen und glätten und das Hautbild bei Poren oder Texturunruhe
+          verbessern soll.
         </p>
         <p class="lang en">
           Radio-frequency microneedling is especially suitable if you're looking for a treatment
-          that firms and smooths the skin and improves the complexion where you have enlarged pores
-          or uneven texture.
+          that is meant to firm and smooth the skin and improve the complexion where you have
+          enlarged pores or uneven texture.
         </p>
         <app-guide-checklist>
           <li>

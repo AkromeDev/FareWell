@@ -91,7 +91,7 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
     return [
       {
         value: '3–6',
-        label: this.t('Sitzungen für sichtbare Ergebnisse', 'sessions for visible results'),
+        label: this.t('Sitzungen sind häufig sinnvoll', 'sessions are often sensible'),
       },
       {
         value: this.t('4–6 Wochen', '4–6 weeks'),
@@ -103,7 +103,7 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
       },
       {
         value: this.t('Ohne OP', 'No surgery'),
-        label: this.t('Straffung durch Kollagen-Boost', 'firming via collagen boost'),
+        label: this.t('Ziel: Straffung durch Kollagen', 'goal: firming via collagen'),
       },
     ];
   }
@@ -192,8 +192,8 @@ export class MicroneedlingComponent implements OnInit, OnDestroy {
           'Where can I book radio-frequency microneedling in Nuremberg?',
         ),
         answer: this.t(
-          'Bei FareWell, Frauentorgraben 5, 90443 Nürnberg, wenige Gehminuten vom Hauptbahnhof. Nicole und Joé führen die Behandlung durch. Du buchst online über Salonkee, rund um die Uhr und mit sofortiger Bestätigung.',
-          'At FareWell, Frauentorgraben 5, 90443 Nuremberg, a few minutes\' walk from the main station. Nicole and Joé carry out the treatment. You book online via Salonkee, around the clock and with instant confirmation.',
+          'Bei FareWell, Frauentorgraben 5, 90443 Nürnberg, wenige Gehminuten vom Hauptbahnhof. Du buchst online über Salonkee, rund um die Uhr und mit sofortiger Bestätigung.',
+          'At FareWell, Frauentorgraben 5, 90443 Nuremberg, a few minutes\' walk from the main station. You book online via Salonkee, around the clock and with instant confirmation.',
         ),
       },
     ];
