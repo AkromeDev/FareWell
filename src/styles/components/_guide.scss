@@ -187,6 +187,22 @@
     font-size: 16px;
   }
 
+  // Die offene Stelle trotz Stopp (Ärzt:innen), mit Link auf ihre Seite.
+  .ka-pause__except {
+    margin: 1.3rem 0 0;
+    max-width: 52rem;
+    font-size: clamp(17px, 1.9vw, 20px);
+    line-height: 1.55;
+    color: #fff;
+
+    a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
   // Hinweis in der Bewerbungskarte, solange der Aufnahmestopp gilt.
   .ka-pause-note {
     font-weight: 600;

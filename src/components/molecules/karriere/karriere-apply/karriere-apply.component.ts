@@ -26,8 +26,11 @@ import {
       <h2>{{ heading }}</h2>
       <p><ng-content /></p>
       <!-- Aufnahmestopp bis April 2027 (siehe app-karriere-pause): Wer jetzt
-           schreibt, wird vorgemerkt, nicht sofort aufgenommen. -->
-      <p class="ka-pause-note">{{ pauseNote }}</p>
+           schreibt, wird vorgemerkt, nicht sofort aufgenommen. Offene
+           Stellen setzen [open]. -->
+      @if (!open) {
+        <p class="ka-pause-note">{{ pauseNote }}</p>
+      }
 
       <div class="gd-cta__actions">
         <a class="gd-btn" [href]="mailHref" [attr.aria-label]="mailAria">{{ mailLabel }}</a>
@@ -77,6 +80,8 @@ export class KarriereApplyComponent {
    * von KarriereDetailPage.jobStartDate geliefert. Leer = nicht anzeigen.
    */
   @Input() startDate = '';
+  /** Stelle ist trotz Aufnahmestopp offen: „Jetzt bewerben“, kein Hinweis. */
+  @Input() open = false;
 
   readonly email = KARRIERE_EMAIL;
   readonly phone = KARRIERE_PHONE;
@@ -99,7 +104,9 @@ export class KarriereApplyComponent {
   get mailLabel(): string {
     return (
       this.buttonOverride ||
-      this.language.t('Für April vormerken lassen', 'Get on the list for April')
+      (this.open
+        ? this.language.t('Jetzt bewerben', 'Apply now')
+        : this.language.t('Für April vormerken lassen', 'Get on the list for April'))
     );
   }
 

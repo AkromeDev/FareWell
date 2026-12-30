@@ -17,6 +17,9 @@ const PAGE_PATH = '/karriere/botox-nuernberg';
  * Arzt, der FareWell auf Grundlage eines Beratungsvertrags berät; sie
  * behauptet keine Behandlungen „mit ärztlicher Begleitung" mehr (Mails
  * Dr. Degner, 07.10. und 21.10.2026, siehe price-data.ts).
+ *
+ * Vom Aufnahmestopp ausgenommen (Joé, 30.12.2026): Diese Stelle ist offen, ohne
+ * Banner, mit „Jetzt bewerben“ und eigenem Eintrittstermin.
  */
 @Component({
   standalone: true,
@@ -61,7 +64,12 @@ export class BotoxKarriereComponent extends KarriereDetailPage {
         'Ärztin / Arzt (m/w/d) für ästhetische Medizin: Botulinumtoxin, freiberuflich',
         'Physician (m/f/d) for aesthetic medicine: botulinum toxin, freelance'
       ),
-      datePosted: '2026-08-07',
+      // Neu ausgeschrieben, nachdem die Stelle im Aufnahmestopp pausiert war.
+      datePosted: '2026-12-30',
+      jobStartDate: t(
+        'ab sofort, den genauen Termin legen wir im Erstgespräch fest',
+        'right away, we agree the exact date at the first conversation'
+      ),
       occupationalCategory: t('Ästhetische Medizin', 'Aesthetic medicine'),
       industry: t('Ästhetische Medizin', 'Aesthetic medicine'),
       breadcrumbName: t('Karriere: Ästhetische Medizin', 'Careers: aesthetic medicine'),
