@@ -106,5 +106,9 @@
   "Preise": "Ціни",
   "Wann lieber nicht?": "Коли краще не варто?",
   "Häufige Fragen": "Поширені запитання",
-  "Nürnberg": "Нюрнберг"
+  "Nürnberg": "Нюрнберг",
+  "Für deine erste Massage bei Mykola: Gib bei der Onlinebuchung den Code<0>NEU50</0>ein, er gilt für Termine bis 31.01.2027. Die Sportmassage kostet damit {0} statt {1}, die Wellnessmassage {2} statt {3}, die Schröpfmassage {4} statt {5}. Die Aromaöl Massage und die 5er- und 10er-Karte sind ausgenommen.": "Для вашого першого масажу в Миколи: під час онлайн-запису введіть код <0>NEU50</0>, він діє для візитів до 31.01.2027. З ним спортивний масаж коштує {0} замість {1}, велнес-масаж {2} замість {3}, масаж банками {4} замість {5}. На масаж з ароматичною олією та абонементи на 5 і 10 сеансів знижка не поширюється.",
+  "Du warst schon bei Mykola? Gib bei der Onlinebuchung den Code<0>JANUAR40</0>ein, er gilt für Termine bis 31.01.2027. Die Sportmassage kostet damit {0} statt {1}, die Wellnessmassage {2} statt {3}, die Schröpfmassage {4} statt {5}. Die Aromaöl Massage und die 5er- und 10er-Karte sind ausgenommen.": "Ви вже були в Миколи? Під час онлайн-запису введіть код <0>JANUAR40</0>, він діє для візитів до 31.01.2027. З ним спортивний масаж коштує {0} замість {1}, велнес-масаж {2} замість {3}, масаж банками {4} замість {5}. На масаж з ароматичною олією та абонементи на 5 і 10 сеансів знижка не поширюється.",
+  "Erster Besuch: 50 % mit Code": "Перший візит: 50% за кодом",
+  "Wieder da im Januar: 40 % mit Code": "Знову до нас у січні: 40% за кодом"
 }

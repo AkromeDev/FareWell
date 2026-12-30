@@ -190,22 +190,46 @@
       [heading]="t('Was kostet eine Massage bei FareWell?', 'How much does a massage at FareWell cost?')"
       sectionId="preise"
     >
-      @if (januarPromo; as promo) {
-        <!-- Januar-Aktion JANUAR40: verschwindet nach dem 31.01.2027 von selbst
-             (src/app/domain/massage-januar-promo.ts). Die Tabelle zeigt die regulären Preise. -->
+      @if (erstbesuchPromo; as promo) {
+        <!-- Erstbesuch-Aktion NEU50: verschwindet nach dem 31.01.2027 von selbst
+             (src/app/domain/massage-erstbesuch-promo.ts). Die Tabelle zeigt die regulären Preise. -->
         <div class="gd-read">
-          <app-guide-note variant="win" [label]="t('Im Januar: 40 % mit Code', 'In January: 40% off with a code')">
+          <app-guide-note variant="win" [label]="t('Erster Besuch: 50 % mit Code', 'First visit: 50% off with a code')">
             <span class="lang de">
-              Gib bei der Onlinebuchung den Code <strong>JANUAR40</strong> ein, er gilt für Termine
-              bis 31.01.2027. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
+              Für deine erste Massage bei Mykola: Gib bei der Onlinebuchung den Code <strong>NEU50</strong> ein, er gilt
+              für Termine bis 31.01.2027. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
               {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }} statt
               {{ amount(promo.wellness.was) }}, die Schröpfmassage {{ amount(promo.cupping.price) }} statt
               {{ amount(promo.cupping.was) }}. Die Aromaöl Massage und die 5er- und 10er-Karte sind
               ausgenommen.
             </span>
             <span class="lang en">
-              Enter the code <strong>JANUAR40</strong> when you book online, it is valid for
-              appointments until 31 January 2027. With it the sports massage costs
+              For your first massage with Mykola: enter the code <strong>NEU50</strong> when you book online, it is
+              valid for appointments until 31 January 2027. With it the sports massage costs
+              {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness massage
+              {{ amount(promo.wellness.price) }} instead of {{ amount(promo.wellness.was) }}, the cupping massage
+              {{ amount(promo.cupping.price) }} instead of {{ amount(promo.cupping.was) }}. The aroma oil massage and
+              the packs of 5 and 10 are excluded.
+            </span>
+          </app-guide-note>
+        </div>
+      }
+      @if (januarPromo; as promo) {
+        <!-- Januar-Aktion JANUAR40 für alle, die schon bei Mykola waren: verschwindet nach dem 31.01.2027 von selbst
+             (src/app/domain/massage-januar-promo.ts). Die Tabelle zeigt die regulären Preise. -->
+        <div class="gd-read">
+          <app-guide-note variant="win" [label]="t('Wieder da im Januar: 40 % mit Code', 'Back again in January: 40% off with a code')">
+            <span class="lang de">
+              Du warst schon bei Mykola? Gib bei der Onlinebuchung den Code <strong>JANUAR40</strong> ein, er gilt für
+              Termine bis 31.01.2027. Die Sportmassage kostet damit {{ amount(promo.sport.price) }} statt
+              {{ amount(promo.sport.was) }}, die Wellnessmassage {{ amount(promo.wellness.price) }} statt
+              {{ amount(promo.wellness.was) }}, die Schröpfmassage {{ amount(promo.cupping.price) }} statt
+              {{ amount(promo.cupping.was) }}. Die Aromaöl Massage und die 5er- und 10er-Karte sind
+              ausgenommen.
+            </span>
+            <span class="lang en">
+              You have been to Mykola before? Enter the code <strong>JANUAR40</strong> when you book online, it is
+              valid for appointments until 31 January 2027. With it the sports massage costs
               {{ amount(promo.sport.price) }} instead of {{ amount(promo.sport.was) }}, the wellness massage
               {{ amount(promo.wellness.price) }} instead of {{ amount(promo.wellness.was) }}, the cupping massage
               {{ amount(promo.cupping.price) }} instead of {{ amount(promo.cupping.was) }}. The aroma oil massage and

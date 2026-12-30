@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
-import { DEZEMBER_MASSAGE, dezemberMassageActive, dezemberMassagePrice } from 'src/app/domain/massage-dezember-promo';
+import { DEZEMBER_MASSAGE, dezemberMassageActive, dezemberMassagePrice, euroAmount } from 'src/app/domain/massage-dezember-promo';
+import { ERSTBESUCH_MASSAGE, erstbesuchMassageActive, erstbesuchMassagePrice } from 'src/app/domain/massage-erstbesuch-promo';
 import { JANUAR_MASSAGE, januarMassageActive, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
 import { LanguageService } from 'src/services/language.service';
 import { SeoService } from 'src/services/seo.service';
@@ -57,9 +58,9 @@ interface PromoLine {
   was: number;
 }
 
-/** Eine laufende Aktion der Massagen (Dezember: DEZEMBER50, Januar: JANUAR40). */
+/** Eine laufende Aktion der Massagen (Dezember: DEZEMBER50, Januar: NEU50 für den ersten Besuch, JANUAR40 für alle, die wiederkommen). */
 interface MassagePromo {
-  id: 'januar' | 'dezember';
+  id: 'erstbesuch' | 'januar' | 'dezember';
   code: string;
   /** Die Überschrift des Kastens oben auf der Seite. */
   title: Bi;
@@ -71,6 +72,11 @@ interface MassagePromo {
   note: [Bi, Bi];
   /** Die kurze Zeile, wenn eine andere Aktion vorn steht, um den Code herum. */
   also: [Bi, Bi];
+  /**
+   * Auf jeder Karte unter dem Code der Aktion vorn, wenn diese Aktion daneben läuft:
+   * Text vor dem Preis und Text vor dem Code („Schon bei Mykola gewesen:“ 57 € „mit dem Code“ JANUAR40).
+   */
+  cardAlso?: [Bi, Bi];
   price: (regular: number) => number;
   lines: PromoLine[];
 }
@@ -83,15 +89,48 @@ const promoLines = (price: (regular: number) => number): PromoLine[] =>
     { id: 'schroepf', name: { de: 'Schröpfmassage', en: 'Cupping massage' }, row: rowsNamed('Schröpfmassage (Rücken)')[0] },
   ].flatMap(({ id, name, row }) => (row?.price != null ? [{ id, name, was: row.price, price: price(row.price) }] : []));
 
+/** „57 €“ / „€57“ je Massage, für einen Satz: „Sportmassage 57 €, Wellnessmassage 51 €, Schröpfmassage 57 €“. */
+const priceSentence = (lines: PromoLine[], lang: 'de' | 'en'): string =>
+  lines.map((line) => `${lang === 'de' ? line.name.de : line.name.en.toLowerCase()} ${euroAmount(line.price, lang)}`).join(', ');
+
 /**
- * Die laufenden Aktionen, die Januar-Aktion vorn: die Meta-Anzeigen „Massage -40 %
- * Januar“ führen ab dem 21.12.2026 hierher. Bis 31.12.2026 läuft die Dezember-Aktion
- * daneben weiter (für Termine im Dezember die bessere), danach nur noch die Januar-Aktion,
- * nach dem 31.01.2027 keine mehr.
+ * Die laufenden Aktionen. Seit dem 30.12.2026 (JC: „For first timers I will continue to
+ * do it at -50% and for people that want to come back it is -40%, this should be clear
+ * everywhere“) steht die Erstbesuch-Aktion NEU50 vorn, im Kasten und auf den Karten,
+ * und JANUAR40 direkt darunter mit ihren Preisen: die Meta-Anzeigen im Januar nennen
+ * beide. Bis 31.12.2026 läuft die Dezember-Aktion als kurze Zeile daneben weiter, nach
+ * dem 31.01.2027 läuft keine mehr.
  */
 function currentMassagePromos(): MassagePromo[] {
   const promos: MassagePromo[] = [];
+  const firstVisit = erstbesuchMassageActive();
+  if (firstVisit) {
+    promos.push({
+      id: 'erstbesuch',
+      code: ERSTBESUCH_MASSAGE.code,
+      title: { de: 'Dein erster Besuch bei Mykola: 50 % auf deine Massage', en: 'Your first visit with Mykola: 50% off your massage' },
+      fine: {
+        de: `Gilt für deine erste Massage bei Mykola, für Termine ${ERSTBESUCH_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
+        en: `Valid for your first massage with Mykola, for appointments ${ERSTBESUCH_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
+      },
+      hint: { de: 'Beim ersten Besuch mit dem Code', en: 'On your first visit with the code' },
+      note: [
+        { de: 'Dein erster Besuch bei Mykola: 50 % auf deine Massage. Code', en: 'Your first visit with Mykola: 50% off your massage. Enter the code' },
+        {
+          de: `bei der Onlinebuchung eingeben, für Termine ${ERSTBESUCH_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
+          en: `when you book online, for appointments ${ERSTBESUCH_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
+        },
+      ],
+      also: [
+        { de: 'Dein erster Besuch bei Mykola? Mit dem Code', en: 'Your first visit with Mykola? With the code' },
+        { de: `50 % für Termine ${ERSTBESUCH_MASSAGE.period.de}.`, en: `50% off for appointments ${ERSTBESUCH_MASSAGE.period.en}.` },
+      ],
+      price: erstbesuchMassagePrice,
+      lines: promoLines(erstbesuchMassagePrice),
+    });
+  }
   if (januarMassageActive()) {
+    const lines = promoLines(januarMassagePrice);
     promos.push({
       id: 'januar',
       code: JANUAR_MASSAGE.code,
@@ -101,19 +140,40 @@ function currentMassagePromos(): MassagePromo[] {
         en: `Valid for appointments ${JANUAR_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
       },
       hint: { de: 'Im Januar mit dem Code', en: 'In January with the code' },
-      note: [
-        { de: 'Im Januar 40 % auf jede Massage bei Mykola: Code', en: 'In January 40% off every massage with Mykola: enter the code' },
-        {
-          de: `bei der Onlinebuchung eingeben, für Termine ${JANUAR_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
-          en: `when you book online, for appointments ${JANUAR_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
-        },
-      ],
-      also: [
-        { de: 'Mit dem Code', en: 'With the code' },
-        { de: `40 % für Termine ${JANUAR_MASSAGE.period.de}.`, en: `40% off for appointments ${JANUAR_MASSAGE.period.en}.` },
+      note: firstVisit
+        ? [
+            { de: 'Du warst schon bei Mykola? Im Januar 40 % auf jede Massage: Code', en: 'You have been to Mykola before? In January 40% off every massage: enter the code' },
+            {
+              de: `bei der Onlinebuchung eingeben, für Termine ${JANUAR_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
+              en: `when you book online, for appointments ${JANUAR_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
+            },
+          ]
+        : [
+            { de: 'Im Januar 40 % auf jede Massage bei Mykola: Code', en: 'In January 40% off every massage with Mykola: enter the code' },
+            {
+              de: `bei der Onlinebuchung eingeben, für Termine ${JANUAR_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
+              en: `when you book online, for appointments ${JANUAR_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
+            },
+          ],
+      // Steht NEU50 vorn, nennt die Zeile darunter auch die Preise mit 40 %: beide Angebote sind auf dem ersten Bildschirm klar.
+      also: firstVisit
+        ? [
+            { de: 'Du warst schon bei Mykola? Mit dem Code', en: 'You have been to Mykola before? With the code' },
+            {
+              de: `bekommst du 40 %: ${priceSentence(lines, 'de')}, für Termine ${JANUAR_MASSAGE.period.de}.`,
+              en: `you get 40% off: ${priceSentence(lines, 'en')}, for appointments ${JANUAR_MASSAGE.period.en}.`,
+            },
+          ]
+        : [
+            { de: 'Mit dem Code', en: 'With the code' },
+            { de: `40 % für Termine ${JANUAR_MASSAGE.period.de}.`, en: `40% off for appointments ${JANUAR_MASSAGE.period.en}.` },
+          ],
+      cardAlso: [
+        { de: 'Schon bei Mykola gewesen:', en: 'Been to Mykola before:' },
+        { de: 'mit dem Code', en: 'with the code' },
       ],
       price: januarMassagePrice,
-      lines: promoLines(januarMassagePrice),
+      lines,
     });
   }
   if (dezemberMassageActive()) {
@@ -197,8 +257,11 @@ const HIGHLIGHTS: Highlight[] = [
  *
  * Im Dezember 2026 steht oben die Aktion DEZEMBER50 (50 % auf jede Massage, wie in
  * den Anzeigen und in Salonkee). Sie verschwindet nach dem 31.12.2026 von selbst.
- * Ab dem 21.12.2026 steht die Januar-Aktion JANUAR40 (40 %, bis 31.01.2027) vorn,
+ * Ab dem 21.12.2026 stand die Januar-Aktion JANUAR40 (40 %, bis 31.01.2027) vorn,
  * die Dezember-Aktion bis zu ihrem Ende als kurze Zeile darunter.
+ * Seit dem 30.12.2026 steht vorn die Erstbesuch-Aktion NEU50 (50 % auf die erste Massage
+ * bei Mykola, bis 31.01.2027), darunter JANUAR40 für alle, die wiederkommen (40 %), mit
+ * ihren Preisen; so stehen beide Angebote der Januar-Anzeigen auf dem ersten Bildschirm.
  */
 @Component({
   selector: 'app-nikolaj-massage-promotion',
@@ -225,14 +288,14 @@ export class NikolajMassagePromotionComponent implements OnInit {
   readonly mainPrice = rowsNamed('Sportmassage (kräftig)').find((r) => r.minutes === 60)?.price;
 
   /**
-   * Die laufenden Aktionen (src/app/domain/massage-januar-promo.ts und
-   * massage-dezember-promo.ts), die Januar-Aktion vorn; leer nach dem 31.01.2027: dann
-   * zeigt die Seite wieder nur die regulären Preise.
+   * Die laufenden Aktionen (src/app/domain/massage-erstbesuch-promo.ts,
+   * massage-januar-promo.ts und massage-dezember-promo.ts), die Erstbesuch-Aktion vorn;
+   * leer nach dem 31.01.2027: dann zeigt die Seite wieder nur die regulären Preise.
    */
   readonly promos = currentMassagePromos();
   /** Die Aktion im Kasten oben und auf den Karten, oder null. */
   readonly promo: MassagePromo | null = this.promos[0] ?? null;
-  /** Eine zweite laufende Aktion, als kurze Zeile unter dem Kasten. */
+  /** Die anderen laufenden Aktionen, je als Zeile unter den Preisen im Kasten. */
   readonly otherPromos = this.promos.slice(1);
 
   /** Der Preis einer Massage mit dem Code der Aktion vorn. */
