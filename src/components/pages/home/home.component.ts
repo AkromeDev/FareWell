@@ -77,7 +77,6 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
    */
   private readonly heroImageUrl =
     'https://farewell.salon/assets/images/farewell/og-studio.jpg';
-  private readonly bookingUrl = 'https://salonkee.de/salon/farewell?lang=de';
 
   @ViewChild('railTrack') private railTrack?: ElementRef<HTMLElement>;
 
@@ -313,21 +312,15 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   // -------------------------------------------------------------------------
   // Buchungs-Tracking — gleiches Muster wie Header/Footer.
   // -------------------------------------------------------------------------
-  trackBookingClick(event: MouseEvent, location: string, label: string): void {
-    event.preventDefault();
-
-    if (!window.gtag) {
-      window.open(this.bookingUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
-    let opened = false;
-
-    const openBooking = () => {
-      if (opened) return;
-      opened = true;
-      window.open(this.bookingUrl, '_blank', 'noopener,noreferrer');
-    };
+  /**
+   * Zählt den Klick. Der Link selbst öffnet Salonkee (neuer Tab), nicht dieses
+   * Skript: nur an einen echten Link hängt Googles Tag beim Klick die Kennung
+   * an, mit der Analytics den Besuch auf salonkee.de demselben Besucher
+   * zuordnet (domainübergreifende Messung). Ein window.open bekommt sie nicht,
+   * die Buchung stünde dann ohne Herkunft da.
+   */
+  trackBookingClick(location: string, label: string): void {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
 
     window.gtag('event', 'generate_lead', {
       event_category: 'engagement',
@@ -335,10 +328,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       link_text: label,
       location,
       destination: 'salonkee',
-      event_callback: openBooking,
     });
-
-    setTimeout(openBooking, 800);
   }
 
   // -------------------------------------------------------------------------

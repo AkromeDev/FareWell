@@ -1,7 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { AnalyticsService } from 'src/services/analytics.service';
-import { BOOKING_URL, PROMO_CODE } from './promotion-offers';
+import { PROMO_CODE } from './promotion-offers';
 
 export type PromoVariant = 'a' | 'b';
 
@@ -77,33 +77,21 @@ export class PromoExperimentService {
 
   /**
    * Buchungsklick: dasselbe generate_lead wie booking-cta, dazu die Variante.
-   * Öffnet Salonkee in einem neuen Tab, sobald gtag das Ereignis abgeschickt
-   * hat, spätestens nach 800 ms. `url` ist der Buchungslink der Aktion, wenn
-   * sie einen eigenen hat.
+   * Der Link selbst öffnet Salonkee (neuer Tab), nicht dieses Skript: nur an
+   * einen echten Link hängt Googles Tag beim Klick die Kennung an, mit der
+   * Analytics den Besuch auf salonkee.de demselben Besucher zuordnet. Ein
+   * window.open bekommt sie nicht, die Buchung stünde dann ohne Herkunft da.
    */
-  book(event: MouseEvent, where: string, label: string, url: string = BOOKING_URL, place: PromoPlace = 'promotionen'): void {
-    if (!this.isBrowser) return;
-    event.preventDefault();
-    let opened = false;
-    const open = () => {
-      if (opened) return;
-      opened = true;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    };
-    if (!window.gtag) {
-      open();
-      return;
-    }
+  book(where: string, label: string, place: PromoPlace = 'promotionen'): void {
+    if (!this.isBrowser || typeof window.gtag !== 'function') return;
     const params: Record<string, unknown> = {
       event_category: 'engagement',
       event_label: `Termin Buchen ${place}-${where}`,
       link_text: label,
       location: `${place}-${where}`,
       destination: 'salonkee',
-      event_callback: open,
     };
     window.gtag('event', 'generate_lead', { ...params, ...this.tags(place) });
-    setTimeout(open, 800);
   }
 
   /**

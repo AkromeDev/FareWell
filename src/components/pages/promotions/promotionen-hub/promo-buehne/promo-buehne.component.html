@@ -109,7 +109,7 @@
           target="_blank"
           rel="noopener noreferrer"
           [attr.aria-label]="bookAria()"
-          (click)="book($event, 'buehne-' + active().id)"
+          (click)="book('buehne-' + active().id)"
         >{{ bookLabel() }}</a>
         <a class="btn-outline kp-more" [routerLink]="link(active().path)" [fragment]="active().fragment" (click)="offerClick()">{{ t('Mehr erfahren', 'Learn more') }}</a>
       </div>
@@ -163,7 +163,7 @@
             target="_blank"
             rel="noopener noreferrer"
             [attr.aria-label]="bookAria()"
-            (click)="book($event, 'buehne-' + active().id)"
+            (click)="book('buehne-' + active().id)"
           >{{ bookLabel() }}</a>
         </div>
       </div>
