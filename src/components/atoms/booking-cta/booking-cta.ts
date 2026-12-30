@@ -38,31 +38,22 @@ export class BookingCtaComponent {
 
   readonly bookingUrl = 'https://salonkee.de/salon/farewell?lang=de';
 
-  trackBookingClick(event: MouseEvent): void {
-    event.preventDefault();
-
-    if (!window.gtag) {
-      window.open(this.bookingUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
-    let opened = false;
-
-    const openBooking = () => {
-      if (opened) return;
-      opened = true;
-      window.open(this.bookingUrl, '_blank', 'noopener,noreferrer');
-    };
+  /**
+   * Zählt den Klick. Der Link selbst öffnet Salonkee (neuer Tab), nicht dieses
+   * Skript: nur an einen echten Link hängt Googles Tag beim Klick die Kennung
+   * an, mit der Analytics den Besuch auf salonkee.de demselben Besucher
+   * zuordnet (domainübergreifende Messung). Ein window.open bekommt sie nicht,
+   * die Buchung stünde dann ohne Herkunft da.
+   */
+  trackBookingClick(): void {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
 
     window.gtag('event', 'generate_lead', {
       event_category: 'engagement',
       event_label: `Termin Buchen ${this.location}`,
       link_text: this.displayLabel,
       location: this.location,
-      destination: 'salonkee',
-      event_callback: openBooking
+      destination: 'salonkee'
     });
-
-    setTimeout(openBooking, 800);
   }
 }

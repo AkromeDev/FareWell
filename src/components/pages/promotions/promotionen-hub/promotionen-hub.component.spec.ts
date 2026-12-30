@@ -3,6 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { PROMO_CODE, currentPromoOffers } from '../promotion-offers';
 import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
+import { ERSTBESUCH_MASSAGE } from 'src/app/domain/massage-erstbesuch-promo';
 import { JANUAR_MASSAGE } from 'src/app/domain/massage-januar-promo';
 import { PromotionenHubComponent } from './promotionen-hub.component';
 
@@ -55,9 +56,9 @@ describe('PromotionenHubComponent', () => {
       expect(rest.length).toBe(6);
     });
 
-    it('fällt ab dem 01.01.2027 weg, die Januar-Aktion und die anderen Aktionen bleiben', () => {
+    it('fällt ab dem 01.01.2027 weg, die beiden Januar-Aktionen und die anderen Aktionen bleiben', () => {
       const offers = currentPromoOffers(januar);
-      expect(offers.map((o) => o.id)).toEqual(['massage-januar', 'botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
+      expect(offers.map((o) => o.id)).toEqual(['massage-erstbesuch', 'massage-januar', 'botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
     });
 
     it('nennt weder einen geschützten Titel noch ein Heilversprechen noch seine Blindheit', () => {
@@ -90,6 +91,44 @@ describe('PromotionenHubComponent', () => {
     it('fällt ab dem 01.02.2027 weg', () => {
       const offers = currentPromoOffers(Date.parse('2027-02-01T00:00:00+01:00'));
       expect(offers.map((o) => o.id)).toEqual(['botox', 'laser', 'ipl', 'elektrolyse', 'nadelepilation', 'microneedling']);
+    });
+  });
+
+  describe('Erstbesuch-Aktion der Massagen bei Mykola (NEU50)', () => {
+    const schalter = ERSTBESUCH_MASSAGE as { paused: boolean };
+    let pausiert: boolean;
+    beforeEach(() => { pausiert = schalter.paused; schalter.paused = false; });
+    afterEach(() => { schalter.paused = pausiert; });
+
+    it('fehlt bis 29.12.2026, 23:59 Uhr', () => {
+      const ids = currentPromoOffers(Date.parse('2026-12-29T23:59:00+01:00')).map((o) => o.id);
+      expect(ids).not.toContain('massage-erstbesuch');
+    });
+
+    it('steht im Januar vorn mit 50 % und eigenem Code, JANUAR40 mit 40 % für alle, die wiederkommen, direkt danach', () => {
+      const [first, second] = currentPromoOffers(Date.parse('2027-01-15T12:00:00+01:00'));
+      expect(first.id).toBe('massage-erstbesuch');
+      expect(first.code).toBe('NEU50');
+      expect(first.code).not.toBe(PROMO_CODE);
+      expect(first.title.de).toBe('Dein erster Besuch bei Mykola: 50 % auf deine Massage');
+      expect(first.text.de.replace(/\u00a0/g, ' ')).toContain('Sportmassage 47,50 € statt 95 €, Wellnessmassage 42,50 € statt 85 €, Schröpfmassage 47,50 € statt 95 €');
+      expect(first.codeNote?.de).toBe('Gilt für deine erste Massage bei Mykola, für Termine bis 31.01.2027. Die 5er- und 10er-Karte sind ausgenommen.');
+      expect(second.id).toBe('massage-januar');
+      expect(second.code).toBe('JANUAR40');
+      expect(second.title.de).toBe('Wieder bei Mykola: im Januar 40 % auf jede Massage');
+    });
+
+    it('nennt weder einen geschützten Titel noch ein Heilversprechen noch seine Blindheit', () => {
+      const massage = JSON.stringify(currentPromoOffers(Date.parse('2027-01-15T12:00:00+01:00'))[0]);
+      expect(massage).toContain('Massagepraktiker');
+      expect(massage).not.toMatch(/Masseur|\bTherapeut|Therapeutische|\bmed\.|heilt|lindert|Schmerz|blind|Blind|sehbehindert/);
+    });
+
+    it('fällt weg, wenn sie pausiert ist, JANUAR40 bleibt', () => {
+      schalter.paused = true;
+      const ids = currentPromoOffers(Date.parse('2027-01-15T12:00:00+01:00')).map((o) => o.id);
+      expect(ids[0]).toBe('massage-januar');
+      expect(ids).not.toContain('massage-erstbesuch');
     });
   });
 });

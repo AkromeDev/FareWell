@@ -196,8 +196,8 @@ export class PromoBuehneComponent {
     this.experiment.track('promo_offer_click', { offer: this.active().id }, this.place());
   }
 
-  book(event: MouseEvent, where: string): void {
-    this.experiment.book(event, where, this.bookLabel(), this.bookingUrl(), this.place());
+  book(where: string): void {
+    this.experiment.book(where, this.bookLabel(), this.place());
   }
 
   copy(): void {

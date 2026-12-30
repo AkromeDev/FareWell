@@ -29,7 +29,7 @@
   }
 }
 
-// Die Aktion vorn (DEZEMBER50, ab 21.12.2026 JANUAR40): steht anstelle der Preiszeile, solange sie läuft.
+// Die Aktion vorn (DEZEMBER50, ab 21.12.2026 JANUAR40, ab 30.12.2026 NEU50): steht anstelle der Preiszeile, solange sie läuft.
 .december {
   max-width: 620px;
   margin: 0;
@@ -114,6 +114,12 @@
   }
 }
 
+// JANUAR40 unter NEU50 ist das zweite Angebot der Januar-Anzeigen, kein Nachsatz: so groß wie die Zeile mit dem Code.
+.december .december-also-offer {
+  font-size: 16px;
+  color: $cream;
+}
+
 // Mit der Aktion: „Buchen“ direkt unter dem Kasten, der Satz zu Nikolaj danach.
 .ctas-first {
   margin-top: 22px;
@@ -127,6 +133,11 @@
   margin: -8px 0 18px;
   font-size: 13px;
   color: rgba($cream, 0.7);
+}
+
+// Der Preis der zweiten Aktion auf der Karte (JANUAR40 unter NEU50), dicht unter dem ersten Hinweis.
+.december-hint + .december-hint-also {
+  margin-top: -14px;
 }
 
 .december-note {

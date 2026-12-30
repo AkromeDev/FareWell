@@ -91,6 +91,27 @@ describe('MassageComponent', () => {
     expect(promoAt('2027-02-01T00:00:00+01:00')).not.toMatch(/JANUAR40|57 €/);
   });
 
+  it('nennt im Januar zuerst NEU50 mit 50 % für die erste Massage, dann JANUAR40 mit 40 % für alle, die wiederkommen', () => {
+    jasmine.clock().install();
+    jasmine.clock().mockDate(new Date('2027-01-15T12:00:00+01:00'));
+    let text = '';
+    try {
+      const dated = TestBed.createComponent(MassageComponent);
+      dated.detectChanges();
+      const german = (dated.nativeElement.querySelector('#preise') as HTMLElement).cloneNode(true) as HTMLElement;
+      german.querySelectorAll('.lang.en').forEach((el) => el.remove());
+      text = flat(german);
+    } finally {
+      jasmine.clock().uninstall();
+    }
+    expect(text).toContain('Erster Besuch: 50 % mit Code');
+    expect(text).toContain('Für deine erste Massage bei Mykola: Gib bei der Onlinebuchung den Code NEU50 ein, er gilt für Termine bis 31.01.2027.');
+    expect(text).toContain('Die Sportmassage kostet damit 47,50 € statt 95 €, die Wellnessmassage 42,50 € statt 85 €, die Schröpfmassage 47,50 € statt 95 €.');
+    expect(text).toContain('Wieder da im Januar: 40 % mit Code');
+    expect(text).toContain('Du warst schon bei Mykola? Gib bei der Onlinebuchung den Code JANUAR40 ein');
+    expect(text.indexOf('NEU50')).toBeLessThan(text.indexOf('JANUAR40'));
+  });
+
   it('beschreibt im JSON-LD vier Leistungen mit Preisen und nur sichtbare Fragen', () => {
     const nodes = schema();
     const services = nodes.filter((node) => node['@type'] === 'Service');

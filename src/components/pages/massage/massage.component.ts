@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { euroAmount } from 'src/app/domain/massage-dezember-promo';
+import { erstbesuchMassageActive, erstbesuchMassagePrice } from 'src/app/domain/massage-erstbesuch-promo';
 import { januarMassageActive, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
 import {
   GUIDE_COMPONENTS,
@@ -127,11 +128,11 @@ const MASSAGES: readonly Massage[] = [
   },
 ];
 
-/** Regulärer Preis der Einzelmassage und der Preis mit dem Code JANUAR40. */
-const withCode = (id: string): { was: number; price: number } => {
+/** Regulärer Preis der Einzelmassage und der Preis mit einem Code (JANUAR40, wenn nichts anderes angegeben ist). */
+const withCode = (id: string, reduce: (regular: number) => number = januarMassagePrice): { was: number; price: number } => {
   const rows = MASSAGES.find((massage) => massage.id === id)?.rows ?? [];
   const was = rows.find((row) => !row.sessions)?.price ?? 0;
-  return { was, price: januarMassagePrice(was) };
+  return { was, price: reduce(was) };
 };
 
 const ROWS: readonly PriceRow[] = MASSAGES.flatMap((massage) => massage.rows);
@@ -226,7 +227,16 @@ export class MassageComponent implements OnInit, OnDestroy {
   readonly whatsappHref = WHATSAPP_HREF;
   readonly salonHref = 'https://salonkee.de/salon/farewell?lang=de';
 
-  /** Januar-Aktion JANUAR40 (bis 31.01.2027), danach null und der Hinweis verschwindet. */
+  /** Erstbesuch-Aktion NEU50 (50 % auf die erste Massage, bis 31.01.2027), danach null und der Hinweis verschwindet. */
+  readonly erstbesuchPromo = erstbesuchMassageActive()
+    ? {
+        sport: withCode('sportmassage', erstbesuchMassagePrice),
+        wellness: withCode('wellnessmassage', erstbesuchMassagePrice),
+        cupping: withCode('schroepfmassage', erstbesuchMassagePrice),
+      }
+    : null;
+
+  /** Januar-Aktion JANUAR40 für alle, die wiederkommen (bis 31.01.2027), danach null und der Hinweis verschwindet. */
   readonly januarPromo = januarMassageActive()
     ? {
         sport: withCode('sportmassage'),

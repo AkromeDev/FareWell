@@ -3,6 +3,7 @@ import {
   dezemberMassagePrice,
   euroAmount,
 } from 'src/app/domain/massage-dezember-promo';
+import { ERSTBESUCH_MASSAGE, erstbesuchMassagePrice } from 'src/app/domain/massage-erstbesuch-promo';
 import { JANUAR_MASSAGE, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
 import { FULL_BODY_PROMO_SENTENCE, PRICE_TABLES } from '../price/price-data';
 import { Bi } from './promotion-page.model';
@@ -16,7 +17,7 @@ import { Bi } from './promotion-page.model';
  * currentPromoOffers(), das abgelaufene Aktionen weglässt.
  */
 
-export type OfferId = 'massage' | 'massage-januar' | 'botox' | 'laser' | 'ipl' | 'elektrolyse' | 'nadelepilation' | 'microneedling';
+export type OfferId = 'massage' | 'massage-erstbesuch' | 'massage-januar' | 'botox' | 'laser' | 'ipl' | 'elektrolyse' | 'nadelepilation' | 'microneedling';
 
 /** Ein kleiner Rechner auf der Karte: Auswahl → Ergebnis. */
 export interface ZoneCalc {
@@ -99,23 +100,67 @@ const CUPPING = massagePrice('Schröpfmassage (Rücken)');
 const eur = (price: number, lang: 'de' | 'en') => euroAmount(price, lang).replace(' ', NB);
 const half = (price: number, lang: 'de' | 'en') => eur(dezemberMassagePrice(price), lang);
 const januar = (price: number, lang: 'de' | 'en') => eur(januarMassagePrice(price), lang);
+const first = (price: number, lang: 'de' | 'en') => eur(erstbesuchMassagePrice(price), lang);
+
+/**
+ * Die Erstbesuch-Aktion der Massagen bei Mykola (src/app/domain/massage-erstbesuch-promo.ts):
+ * 50 % auf die erste Massage mit NEU50, vom 30.12.2026 bis 31.01.2027 (JC, 30.12.2026).
+ * Sie steht vor der Januar-Aktion (40 % für alle, die wiederkommen), weil sie die bessere
+ * ist; die Meta-Anzeigen im Januar nennen beide. Wortwahl wie die Dezember-Aktion.
+ */
+const MASSAGE_ERSTBESUCH: PromoOffer = {
+  id: 'massage-erstbesuch',
+  path: '/price',
+  fragment: 'massage-nikolaj',
+  tag: { de: 'Massage', en: 'Massage' },
+  title: { de: 'Dein erster Besuch bei Mykola: 50 % auf deine Massage', en: 'Your first visit with Mykola: 50% off your massage' },
+  text: {
+    de: `Mit dem Code ${ERSTBESUCH_MASSAGE.code} bei der Onlinebuchung: Sportmassage ${first(SPORT, 'de')} statt ${eur(SPORT, 'de')}, Wellnessmassage ${first(WELLNESS, 'de')} statt ${eur(WELLNESS, 'de')}, Schröpfmassage ${first(CUPPING, 'de')} statt ${eur(CUPPING, 'de')}, je 60 Minuten.`,
+    en: `With the code ${ERSTBESUCH_MASSAGE.code} when you book online: sports massage ${first(SPORT, 'en')} instead of ${eur(SPORT, 'en')}, wellness massage ${first(WELLNESS, 'en')} instead of ${eur(WELLNESS, 'en')}, cupping massage ${first(CUPPING, 'en')} instead of ${eur(CUPPING, 'en')}, 60 minutes each.`,
+  },
+  short: { de: 'Erste Massage bei Mykola', en: 'First massage with Mykola' },
+  value: FIFTY,
+  figure: FIFTY,
+  image: '/assets/images/treatment/massage-back.webp',
+  imageAlt: { de: 'Zwei Hände massieren einen Nacken', en: 'Two hands massaging a neck' },
+  imagePos: '50% 46%',
+  withCode: true,
+  code: ERSTBESUCH_MASSAGE.code,
+  codeNote: {
+    de: `Gilt für deine erste Massage bei Mykola, für Termine ${ERSTBESUCH_MASSAGE.period.de}. Die 5er- und 10er-Karte sind ausgenommen.`,
+    en: `Valid for your first massage with Mykola, for appointments ${ERSTBESUCH_MASSAGE.period.en}. The packs of 5 and 10 are excluded.`,
+  },
+  bookingUrl: 'https://salonkee.de/checkout/farewell?serviceID=238612',
+  from: ERSTBESUCH_MASSAGE.startsAt,
+  until: ERSTBESUCH_MASSAGE.endsAt,
+  get paused() {
+    return ERSTBESUCH_MASSAGE.paused;
+  },
+  fact: {
+    de: 'Mykola ist Massagepraktiker (PRIMA Akademie Nürnberg) und massiert seit über 13 Jahren.',
+    en: 'Mykola is a massage practitioner (PRIMA Akademie Nuremberg) and has been massaging for more than 13 years.',
+  },
+  foot: { de: `Code ${ERSTBESUCH_MASSAGE.code}`, en: `Code ${ERSTBESUCH_MASSAGE.code}` },
+};
 
 /**
  * Die Januar-Aktion der Massagen bei Mykola (src/app/domain/massage-januar-promo.ts):
  * 40 % mit JANUAR40, vom 21.12.2026 bis 31.01.2027. Sie steht vor der Dezember-Aktion,
  * weil die Meta-Anzeigen im Januar für sie werben; Wortwahl wie die Dezember-Aktion.
+ * Seit dem 30.12.2026 ist sie das Angebot für alle, die schon bei Mykola waren; für den
+ * ersten Besuch gilt MASSAGE_ERSTBESUCH (50 %).
  */
 const MASSAGE_JANUAR: PromoOffer = {
   id: 'massage-januar',
   path: '/price',
   fragment: 'massage-nikolaj',
   tag: { de: 'Massage', en: 'Massage' },
-  title: { de: 'Im Januar: 40 % auf jede Massage bei Mykola', en: 'In January: 40% off every massage with Mykola' },
+  title: { de: 'Wieder bei Mykola: im Januar 40 % auf jede Massage', en: 'Back with Mykola: 40% off every massage in January' },
   text: {
     de: `Mit dem Code ${JANUAR_MASSAGE.code} bei der Onlinebuchung: Sportmassage ${januar(SPORT, 'de')} statt ${eur(SPORT, 'de')}, Wellnessmassage ${januar(WELLNESS, 'de')} statt ${eur(WELLNESS, 'de')}, Schröpfmassage ${januar(CUPPING, 'de')} statt ${eur(CUPPING, 'de')}, je 60 Minuten.`,
     en: `With the code ${JANUAR_MASSAGE.code} when you book online: sports massage ${januar(SPORT, 'en')} instead of ${eur(SPORT, 'en')}, wellness massage ${januar(WELLNESS, 'en')} instead of ${eur(WELLNESS, 'en')}, cupping massage ${januar(CUPPING, 'en')} instead of ${eur(CUPPING, 'en')}, 60 minutes each.`,
   },
-  short: { de: 'Jede Massage bei Mykola, im Januar', en: 'Every massage with Mykola, in January' },
+  short: { de: 'Wieder bei Mykola, im Januar', en: 'Back with Mykola, in January' },
   value: FORTY,
   figure: FORTY,
   image: '/assets/images/treatment/massage-back.webp',
@@ -182,6 +227,7 @@ const MASSAGE_DEZEMBER: PromoOffer = {
 };
 
 export const PROMO_OFFERS: readonly PromoOffer[] = [
+  MASSAGE_ERSTBESUCH,
   MASSAGE_JANUAR,
   MASSAGE_DEZEMBER,
   {

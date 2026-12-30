@@ -19,7 +19,7 @@
         </ul>
         <p class="december-fine">{{ bi(promo.fine) }}</p>
         @for (other of otherPromos; track other.id) {
-          <p class="december-also" [id]="other.id">
+          <p class="december-also" [class.december-also-offer]="other.cardAlso" [id]="other.id">
             {{ bi(other.also[0]) }} <strong>{{ other.code }}</strong> {{ bi(other.also[1]) }}
           </p>
         }
@@ -37,7 +37,7 @@
         ) }}
       </p>
     </ng-template>
-    <!-- Mit einer Aktion (Dezember, Januar) steht „Buchen“ direkt unter dem Code, der Satz zu Nikolaj danach:
+    <!-- Mit einer Aktion (Dezember, Januar, erster Besuch) steht „Buchen“ direkt unter dem Code, der Satz zu Nikolaj danach:
          auf dem Handy bleibt der Knopf so ohne Scrollen sichtbar. -->
     @if (!promo) {
       <ng-container [ngTemplateOutlet]="lead" />
@@ -84,6 +84,15 @@
           </ul>
           @if (promo; as promo) {
             <p class="december-hint">{{ bi(promo.hint) }} {{ promo.code }}</p>
+            @for (other of otherPromos; track other.id) {
+              @if (other.cardAlso; as also) {
+                @if (item.rows[0]?.price; as regular) {
+                  <p class="december-hint december-hint-also">
+                    {{ bi(also[0]) }} {{ euro(other.price(regular)) }} {{ bi(also[1]) }} {{ other.code }}
+                  </p>
+                }
+              }
+            }
           }
           <a class="btn-gold book" [href]="bookingFor(item.serviceId)" (click)="track('booking', item.id)" target="_blank" rel="noopener noreferrer">{{ t('Buchen', 'Book') }}</a>
         </div>

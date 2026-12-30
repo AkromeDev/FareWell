@@ -46,11 +46,11 @@ describe('PromoExperimentService', () => {
     window.gtag = (...args: unknown[]) => calls.push(args);
     try {
       const service = TestBed.inject(PromoExperimentService);
-      service.book(new MouseEvent('click'), 'buehne-laser', 'Termin buchen', 'https://example.org', 'price');
+      service.book('buehne-laser', 'Termin buchen', 'price');
       expect(calls[0][1]).toBe('generate_lead');
       expect(calls[0][2]).toEqual(jasmine.objectContaining({ location: 'price-buehne-laser', promo_place: 'price' }));
-      (calls[0][2] as { event_callback: () => void }).event_callback();
-      expect(open).toHaveBeenCalledTimes(1);
+      // Der Link öffnet Salonkee selbst: nur so hängt Googles Tag die Kennung an.
+      expect(open).not.toHaveBeenCalled();
     } finally {
       window.gtag = saved;
     }

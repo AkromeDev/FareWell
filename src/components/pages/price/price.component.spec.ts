@@ -104,8 +104,25 @@ describe('PriceComponent', () => {
     it('zeigt ab dem 01.01.2027 keine Dezember-Aktion mehr, die Tabelle bleibt regulär', () => {
       const januar = massageAt(new Date('2027-01-01T00:00:00+01:00'));
       expect(januar).toMatch(/Schröpfmassage \(Rücken\) \(60 Min\.\) ?95 €/);
-      expect(januar).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);
+      expect(januar).not.toMatch(/DEZEMBER50|Dezember/);
       expect(januar).toMatch(/Sportmassage \(kräftig\) \(60 Min\.\) ?95 €/);
+    });
+
+    it('nennt im Januar beide Codes: NEU50 mit 50 % für die erste Massage, JANUAR40 mit 40 % für alle, die wiederkommen', () => {
+      const januar = massageAt(new Date('2027-01-15T12:00:00+01:00'));
+      expect(januar).toContain('Erster Besuch: 50 % mit Code');
+      expect(januar).toContain('Für deine erste Massage bei Mykola bekommst du 50 % auf die Sport-, Wellness- oder Schröpfmassage');
+      expect(januar).toContain('den Code NEU50 ein. Er gilt für Termine bis 31.01.2027.');
+      expect(januar).toContain('Die Sportmassage kostet damit 47,50 € statt 95 €, die Wellnessmassage 42,50 € statt 85 €, die Schröpfmassage 47,50 € statt 95 €.');
+      expect(januar).toContain('Wieder da im Januar: 40 % mit Code');
+      expect(januar).toContain('Du warst schon bei Mykola? Im Januar bekommst du 40 %');
+      expect(januar).toContain('den Code JANUAR40 ein. Er gilt für Termine bis 31.01.2027.');
+      expect(januar.indexOf('NEU50')).toBeLessThan(januar.indexOf('JANUAR40'));
+      expect(januar).not.toContain('ERSTEBEHANDLUNG');
+    });
+
+    it('zeigt ab dem 01.02.2027 keinen Code mehr', () => {
+      expect(massageAt(new Date('2027-02-01T00:00:00+01:00'))).not.toMatch(/NEU50|JANUAR40|47,50|57 €/);
     });
   });
 });

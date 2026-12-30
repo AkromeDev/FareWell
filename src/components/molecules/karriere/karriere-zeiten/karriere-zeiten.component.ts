@@ -365,6 +365,8 @@ export class KarriereZeitenComponent {
   @Input() sectionId = 'zeiten';
   /** Eigener Absatz, wenn sich zwei Berufe eine Rolle teilen (Physio, Tanz). */
   @Input() note = '';
+  /** Stelle ist trotz Aufnahmestopp offen: kein Verweis auf April 2027. */
+  @Input() open = false;
 
   readonly lanes = LANE_ORDER;
 
@@ -507,6 +509,12 @@ export class KarriereZeitenComponent {
       return this.t(
         'Welche Fenster wir geöffnet haben: drei Spuren, die sich die Woche teilen. Neue Plätze darin vergeben wir wieder ab April 2027.',
         'Which windows we have opened: three lanes sharing the week. We will give out new places in them again from April 2027.'
+      );
+    }
+    if (this.open) {
+      return this.t(
+        'Welche Fenster wir geöffnet haben, und wo deins liegt. Grün ist deine Spur.',
+        'Which windows we have opened, and where yours sits. Green is your lane.'
       );
     }
     return this.t(

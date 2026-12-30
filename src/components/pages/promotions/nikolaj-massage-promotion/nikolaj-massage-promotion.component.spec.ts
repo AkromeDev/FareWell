@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { DEZEMBER_MASSAGE } from 'src/app/domain/massage-dezember-promo';
+import { ERSTBESUCH_MASSAGE } from 'src/app/domain/massage-erstbesuch-promo';
 import { JANUAR_MASSAGE } from 'src/app/domain/massage-januar-promo';
 import { NikolajMassagePromotionComponent } from './nikolaj-massage-promotion.component';
 
@@ -139,20 +140,22 @@ describe('NikolajMassagePromotionComponent', () => {
       expect(dezember).not.toContain('ERSTEBEHANDLUNG');
     });
 
-    it('zeigt ab dem 01.01.2027 nichts mehr davon, nur die regulären Preise', () => {
+    it('zeigt ab dem 01.01.2027 nichts mehr vom Dezember', () => {
       const januar = at(new Date('2027-01-01T00:00:00+01:00'));
-      expect(januar).not.toMatch(/DEZEMBER50|Dezember|47,50|42,50/);
+      expect(januar).not.toMatch(/DEZEMBER50|Dezember/);
       expect(januar).toContain('95 €');
       expect(januar).toContain('85 €');
     });
   });
 
   describe('Januar-Aktion JANUAR40', () => {
+    // JANUAR40 für sich: die Erstbesuch-Aktion NEU50 ist hier pausiert (sie hat ihre eigenen Tests weiter unten).
     const dez = DEZEMBER_MASSAGE as { paused: boolean };
     const jan = JANUAR_MASSAGE as { paused: boolean };
-    let vorher: [boolean, boolean];
-    beforeEach(() => { vorher = [dez.paused, jan.paused]; dez.paused = false; jan.paused = false; });
-    afterEach(() => { [dez.paused, jan.paused] = vorher; });
+    const neu = ERSTBESUCH_MASSAGE as { paused: boolean };
+    let vorher: [boolean, boolean, boolean];
+    beforeEach(() => { vorher = [dez.paused, jan.paused, neu.paused]; dez.paused = false; jan.paused = false; neu.paused = true; });
+    afterEach(() => { [dez.paused, jan.paused, neu.paused] = vorher; });
 
     const render = (date: Date): HTMLElement => {
       jasmine.clock().install();
@@ -193,6 +196,86 @@ describe('NikolajMassagePromotionComponent', () => {
     it('zeigt ab dem 01.02.2027 nur die regulären Preise', () => {
       const text = flat(render(new Date('2027-02-01T00:00:00+01:00')));
       expect(text).not.toMatch(/JANUAR40|Januar|DEZEMBER50|57 €|51 €/);
+      expect(text).toContain('95 €');
+    });
+  });
+
+  describe('Erstbesuch-Aktion NEU50 neben JANUAR40 (JC, 30.12.2026)', () => {
+    const dez = DEZEMBER_MASSAGE as { paused: boolean };
+    const jan = JANUAR_MASSAGE as { paused: boolean };
+    const neu = ERSTBESUCH_MASSAGE as { paused: boolean };
+    let vorher: [boolean, boolean, boolean];
+    beforeEach(() => { vorher = [dez.paused, jan.paused, neu.paused]; dez.paused = false; jan.paused = false; neu.paused = false; });
+    afterEach(() => { [dez.paused, jan.paused, neu.paused] = vorher; });
+
+    const render = (date: Date): HTMLElement => {
+      jasmine.clock().install();
+      jasmine.clock().mockDate(date);
+      try {
+        const dated = TestBed.createComponent(NikolajMassagePromotionComponent);
+        dated.detectChanges();
+        return dated.nativeElement;
+      } finally {
+        jasmine.clock().uninstall();
+      }
+    };
+    const flat = (el: Element | null): string => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+
+    it('fehlt bis 29.12.2026: dann steht JANUAR40 vorn wie zuvor', () => {
+      const el = render(new Date('2026-12-29T23:59:00+01:00'));
+      expect(flat(el)).not.toContain('NEU50');
+      expect(flat(el.querySelector('.december-title'))).toBe('Im Januar: 40 % auf jede Massage bei Mykola');
+    });
+
+    it('steht im Januar oben mit 50 % für den ersten Besuch, JANUAR40 mit 40 % und Preisen direkt darunter', () => {
+      const el = render(new Date('2027-01-15T12:00:00+01:00'));
+      expect(flat(el.querySelector('.december-title'))).toBe('Dein erster Besuch bei Mykola: 50 % auf deine Massage');
+      expect(flat(el.querySelector('.december-code'))).toContain('NEU50');
+      const lines = Array.from(el.querySelectorAll('.december-prices li') as NodeListOf<HTMLElement>).map((li) =>
+        Array.from(li.children, (part) => flat(part)).join(': '),
+      );
+      expect(lines).toEqual(['Sportmassage: 47,50 € statt 95 €', 'Wellnessmassage: 42,50 € statt 85 €', 'Schröpfmassage: 47,50 € statt 95 €']);
+      expect(flat(el.querySelector('.december-fine'))).toBe(
+        'Gilt für deine erste Massage bei Mykola, für Termine bis 31.01.2027. Die 5er- und 10er-Karte sind ausgenommen.',
+      );
+      const also = el.querySelectorAll('.december-also');
+      expect(also.length).toBe(1);
+      expect(flat(also[0])).toBe(
+        'Du warst schon bei Mykola? Mit dem Code JANUAR40 bekommst du 40 %: Sportmassage 57 €, Wellnessmassage 51 €, Schröpfmassage 57 €, für Termine bis 31.01.2027.',
+      );
+      expect(also[0].classList).toContain('december-also-offer');
+      // „Direkt online buchen“ steht direkt unter dem Kasten, auf dem ersten Bildschirm.
+      expect(el.querySelector('.hero .december + .ctas a.btn-gold')?.textContent).toContain('Direkt online buchen');
+      expect(flat(el)).not.toMatch(/DEZEMBER50|Dezember/);
+    });
+
+    it('nennt auf jeder Karte beide Preise mit ihrem Code', () => {
+      const el = render(new Date('2027-01-15T12:00:00+01:00'));
+      const hints = (id: string) => Array.from(el.querySelectorAll(`#${id} .december-hint`), (p) => flat(p));
+      expect(hints('sport')).toEqual(['Beim ersten Besuch mit dem Code NEU50', 'Schon bei Mykola gewesen: 57 € mit dem Code JANUAR40']);
+      expect(hints('wellness')).toEqual(['Beim ersten Besuch mit dem Code NEU50', 'Schon bei Mykola gewesen: 51 € mit dem Code JANUAR40']);
+      expect(hints('schroepf')).toEqual(['Beim ersten Besuch mit dem Code NEU50', 'Schon bei Mykola gewesen: 57 € mit dem Code JANUAR40']);
+      expect(flat(el.querySelector('#sport .price'))).toBe('47,50 €95 €');
+    });
+
+    it('nennt unter der Preisliste beide Codes, jeden mit seiner Bedingung', () => {
+      const notes = Array.from(render(new Date('2027-01-15T12:00:00+01:00')).querySelectorAll('#preise .december-note'), (p) => flat(p));
+      expect(notes).toEqual([
+        'Dein erster Besuch bei Mykola: 50 % auf deine Massage. Code NEU50 bei der Onlinebuchung eingeben, für Termine bis 31.01.2027. Die 5er- und 10er-Karte sind ausgenommen.',
+        'Du warst schon bei Mykola? Im Januar 40 % auf jede Massage: Code JANUAR40 bei der Onlinebuchung eingeben, für Termine bis 31.01.2027. Die 5er- und 10er-Karte sind ausgenommen.',
+      ]);
+    });
+
+    it('zeigt am 30. und 31.12.2026 alle drei Codes, den Dezember als kurze Zeile', () => {
+      const el = render(new Date('2026-12-30T20:00:00+01:00'));
+      expect(flat(el.querySelector('.december-code'))).toContain('NEU50');
+      expect(Array.from(el.querySelectorAll('.december-also'), (p) => p.id)).toEqual(['januar', 'dezember']);
+      expect(flat(el.querySelector('#dezember'))).toBe('Termin noch im Dezember? Mit dem Code DEZEMBER50 sogar 50 %, für Termine bis 31.12.2026.');
+    });
+
+    it('zeigt ab dem 01.02.2027 nur die regulären Preise', () => {
+      const text = flat(render(new Date('2027-02-01T00:00:00+01:00')));
+      expect(text).not.toMatch(/NEU50|JANUAR40|Januar|erster Besuch|47,50|57 €|51 €/);
       expect(text).toContain('95 €');
     });
   });

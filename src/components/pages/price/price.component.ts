@@ -11,6 +11,7 @@ import {
   dezemberMassagePrice,
   euroAmount,
 } from 'src/app/domain/massage-dezember-promo';
+import { ERSTBESUCH_MASSAGE, erstbesuchMassageActive, erstbesuchMassagePrice } from 'src/app/domain/massage-erstbesuch-promo';
 import { JANUAR_MASSAGE, januarMassageActive, januarMassagePrice } from 'src/app/domain/massage-januar-promo';
 import {
   GUIDE_COMPONENTS,
@@ -55,7 +56,7 @@ interface PromoPrice {
   was: number;
 }
 
-/** Die drei Massagen einer Aktion (Dezember, Januar); null, wenn eine der Zeilen keinen Preis hat. */
+/** Die drei Massagen einer Aktion (Dezember, Januar, erster Besuch); null, wenn eine der Zeilen keinen Preis hat. */
 function massagePromoOf(
   rows: PriceRow[],
   code: string,
@@ -107,7 +108,15 @@ export class PriceComponent implements OnInit, OnDestroy {
     : null;
 
   /**
-   * Die Januar-Aktion der Massagen bei Mykola (Code JANUAR40, 40 %), vom 21.12.2026 bis
+   * Die Erstbesuch-Aktion der Massagen bei Mykola (Code NEU50, 50 % auf die erste Massage),
+   * vom 30.12.2026 bis 31.01.2027 (src/app/domain/massage-erstbesuch-promo.ts); sonst null.
+   */
+  readonly erstbesuchPromo = erstbesuchMassageActive()
+    ? massagePromoOf(PRICE_TABLES.massageNikolaj.rows, ERSTBESUCH_MASSAGE.code, erstbesuchMassagePrice)
+    : null;
+
+  /**
+   * Die Januar-Aktion der Massagen bei Mykola (Code JANUAR40, 40 %, für alle, die wiederkommen), vom 21.12.2026 bis
    * 31.01.2027 (src/app/domain/massage-januar-promo.ts); sonst null.
    */
   readonly januarPromo = januarMassageActive()

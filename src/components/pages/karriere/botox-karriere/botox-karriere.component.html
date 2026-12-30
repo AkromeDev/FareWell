@@ -12,8 +12,8 @@
     tagline="Für immer sanft."
     [lead]="
       t(
-        'Wir suchen eine approbierte Ärztin oder einen approbierten Arzt mit Injektionserfahrung, die oder der bei uns ein eigenes Angebot mit Botulinumtoxin aufbaut. Raum, Termine und Sichtbarkeit stellen wir.',
-        'We are looking for a licensed physician with injection experience to build their own botulinum toxin offering with us. We provide the room, the appointments and the visibility.'
+        'Wir suchen ab sofort eine approbierte Ärztin oder einen approbierten Arzt mit Injektionserfahrung, die oder der bei uns ein eigenes Angebot mit Botulinumtoxin aufbaut. Raum, Termine und Sichtbarkeit stellen wir.',
+        'We are looking for a licensed physician with injection experience, starting now, to build their own botulinum toxin offering with us. We provide the room, the appointments and the visibility.'
       )
     "
     image="assets/images/treatment/microneedling6.webp"
@@ -25,8 +25,6 @@
   <app-guide-stats [stats]="stats" />
 
   <div class="gd-wrap">
-    <app-karriere-pause />
-
     <div class="gd-intro">
       <div class="gd-read">
         <p class="gd-kick" appReveal>{{ t('Kurz gesagt', 'In short') }}</p>
@@ -99,7 +97,7 @@
       </div>
     </app-guide-section>
 
-    <app-karriere-zeiten [role]="role" index="03" />
+    <app-karriere-zeiten [role]="role" index="03" [open]="true" />
 
     <app-karriere-deal index="04" [brief]="config.deal" />
 
@@ -107,7 +105,7 @@
 
     <app-karriere-faq index="06" [entries]="faq" />
 
-    <app-karriere-apply [subject]="applySubject" [startDate]="jobStartDate">
+    <app-karriere-apply [subject]="applySubject" [startDate]="jobStartDate" [open]="true">
       <span class="lang de">
         Schreib uns kurz, seit wann du approbiert bist, womit du injizierst und welches Angebot du
         dir bei uns vorstellst. Wir melden uns und laden dich zum Erstgespräch ein, in dem wir
